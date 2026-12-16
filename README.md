@@ -7,7 +7,7 @@ The mathematics of seeing inside matter. Five papers on inverse problems, fundam
 [01 Grid precision](papers/Grid-Precision.pdf) · [02 Two currents](papers/Two-Currents.pdf) · [03 Finite pads](papers/Finite-Pad-Tomography.pdf) · [04 Coded monitors](papers/Coded-Monitors.pdf) · [05 Through the stack](papers/Through-the-Stack.pdf)
 
 **Two-page briefs** · [Series guide](papers/Nullspace-Brief.pdf) · [Electrode findings](papers/Electrode-Findings.pdf)  
-[All Lean sources](docs/LEAN.md) · [Bench drawings](papers/Coupon-Spec.pdf) · [Reproduction kits](docs/REPRODUCE.md#download-a-single-kit)
+[All Lean sources](docs/LEAN.md) · [Bench drawings](papers/Coupon-Spec.pdf) · [Download v1.0.0](https://github.com/syntheticintelligence1-png/NULLSPACE/releases/tag/v1.0.0) · [Individual kits](docs/REPRODUCE.md#download-a-single-kit)
 
 Two battery stacks have the same thickness and the same electrical response at every frequency. Inside, a defect has moved by **225.8 µm**. Which measurement can tell them apart?
 
@@ -49,7 +49,7 @@ Run `python3 -B scripts/restore.py` once after cloning for the two large files. 
 
 - [01 · Grid experiments and proof map](kits/01-grid/README.md) · [02 · CEM certificates and synthetic tests](kits/02-currents/README.md)
 - [03 · Finite head collisions and stack decoder](kits/03-pads/README.md) · [04 · Depth limits and array tests](kits/04-monitors/README.md) · [05 · Acoustic solver and interval checks](kits/05-stack/README.md)
-- [8 × 8 rack STEP · gzip](kits/04-monitors/layout/rack_8x8.step.gz) · [Wafer witness GDSII](kits/04-monitors/layout/witness.gds) · [CAD dimensions and assumptions](kits/04-monitors/layout/README.md) · [Acoustic specimen plan](kits/05-stack/hardware/Traveler.md)
+- [8 × 8 rack STEP](https://github.com/syntheticintelligence1-png/NULLSPACE/releases/download/v1.0.0/rack_8x8.step) · [Wafer witness GDSII](kits/04-monitors/layout/witness.gds) · [CAD dimensions and assumptions](kits/04-monitors/layout/README.md) · [Acoustic specimen plan](kits/05-stack/hardware/Traveler.md)
 - [Lean index and rebuild commands](docs/LEAN.md) · [Archive integrity](docs/REPRODUCE.md) · [ZIP checksums](docs/release-sha256.txt)
 
 ## Companion work
