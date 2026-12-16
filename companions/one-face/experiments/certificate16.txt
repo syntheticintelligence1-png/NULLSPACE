@@ -1,0 +1,7 @@
+PASS. 16 vertices per side, 16 drives, 14 projected outputs.
+All 11520 templates have infinity norm at least 1/10^11.
+All 66349440 pairs have infinity-normalized directions
+separated in infinity norm by at least 1/1000.
+Pairs inside the first-coordinate sweep strip: 4236366
+For gains >= 1/20 the gap is at least 1/(4*10^15).
+Sufficient per-transfer error for identification: strictly below 1/(8*10^15).

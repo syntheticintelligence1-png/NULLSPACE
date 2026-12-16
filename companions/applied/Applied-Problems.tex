@@ -1,0 +1,278 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amsthm,amssymb,mathtools,microtype,xcolor,fancyhdr,hyperref}
+\usepackage[letterpaper,top=0.91in,bottom=0.88in,left=0.98in,right=0.98in,headheight=15pt,headsep=20pt,footskip=30pt]{geometry}
+\definecolor{navy}{HTML}{172938}
+\definecolor{teal}{HTML}{006B60}
+\definecolor{soft}{HTML}{EAF5F3}
+\definecolor{grey}{HTML}{506170}
+\hypersetup{colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal,pdftitle={Seven applied research problems with Lean starting points}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{navy}APPLIED MATHEMATICS\quad /\quad RESEARCH SELECTION}
+\fancyhead[R]{\small\sffamily\color{grey}15 December 2026}
+\fancyfoot[L]{\small\sffamily\color{grey}Seven problems\quad $\cdot$\quad Lean 4.19.0}
+\fancyfoot[R]{\small\sffamily\color{teal}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\setlength{\parindent}{0pt}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\linespread{1.075}
+\raggedbottom
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\topic}[2]{\par\noindent{\color{teal}\sffamily\bfseries\small #1}\par\vspace{1pt}{\color{navy}\sffamily\bfseries\LARGE #2}\par\vspace{4pt}}
+\newcommand{\subt}[1]{\par\vspace{2pt}{\sffamily\color{teal}\bfseries #1}\par\nopagebreak}
+\newcommand{\result}[1]{\par\begingroup\setlength{\fboxsep}{8pt}\noindent\colorbox{soft}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}\color{navy}#1\end{minipage}}\par\endgroup}
+\newcommand{\code}[1]{{\small\texttt{\detokenize{#1}}}}
+\begin{document}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\refs}[1]{\par\vspace{5pt}\begingroup\footnotesize\color{grey}\textsf{\textbf{Reading}}\quad #1\par\endgroup}
+\newcommand{\entry}[3]{\par\vspace{3pt}\textcolor{teal}{\sffamily\bfseries #1}\quad\textbf{#2}\quad #3\par}
+\newcommand{\vol}{\mathop{\rm vol}}
+\newcommand{\dt}{\Delta}
+\definecolor{gold}{HTML}{AC501C}
+\definecolor{faint}{HTML}{B3C4CB}
+\topic{RESEARCH GUIDE\quad / \quad DECEMBER 2026}{Seven problems where a proof could\\[2pt] change an engineering decision}
+\result{\textbf{My first choice is fault localization in a printed sensor grid.} A proof would tell an engineer where to place electrical contacts and how precise the meter must be. In the ideal model, one extra measurement improved the tolerable error by a factor of $53.7$ on a $20\times20$ grid. There is a concrete general theorem to pursue, and a cheap way to find out if the model is useful.}
+\subt{Ranked by the research opportunity}
+I weighted the physical payoff, whether one person can test an idea quickly, how much a proof adds to experiments, and the risk of rediscovering a published result. The page numbers lead to precise questions and primary sources.
+
+\entry{01\ \ pp. 2--3}{Locate one broken conductor.}{Does a constant number of boundary measurements suffice on square meshes? Optimize the precision requirement as the grid grows.}
+\entry{02\ \ p. 4}{Tell two water leaks apart.}{Choose the fewest pressure sensors that still distinguish leak sites when the pipe model is uncertain.}
+\entry{03\ \ p. 5}{Keep every link in a switch on time.}{Can an input or output with a sixth of its capacity spare always meet every service window?}
+\entry{04\ \ p. 6}{Use fewer photons for a Bell measurement.}{Can a six-mode optical circuit beat $5/8$ success with two independent extra photons?}
+\entry{05\ \ p. 7}{Recognize a false atomic reconstruction.}{Find the smallest different lattice patterns that perfectly imitate one another under many projections.}
+\entry{06\ \ p. 8}{Deliver a fixed intensity map with fewer apertures.}{Can two coupled rows be optimized with a running-time exponent independent of the intensity range?}
+\entry{07\ \ p. 9}{Charge vehicles without knowing who arrives next.}{Bound what any online charging rule must lose to a planner who knows all future arrivals.}
+\subt{How to interpret the status labels}
+\textbf{Published question} means the authors explicitly asked it. \textbf{Special case} narrows a documented problem. \textbf{Proposed} is a precise direction developed for this guide. A targeted literature search can miss competing work. No entry comes with a guarantee of priority. Page 10 lists exactly what was checked in Lean.
+
+\newpage
+\topic{01\quad SENSOR GRIDS\quad / \quad PUBLISHED DIRECTION, PROPOSED CONJECTURE}{How much can three readings tell you?}
+Imagine a square mesh of equal one-ohm links printed on a surface. Exactly one link is open. A technician can measure effective resistance between pairs of points on the perimeter. The measurements must be chosen in advance. A full break in one link is an idealization of a damaged sensing film.
+
+\subt{The conjecture to test}
+Number rows and columns from zero, top to bottom and left to right. Let $A,B,C,D$ be the corners clockwise from top left. Let $E$ be one step to the right of $D$.
+\result{For every $n\ge3$, do the three readings $AB$, $DC$ and $AE$ distinguish all $2n(n-1)$ possible single breaks on the $n\times n$ mesh? If yes, three is optimal in the exact model.}
+\begin{center}
+\begin{minipage}[c]{.38\linewidth}
+\centering\setlength{\unitlength}{1pt}
+\begin{picture}(155,154)
+\color{faint}\linethickness{0.38pt}
+\multiput(19,21)(6,0){20}{\line(0,1){114}}
+\multiput(19,21)(0,6){20}{\line(1,0){114}}
+\color{teal}
+\put(19,135){\circle*{5}}\put(133,135){\circle*{5}}\put(19,21){\circle*{5}}\put(133,21){\circle*{5}}\put(25,21){\circle*{5}}
+\put(9,138){\makebox(8,9){$A$}}\put(134,138){\makebox(8,9){$B$}}
+\put(137,12){\makebox(8,9){$C$}}\put(8,9){\makebox(8,9){$D$}}
+\put(23,6){\makebox(8,9){$E$}}
+\color{gold}\put(55,135){\circle*{5}}\put(51,141){\makebox(8,9){$F$}}
+\end{picture}
+\end{minipage}\hfill
+\begin{minipage}[c]{.59\linewidth}
+\small\textbf{Exact rational experiment}\\[4pt]
+\renewcommand{\arraystretch}{1.24}
+\begin{tabular}{@{}r r r r@{}}
+$n$ & Breaks & Distinct & Half-gap ($\mu\Omega$)\\ \hline
+3&12&12&50,000\\
+5&40&40&956.02\\
+8&112&112&6.402\\
+10&180&180&2.363\\
+15&420&420&0.485\\
+19&684&684&0.094\\
+20&760&760&0.463\\ \hline
+$20^{*}$&760&760&24.857
+\end{tabular}\\[4pt]
+{\footnotesize $^{*}$Add $FC$ with $F=(0,6)$. The schematic shows this $20\times20$ case. Each reading is a pair of terminals.}
+\end{minipage}
+\end{center}
+\subt{Why the fourth measurement is worth studying}
+All 5,316 break cases across sizes $3$ through $20$ were distinguishable within their respective grids. Replacing $AE$ by $AD$ fails at every odd size tested. On the $20\times20$ mesh, the extra reading $FC$ is optimal among all $\binom{76}{2}=2{,}850$ choices \emph{with the first three held fixed}. A numerical search suggested it. Rational arithmetic checked the minimum gap and bounded every alternative by a pair of faults. Other triples or four-probe layouts could do better.
+
+\textbf{Decision.} If the absolute error is below $1\,\mu\Omega$ per reading, four readings give a worst-case guarantee at $n=20$. The original three cannot guarantee recovery for the whole $1\,\mu\Omega$ error budget. This concerns an ideal calibrated network. Contact resistance, component drift and partial cracks need separate tests.
+\refs{\href{https://arxiv.org/pdf/2512.23527}{Fiedorowicz and Basu, Definition 1.2 and \S5} explicitly propose grids. \href{https://pmc.ncbi.nlm.nih.gov/articles/PMC10347165/}{Printed grid microcrack experiments} motivate the application. The calculations here are my own.}
+
+\newpage
+\topic{01\quad SENSOR GRIDS\quad / \quad THE RESEARCH TARGET}{Prove a precision law for the mesh}
+\subt{Why two readings cannot work}
+If a corner never appears as a terminal, cutting either of its incident edges produces the same response. In each case the corner becomes a dangling leaf and carries no current. So two probes must pair off the four corners. For either pairing of parallel sides a reflection preserves each unordered pair, and for the diagonal pairing reflection across a diagonal does the same. Each symmetry exchanges some distinct faults. Thus no two probes suffice, even with access to interior terminals.
+
+\subt{Reduce the physics to an exact calculation}
+Ground one vertex. Write $L$ for the intact reduced Laplacian and $b_t$ for the signed incidence vector of terminal pair $t$, omitting the grounded coordinate. Put $R_t=b_t^\top L^{-1}b_t$. Deleting a unit edge $e$ changes $L$ to $L-b_e b_e^\top$. Each edge lies on a square, so the graph stays connected. The rank-one inverse formula gives the resistance change
+\[
+  D_t(e)=\frac{(b_t^\top L^{-1}b_e)^2}{1-R_e}.
+\]
+The minimum distance between two reading vectors for a probe set $S$ is
+\[
+  \dt(S)=\min_{e\ne f}\max_{t\in S}|D_t(e)-D_t(f)|.
+\]
+For independent coordinate bounds $|\mathrm{error}_t|\le\eta$, all closed error boxes are disjoint exactly when $\dt(S)>2\eta$. If the inequality fails, the midpoint of a closest pair is consistent with both. This explains the half-gaps on page 2. No probability model is required.
+\result{\textbf{The bigger prize.} Determine the order of $\dt_k(n)=\max_{|S|\le k}\dt(S)$ with perimeter terminals, first for $k=4$ and then for growing $k$. Can a constant number of readings achieve a constant fraction of the separation obtained by measuring every boundary pair?}
+\subt{Where I would start}
+\textbf{Get an upper bound.} Compare adjacent parallel edges near the center. A boundary injection creates a smooth potential there. A uniform bound on its first and second discrete differences should bound how well \emph{any} boundary pair distinguishes those two faults. Control $R_e$ in the denominator too.
+
+\textbf{Get a lower bound.} At a target gap $d$, each probe covers the fault pairs it separates by at least $d$. This is a finite set cover. Use exact search to find recurring layouts, then prove separation for a whole family. A certificate of impossibility can use nonnegative weights on fault pairs of total greater than $k$ such that every probe covers weight at most one.
+
+\textbf{Test the model early.} Refit the experiment with intervals for the intact conductances. If two candidate faults can already agree across the interval uncertainty, more nominal digits will not rescue the design. Change the probes or add calibration data instead.
+
+\newpage
+\topic{02\quad WATER NETWORKS\quad / \quad PROPOSED PROBLEM}{When do two leaks look like one?}
+Can a utility rule out a sensor placement before buying instruments? Consider a branched feeder with a known inlet and no loops.
+\subt{A small counterexample you can check}
+Take three unit pipe sections in series, nodes $0,1,2,3$, and known inlet head at 0. In the linear model, put one unit of extra withdrawal at each of 1 and 3. Alternatively put two units at 2. Both give inlet flow change 2 and end pressure loss 4. A sensor at 2 reads a loss of 3 versus 4. Lean checks both claims in \code{Water.ambiguity}.
+
+\subt{The model}
+Let $P_v$ be the path from a fixed-pressure root to $v$. For an edge $e$, the extra flow is the sum of extra withdrawals downstream of $e$. If $r_e$ converts extra flow into incremental head loss, a pressure tap at $v$ sees
+\[
+ y_v=\sum_i x_i\sum_{e\in P_v\cap P_i}r_e.
+\]
+Here $x$ is nonnegative with one or two nonzero entries, each in $[a,b]$, $a>0$. Include the inlet reading $\sum_i x_i$. Give each $r_e$ an independent positive rational interval. Assume known background demand and normalize each reading by its own error allowance.
+\result{\textbf{Question.} On a rooted binary tree, can we choose the minimum number of taps that distinguish every two different leak supports for all allowed withdrawals and pipe coefficients in polynomial time? Otherwise, prove hardness for a specific restricted family.}
+\subt{The key simplification}
+For each fixed support introduce an extra head-loss variable $h_e$ and downstream extra flow $q_e\ge0$. The unknown coefficient can be eliminated exactly using
+\[
+ \underline r_e q_e\le h_e\le\overline r_e q_e .
+\]
+If $q_e>0$ choose $r_e=h_e/q_e$ and otherwise $h_e=0$. Thus indistinguishability of two supports is a rational linear feasibility problem with two copies of the variables and coordinate differences bounded by twice the allowed errors. This permits different calibrations in the two explanations. A shared calibration across repeated tests changes the problem.
+
+\textbf{First project.} Start with a path and then a tree with one fork. Have Lean check either two feasible explanations or a linear combination of inequalities implying $0<0$. Seek a recurrence that retains only the uncertainty at a branch junction.
+
+\textbf{Limit.} This is a static incremental model. Hydraulic transients, uncontrolled demand and loops can change the answer. Test the design against a nonlinear model before discussing deployment.
+\refs{\href{https://doi.org/10.1016/j.automatica.2024.111801}{Molnö and Sandberg, parallel pipes (2024)}. \href{https://doi.org/10.1016/j.sysconle.2025.106255}{Wilhelmsen and Aamo, tree-shaped pipe networks (2025)}. \href{https://pmc.ncbi.nlm.nih.gov/articles/PMC8779686/}{Pressure sensor placement and information theory}. These papers concern related models.}
+
+\newpage
+\topic{03\quad REAL-TIME SWITCHES\quad / \quad SPECIAL CASE OF AN OPEN QUESTION}{Can every link get its turn on time?}
+This is my pick for a solo project centered on Lean. You can search for a counterexample on a laptop. If one exists, its proof can be finite even though the question concerns an infinite stream of transmissions.
+\subt{The precise question}
+A switch has inputs on the left and outputs on the right. Each required link $e$ must transmit at least once in every $p_e$ consecutive slots, where $p_e$ is a positive integer. In one slot the active edges form a matching. Define the load at port $v$ by
+\[
+ \rho_v=\sum_{e\ni v}\frac1{p_e}.
+\]
+\result{\textbf{Conjecture to attack.} If $\rho_v\le5/6$ at every input and output of a finite bipartite graph, is there always a periodic schedule meeting every sliding window?}
+\subt{Why the usual average-rate test falls short}
+A fractional matching decomposition handles rates in aggregate. It need not space the transmissions evenly. On a single port the recent pinwheel result addresses this spacing issue. With two endpoints the choices must agree at both ends, so scheduling each port separately is insufficient.
+
+Biktairov and coauthors ask the general graph version in Question 6.1 using poly density. In the bipartite case the normalized matching polytope gives exactly the maximum port load. Indeed a fractional edge demand can be scaled to integer edge multiplicities, then decomposed by bipartite edge coloring. This explains the passage from their condition to this one.
+\subt{A counterexample would have a checkable proof}
+Record the number of consecutive missed slots for each edge, from 0 to $p_e-1$. A matching resets its edges to zero and increments all others. Drop transitions that reach a deadline. A directed cycle in this finite graph gives a periodic schedule. Conversely any infinite valid run repeats a state. Thus a proof of infeasibility can provide a strictly decreasing integer ranking on every allowed transition. It must cover all states, or a closed set containing the all-zero start.
+
+\textbf{Start with the first hard structure.} Bipartite graphs of degree at most two are easy under the hypothesis. All $p_e\ge2$, so alternate two edge colors. Search degree three, first on small graphs with cycles sharing vertices. Use a solver to prioritize hard instances and a separate checker for certificates. Failure to find a short cycle alone proves nothing.
+
+\textbf{Lean starting point.} \code{SwitchQuestion} states the claim with a common integer denominator. \code{Switch.schedule} checks a $3\times3$ example right at load $5/6$, including wraparound. Reordering the same four slots breaks the deadline. Real switches may also have reconfiguration delay and variable packet length.
+\refs{\href{https://arxiv.org/pdf/2411.06292}{Biktairov et al., Question 6.1}. \href{https://arxiv.org/abs/2606.27104}{Single-port pinwheel theorem}. \href{https://experts.illinois.edu/en/publications/design-of-a-crossbar-voq-real-time-switch-with-clock-driven-sched/}{Real-time crossbar scheduling}.}
+
+\newpage
+\topic{04\quad PHOTONICS\quad / \quad SPECIAL CASE OF AN OPTIMALITY PROBLEM}{Can two spare photons do better?}
+A Bell measurement tries to identify which of four joint quantum states arrived. Some optical detections are conclusive. Others leave several possibilities. The task is to increase the fraction of conclusive outcomes while keeping the chance of a wrong declaration exactly zero in the ideal model.
+\result{\textbf{Target.} Use four equiprobable dual-rail Bell inputs, two independent single photons in distinct extra modes, a passive fixed $6\times6$ complex unitary and ideal photon-number-resolving detection. Is the best unambiguous success probability exactly $5/8$?}
+\subt{Why this particular resource budget matters}
+Olivo and Grosshans exhibit a $5/8$ scheme with two unentangled photons and six output modes. Their analytical treatment imposes polarization structure. Their numerical search of more general interferometers does not establish the unrestricted optimum. Bayerbach and coauthors report an experiment using an auxiliary state with ideal success $62.5\%$ and observed success $(57.9\pm1.4)\%$. That experiment is useful evidence of the gap between the ideal and laboratory models.
+\subt{A finite target with a continuous search space}
+Four photons in six modes give $\binom94=126$ number patterns. For pattern $m$, let $A_{j,m}(U)$ denote its amplitude for Bell input $j$. Count it toward $j$ only if every other amplitude is zero. Then
+\[
+ P(U)=\tfrac14\sum_{j=1}^4\sum_{m:\ A_{i,m}(U)=0\ \forall i\ne j}|A_{j,m}(U)|^2.
+\]
+Each amplitude is a sum or difference of two matrix permanents with repeated output indices, divided by the Bell and occupation normalizations. Small perturbations can turn a zero into a nonzero amplitude. This is why a floating-point success record is weak evidence here.
+\subt{How I would attack it}
+\textbf{First, recover the known circuit.} \code{BellBench.lean} checks scaled row orthogonality, all 126 output patterns, integral division, normalization, and the four conclusive probabilities $(1,1,1/4,1/4)$ for one real circuit. This is an exact calculation within the stated optical rule. It does not derive that rule from physics.
+
+\textbf{Next, search for better zero patterns.} Quotient output permutations and phases. Explore a small circuit family with exact algebraic beam splitters. A genuine improvement needs an exact unitary and an exact decision table. An upper bound needs to cover the allowed continuous family. Proving it only for real orthogonal matrices leaves the complex case open.
+
+\textbf{Impact test.} Fix detector count and photon source assumptions, then compare usable success under common losses. Extra modes, entangled ancillas, active squeezing and feedback define other questions.
+\refs{\href{https://arxiv.org/pdf/1806.01243}{Olivo and Grosshans, Table I, Fig. 1 and \S V}. \href{https://doi.org/10.1126/sciadv.adf4080}{Bayerbach et al., Science Advances (2023)}.}
+
+\newpage
+\topic{05\quad MATERIALS IMAGING\quad / \quad PROPOSED STRENGTHENING}{How many views can a false crystal survive?}
+In discrete tomography, suppose a planar slice is an unknown finite subset of $\Z^2$. A projection records how many occupied sites lie on each parallel lattice line. Two different configurations can yield exactly the same data. Such a pair is called a switching component after their common sites are removed.
+\subt{A six-site example}
+\[
+ A=\{(0,0),(1,2),(2,1)\},\qquad B=\{(0,1),(1,0),(2,2)\}.
+\]
+Both multisets of $x$ values are $\{0,1,2\}$ and so are both multisets of $y$ values. Both have $x-y$ values $\{-1,0,1\}$. A fourth view using $x+y$ distinguishes them. The integer pairs here specify line normals. The proof \code{Tomography.ghost} checks all four projections.
+\subt{The gap after a recent result}
+Let $\psi(m)$ be the smallest $n$ for which \emph{some} $m$ distinct directions admit two different $n$-site sets with identical projections. A December 2026 preprint by Alpers gives a quadratic lower bound. In the plane the upper bound cited there is, for every $\varepsilon>0$,
+\[
+ \frac{m^2}{9}-O(m\log m)\le \psi(m)\le O_\varepsilon(m^{3+\varepsilon}).
+\]
+\result{\textbf{Mathematical target.} Is $\psi(m)\ge c\,m^{2+\delta}$ for some fixed $\delta>0$ and $c>0$? A construction with $\psi(m)=m^{2+o(1)}$ along an infinite sequence would answer this negatively.}
+\subt{A practical problem to tackle alongside it}
+A microscope cannot choose arbitrary viewing angles. For a bounded field of view and a short experimentally allowed list of normals, select $k$ views maximizing the minimum projection distance between two admissible configurations. Count corruptions by whole views or individual bins and state which one you choose. A Hamming distance of at least $2t+1$ corrects $t$ arbitrary corruptions in that unit.
+
+\textbf{First attack.} Encode the difference by a signed grid with entries in $\{-1,0,1\}$. Every selected line must sum to zero for an exact ambiguity. Minimize positive support, then certify minimality by ruling out smaller supports. For an unbounded lattice, a box search proves an upper bound only. Try to turn observed patterns into scalable families.
+
+\textbf{Limit.} The preprint concerns a worst choice of directions. Choosing the best views is a different quantifier. Neither statement alone gives a dose reduction for a scanner. Off-lattice motion, finite resolution and the imaging model all matter.
+\refs{\href{https://arxiv.org/pdf/2612.15212}{Alpers, Theorem 1.1 and introduction, 9 Dec 2026}. \href{https://doi.org/10.1137/080715706}{Matoušek et al., the best-direction problem}. \href{https://pubmed.ncbi.nlm.nih.gov/18082327/}{Simulated gold nanocrystal study}.}
+
+\newpage
+\topic{06\quad RADIOTHERAPY PLANNING\quad / \quad PUBLISHED QUESTION}{Can two rows share one fast algorithm?}
+A simplified step-and-shoot delivery device exposes a contiguous interval in each open row. The exposure weight is the same in every open row of a segment. Given an already specified integer intensity map, how few segments reproduce it exactly?
+\subt{The question from the algorithms literature}
+Let $A$ be an $m\times n$ matrix of integers in $[0,H]$. A segment consists of a positive integer weight $w$ times a binary matrix whose ones form at most one interval in each row. The sum of the segments must be $A$. Biedl and coauthors give an algorithm fixed-parameter tractable in $H$ for one row and ask about a small number of rows.
+\result{\textbf{Target the first coupled case.} For $m=2$, find an exact algorithm running in $f(H)n^c$ time where $c$ is independent of $H$. A parameterized hardness proof ruling this out under standard complexity assumptions would also settle an important part of the question.}
+\subt{Where the extra row changes the problem}
+\[
+ \begin{pmatrix}1&0&1\\2&2&2\end{pmatrix}
+ =
+ \begin{pmatrix}1&0&0\\1&1&1\end{pmatrix}
+ +
+ \begin{pmatrix}0&0&1\\1&1&1\end{pmatrix}.
+\]
+The lower row by itself needs one segment of weight two. In the joint plan it is better represented by two segments of weight one, sharing the upper row's exposures. Lean checks the decomposition and the impossibility of producing both positive levels with one weight.
+
+\subt{A useful exact reduction}
+A row plan has a vector $u=(u_1,\dots,u_H)$ counting intervals of each weight. Given plans with counts $u,v$, the minimum number of combined segments is $\sum_w\max(u_w,v_w)$. Indeed at weight $w$ at most one interval from each row can share an exposure, and arbitrary pairing realizes the bound with empty rows for leftovers.
+
+\textbf{First attack.} For each column, a row is represented by a partition of its intensity into active weights. On entering the next column, continue as many intervals of each weight as possible. Count new starts. There are few active states for fixed $H$, but tracking the vector of accumulated starts can cost $n^{O(H)}$. Look for a provably compact representation of the achievable count profiles. Try first to falsify discrete convexity of their upward closure.
+
+\textbf{Impact test.} Evaluate segment count and computational time at realistic ranges of $H$. The abstraction excludes leaf travel, interlocking constraints, dose computation and clinical review. A reduction in segment count does not establish a treatment benefit.
+\refs{\href{https://cs.uwaterloo.ca/research/tr/2011/CS-2011-08.pdf}{Biedl et al., \S5, 2011}. \href{https://doi.org/10.3390/a8040999}{Later integer programming treatment, 2015}. This older question carries the highest risk of a solution under different terminology.}
+
+\newpage
+\topic{07\quad CHARGING DEPOTS\quad / \quad PROPOSED TARGET}{The cost of not knowing the next arrival}
+A vehicle arrives with a known departure time, an energy requirement and a maximum charging rate. No information about later vehicles is guaranteed. The operator wants to meet all deadlines while keeping the aggregate load smooth.
+\subt{Fix the model before comparing any bounds}
+In equal slots let $x_{it}\ge0$ be the energy assigned to vehicle $i$, zero outside its window, at most its cap in any slot and summing to its required energy. Assume every vehicle is individually feasible, no discharging and no shared hard cap. Let
+\[
+ P_t=\sum_i x_{it},\qquad C=\sum_t P_t^2,\qquad
+ R(\mathcal A)=\sup_{I:\,\mathrm{OPT}(I)>0}\frac{C_{\mathcal A}(I)}{\mathrm{OPT}(I)}.
+\]
+The offline optimum knows all arrivals. The online rule sees the current arrivals before it acts. The square is a proxy for load concentration and resistive losses at fixed voltage.
+\result{\textbf{Proposed target.} Does there exist a deterministic online rule with $R\le2$ for every finite instance in this model? A finite adversarial family forcing $R>2$ would also be a strong result. Two is a research target, not a claimed known threshold.}
+\subt{A small lower bound in Lean}
+One job of energy $y>0$ is available for both slots. Give it $x$ in slot one. A second job with energy $y$ may arrive for slot two only. Both caps equal $y$. The two possible ratios are
+\[
+ \frac{x^2+(y-x)^2}{y^2/2},\qquad
+ \frac{x^2+(2y-x)^2}{2y^2}.
+\]
+The larger is at least $10/9$, with equality at $x=2y/3$. The theorem \code{Charge.two_futures} verifies the cross-multiplied inequality over integers, covering rational schedules by clearing denominators. This is a simple teaching case, far from a competitive new bound.
+
+\subt{How to make the search consequential}
+Tang and coauthors report $2.39$ for ORCHARD in their model. Winschermann and coauthors analyze job-specific speed limits and show the performance of two other policies. Check continuous versus slotted time, the objective and feasibility assumptions before claiming any improvement.
+
+\textbf{First attack.} Search a tree of arrival histories. A variable for the action at each node forces all futures with the same observed history to share that action. For a ratio $r$ require a cost at most $r\,\mathrm{OPT}$ on every leaf. For a lower bound produce a weighted sum of those inequalities contradicted by completing squares. Verify the offline benchmarks separately using feasible plans and matching dual bounds.
+
+\textbf{What to reject.} A failure using only integer charging decisions does not rule out fractional policies. A better average on historical traces cannot certify a worst-case guarantee.
+\refs{\href{https://arxiv.org/pdf/1310.3580}{Tang, Bi and Zhang, Theorem 1}. \href{https://doi.org/10.1287/opre.2024.1044}{Winschermann et al., Operations Research (2026)}.}
+
+\newpage
+\topic{STARTING WORK\quad / \quad REPRODUCIBILITY}{What to do in the first week}
+\result{\textbf{Start with the mesh.} A counterexample to the three-measurement conjecture would still leave a valuable problem. You would have found a layout that fails and could use the same calculations to design a more reliable one.}
+\subt{Days 1--2. Reproduce the result and try to break it}
+Run the supplied scripts. Reverse a pair of terminals, permute the grid by a symmetry and replace $AE$ with $AD$. The first two changes should preserve distances when the whole setup is transformed consistently. The last produces collisions at odd sizes in the supplied scan. Independently solve every damaged $3\times3$ network. Check that the current balance holds on every vertex.
+\subt{Days 3--4. Turn the margin into a theorem}
+For a fixed threshold $d$, construct one set per boundary probe containing the pairs it distinguishes to gap $d$. Solve a covering problem. Try to prove the best four-probe gap when all four probes may vary, starting at $n=5$. Record the fault pairs that repeatedly block better designs. They suggest families for a general upper bound.
+\subt{Days 5--7. Decide whether the result survives a physical model}
+Request or measure tolerances on a small passive test grid, or use documented component ranges. Allow intact links to vary. Decide whether one common calibration is available for each specimen. Compare the attainable margin to uncertainty before adding more grid sizes. If calibration dominates the effects, that observation should change the theorem you pursue.
+
+\subt{Verification record}
+\textbf{Lean 4.19.0, standard library only.} All three source files compiled. The research statements are definitions. The checked examples have no admitted proofs. The package includes a run script, version pin and axiom log.
+\begin{itemize}\setlength{\itemsep}{3pt}\setlength{\parskip}{0pt}
+\item \code{MeshBench.lean} checks 36 voltage solutions and the exact gap $56/560$ on $3\times3$. It states the arbitrary-size conjecture. The general electrical derivation and the lower bound of three are given in prose.
+\item \code{BellBench.lean} verifies the integer calculation for a single circuit. \code{Starts.lean} contains five further examples plus general statements for switching and lattice tomography. None of the seven research targets is claimed solved.
+\item \code{mesh_scan.py} and \code{extra_probe.py} use exact rational comparisons. The larger grid results are computational evidence outside Lean. The second script can also propose a fourth probe numerically and then certify the result exactly.
+\end{itemize}
+\subt{Research hygiene}
+Before claiming a solution, search both the application name and the mathematical formulation. Match assumptions and quantifiers. Ask an expert in the application which idealization most changes their decision. A kernel check establishes precisely the formal statement supplied to it.
+\end{document}
+

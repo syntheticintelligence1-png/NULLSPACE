@@ -1,0 +1,4 @@
+opposed target 63/50 boxes 583 max upper 1.2597338678395915 PASS
+common target 22/25 boxes 369 max upper 0.8799622058431817 PASS
+plateau trial energy upper 3.110093301303296 certified lower 8/25 PASS
+disk endpoints -1323/500 31/25 center -703/1000 radius 1943/1000

@@ -1,0 +1,15 @@
+FINE truth and MID inverse, fixed contact scale 0.08, independent contacts for every drive.
+One sphere and contact array, 12 paired Gaussian noise draws at SD 2e-6 per raw voltage.
+Pilot and final errors are Euclidean norms in the raw six coordinates.
+Predicted RMS uses the noise Jacobian with nominal contacts at the pilot, fixed selected drives.
+h          method       med_pilot  med_final  rms_final  max_final  med_predicted   better_pilot
+ 
+0.07000000 original     0.2633    0.02624    0.03203    0.0666    0.07884      12/12
+0.07000000 optimized    0.2633    0.009205    0.01186    0.02111    0.01231      12/12
+Optimized improves on original in 10/12 paired draws.
+0.03500000 original     0.009414    0.01797    0.02716    0.06709    0.03509      2/12
+0.03500000 optimized    0.009414    0.004597    0.006651    0.01285    0.006425      10/12
+Optimized improves on original in 11/12 paired draws.
+0.00437500 original     0.003792    0.02538    0.03307    0.07947    0.03065      2/12
+0.00437500 optimized    0.003792    0.004137    0.004825    0.008857    0.006024      4/12
+Optimized improves on original in 12/12 paired draws.

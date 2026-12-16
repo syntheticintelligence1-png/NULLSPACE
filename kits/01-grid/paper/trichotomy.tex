@@ -1,0 +1,197 @@
+\subsection{The sharp cost of compressing the signal into one or two numbers}
+\label{sec:trichotomy}
+
+Here $\lambda\in[1/10,1]$ is unknown. A scalar transfer measurement
+chooses balanced drive and pickup vectors $b,c$ on the boundary,
+each of $\ell^1$ norm at most one. Its output is the change from
+baseline of $c^\top u_b$. The special choice $b=c$ measures power.
+The norm convention here counts both injected and withdrawn current.
+Write $T_r(n)$ for the largest worst-case $\ell^\infty$ distance
+between distinct locations with $r$ such fixed transfer measurements.
+The two candidate losses may be chosen independently. Write $P_r(n)$
+for the analogous optimum with powers only. Drives may differ between
+measurements. By the rank-one formula the signal vector at edge $e$ is
+\[
+ \gamma_e(\lambda)\,p_e,\qquad
+ (p_e)_j=\nabla_e u_{b_j}\,\nabla_e u_{c_j},\qquad
+ \gamma_e(\lambda)=\frac{\lambda}{1-\lambda R_e}.
+\]
+The gain range for every edge contains $[1/9,2]$ and lies in
+$[1/10,4]$, since $1/2\le R_e\le3/4$.
+
+\begin{theorem}[Output count and precision]\label{thm:trichotomy}
+For a square grid of side $n\ge3$,
+\[
+\begin{array}{c|cc}
+ \text{number of scalars}&\text{general transfer}&\text{power only}\\ \hline
+ 1&T_1(n)=\exp(-\Theta(n^2))&P_1(n)=0\\
+ 2&T_2(n)=\Theta(n^{-4})&P_2(n)=\Theta(n^{-4})\\
+ r\ge3&T_r(n)=\Theta(n^{-3})&P_r(n)=\Theta(n^{-3})
+\end{array}
+\]
+The constants in the last row are independent of $r$. The first row
+allows arbitrarily precise programming of the boundary coefficients.
+\end{theorem}
+
+\begin{proof}
+\textbf{A common ceiling.}
+For each transfer measurement use the difference of the two power
+changes with drives $b+c$ and $b-c$, divided by four. Both drives
+have norm at most two. The central pair of edges and the common
+gain $1/8$ used in Theorem~\ref{thm:gridvar} work simultaneously
+for every such drive. Thus even arbitrarily many transfers give
+separation at most $5/(2n^3)$.
+
+\textbf{One power.}
+At an interior vertex the four signed potential differences sum to
+zero. If all vanish, any two incident edges have identical signals.
+Otherwise the two largest absolute differences have ratio at most
+three. Their squares differ by a factor at most nine, so gains
+from $[1/9,2]$ can equalize their readings exactly.
+
+\textbf{One or two transfers.}
+Take a set of $N\asymp n^2$ edges in the central half of the grid.
+For each unit-norm boundary vector the field at each such edge is
+$O(n^{-1})$ by Lemma~\ref{lem:kernel}, summing the single-source
+bounds against the coefficients. Hence for one or two measurements
+$M=\max_e\|p_e\|_2=O(n^{-2})$ on this set. Suppose the minimum
+distance $\delta$ for the design is positive.
+
+For one scalar, at most one coefficient can vanish. At least
+$k\ge(N-1)/2$ others have the same sign. Their absolute values in
+increasing order must grow by a factor exceeding two at each step,
+since $[1,2]$ is a common gain interval. For $k\ge2$, comparing the
+first two at gain one gives $\delta\le M\,2^{2-k}$.
+
+For two scalars, at most one point has $\|p_e\|_2<\delta/2$.
+In each shell
+\[
+ R/2<\|p_e\|_2\le R,\qquad
+ R=M2^{-j}\ge\delta/2,\qquad j=0,1,\ldots,
+\]
+choose the gain $R/\|p_e\|_2\in[1,2]$. The resulting points lie
+on a circle of radius $R$. Their Euclidean chord distances are
+at least $\delta$, hence each consecutive arc has length at least
+$\delta$. There are at most $2\pi R/\delta$ points, also valid
+for a singleton. Summing gives $N\le1+4\pi M/\delta$ and thus
+$\delta=O(n^{-4})$.
+
+\textbf{One transfer attaining exponential precision.}
+There is an explicit mathematical way to distinguish all sites
+with a single scalar. It requires a large dynamic range.
+Use integer coordinates $0\le i,j\le m=n-1$. Put $s=1024$ and
+$t=s^{8n}$. For $a\in\{s,t\}$ let $q_a>1$ be the larger root of
+\[
+ q_a+q_a^{-1}=a+a^{-1}-4.
+\]
+Monotonicity gives $a/2<q_a<a$. Define
+\[
+ u(i,j)=t^i(-q_t)^j,\qquad v(i,j)=s^i(-q_s)^{-j}.
+\]
+The sum of the four neighbour ratios for each field is four, so
+both fields are harmonic at all interior sites. Take the drive
+$Lu$ and pickup $Lv$, divided respectively by
+$8n^2t^{2m}$ and $8n^2s^m$. These balanced vectors are supported
+on the boundary. Their norms are at most one because
+$\|Lw\|_1\le8n^2\|w\|_\infty$.
+
+Before normalization the field products on the vertical and
+horizontal edges starting at $(i,j)$ are respectively
+\[
+ B Q^{i+j} C^i,\qquad B Q^{i+j} C^i D,
+ \qquad
+ \begin{aligned}
+ B&=(q_t+1)(1+q_s^{-1}),\\
+ Q&=q_t/q_s,\qquad C=ts/Q,\\
+ D&=(t-1)(s-1)/B.
+ \end{aligned}
+\]
+They are all positive. Within one value of $i+j$, in order of
+increasing $i$ with vertical before horizontal, successive factors
+are at least $\min(D,C/D)$. Since
+$s^2/2<C<2s^2$ and $s/16<D<2s$, this minimum exceeds $40$,
+indeed it is at least $64$. Between levels the factor is at least
+$Q/(C^m D)>64$, using $Q>t/(2s)$ and $m=n-1$.
+Missing boundary edges simply omit entries. The smallest product
+is at least one, so allowing independent gains in $[1/10,4]$
+still leaves a gap greater than one before normalization. Thus
+\[
+ T_1(n)\ge (64n^4 t^{2m}s^m)^{-1}=\exp(-O(n^2)).
+\]
+All coefficients can even be rational. For $a\ge1024$ let
+\[
+ T_*(a)=\frac{(a+1)(2a+1)}{a},\qquad
+ Q_*(a)=\frac{a(2a+1)}{a+1}.
+\]
+Direct substitution gives $T_*(a)+1/T_*(a)-Q_*(a)-1/Q_*(a)=4$ and
+$T_*(a)/2<Q_*(a)<T_*(a)$. The variant checked in \texttt{Single.lean}
+uses $a=10^{15n}$, $s=T_*(1024)$ and $t=T_*(a)$, with respective
+roots $Q_*(1024)$ and $Q_*(a)$. Direct substitution gives
+$64\le D\le 5000$, $320000\le C\le 10^8$ and $Q\ge a/2048$,
+so $64D\le C$ and $64 C^mD\le Q$ as required. With these bases,
+if both a wave's coordinate ratios and their reciprocals are at
+most $M$ in absolute value, its boundary load has norm at most
+$8n M^{2m+1}$ for $M\ge1$. Indeed, extend the wave one step beyond
+each side and use harmonicity. Each of the $4n$ missing edges
+contributes a difference of magnitude at most $2 M^{2m+1}$.
+Using $M=4a$ and $M=4096$ for the two waves gives the certified gap
+\[
+ T_1(n)\ge\frac{1}{(8n)^2(4\cdot 10^{15n}\cdot4096)^{2n-1}}.
+\]
+The rational coefficients have $O(n^2)$-bit numerators and
+denominators by the displayed formulas.
+
+The construction concerns localization. If the loss could be
+arbitrarily close to zero, any two nonzero coefficients of the
+same sign would instead have overlapping signal intervals.
+
+\textbf{Powers attaining the remaining two rates.}
+We give a construction so that the power-only claims do not require
+signed pickups. In integer coordinates set
+\[
+ U=x+y,\qquad V=x^2-y^2,\qquad W=xy,\qquad F=V+4m W.
+\]
+Use the Laplacian of each stated potential as the boundary drive.
+These polynomials are harmonic in the interior and
+\[
+ \|LU\|_1\le4n,\qquad
+ \max(\|LV\|_1,\|LW\|_1)\le4n^2,\qquad
+ \|LF\|_1\le16n^3.
+\]
+Indeed the two sides for $x^2$ contribute boundary coefficients
+$1$ and $2m+1$ after the constant interior term is removed,
+and those for $-y^2$ have opposite signs with the interior terms
+cancelling. For $xy$ the four side contributions have magnitudes
+at most $m$. The bound for $F$ follows by addition.
+
+Use forward increments. The two digits $A_e=\nabla_e V$ and
+$B_e=\nabla_e W$ are $(2i+1,j)$ on horizontal and $(-(2j+1),i)$
+on vertical edges starting at $(i,j)$. Thus the pair determines
+the location. So does $K_e=A_e+4m B_e$, since $|A_e|<2m$.
+In particular $|K_e|\le4n^2$.
+
+Always use the first power with potential $U/(4n)$. For two powers
+add the potential $U/(8n)+F/(64n^3)$. For three powers instead
+add $U/(8n)+V/(32n^2)$ and $U/(8n)+W/(32n^2)$. Each drive has
+norm at most one. The resulting signals are
+\[
+ \frac{\gamma_e(\lambda)}{16n^2}\,(1,z_1^2,\ldots,z_{r-1}^2),
+ \quad
+ (z_j)_{j=1}^{r-1}=
+ \begin{cases}
+ (1/2+K_e/(16n^2)) & r=2,\\
+ (1/2+A_e/(8n),1/2+B_e/(8n)) & r=3.
+ \end{cases}
+\]
+All $z_j$ lie in $[1/4,3/4]$. Between distinct locations some
+$z_j$ differs by at least $1/(16n^2)$ or $1/(8n)$, respectively.
+Squaring retains at least half that gap. For independent gains
+$g,g'$, the elementary inequality
+\[
+ g|z_j^2-(z'_j)^2|\le
+ |g z_j^2-g'(z'_j)^2|+|g-g'|
+\]
+and $g\ge1/10$ give
+$P_2(n)\ge 1/(10240 n^4)$ and $P_3(n)\ge 1/(5120 n^3)$.
+Additional scalars may be ignored.
+\end{proof}

@@ -1,0 +1,15 @@
+One sphere, 20 disks, z=0.08 on drive 1 and +10% or -10% on drive 2.
+Disjoint = max voltage discrepancy against one static contact vector equal to the active value on each pad.
+Dense = max voltage discrepancy from first-contact vector, projected off all shared diagonal effects.
+h              disjoint        dense         disjoint slope    dense slope
+0.07000000   3.135136e-05   2.294556e-02
+0.03500000   2.353495e-06   9.150210e-02        3.73565      -1.99559
+0.01750000   1.668474e-07   3.656176e-01        3.81820      -1.99846
+0.00875000   1.120550e-08   1.462037e+00        3.89625      -1.99957
+0.00437500   1.059792e-09   5.847695e+00        3.40235      -1.99989
+0.00218750   1.477480e-10   2.339031e+01        2.84257      -1.99997
+0.00109375   1.945253e-11   9.356078e+01        2.92511      -1.99999
+0.00054688   2.494015e-12   3.742427e+02        2.96342      -2.00000
+0.00027344   3.156850e-13   1.496970e+03        2.98191      -2.00000
+0.00013672   3.970739e-14   5.987880e+03        2.99101      -2.00000
+0.00006836   4.978866e-15   2.395152e+04        2.99552      -2.00000

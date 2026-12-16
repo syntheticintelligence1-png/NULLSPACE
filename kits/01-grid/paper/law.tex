@@ -1,0 +1,242 @@
+\section{A matching layout of ordinary pair measurements}
+\label{sec:law}
+
+The loss of precision at an empty stretch of boundary gives the
+right exponents. The proof below uses a family of finite layouts and
+a compactness argument. Its constants are existential.
+
+\begin{theorem}[The sampling law]\label{thm:main}
+There are absolute constants $K,c,C>0$ such that, for all $n\ge3$
+and $k\ge K$, putting $p=5$ for a full break and $p=6$ for an
+unknown loss in $[1/10,1]$, the corresponding optimal separation is
+bounded by
+\[
+ c\min\{n^{-3},(k/n)^p\}\ \le\ \Delta_k^{(p)}(n)\ \le\
+ C\min\{n^{-3},(k/n)^p\}.
+\]
+In particular $\Theta(n^{2/5})$ fixed, ordinary pair measurements
+are necessary and sufficient to preserve some absolute positive
+fraction of the full-data margin for breaks. For unknown loss
+the corresponding count is $\Theta(n^{1/2})$.
+\end{theorem}
+
+Here $\Delta_k^{(5)}=\Delta_k$ and
+$\Delta_k^{(6)}=\Delta_k^{\rm var}$. The threshold $K$ is independent
+of both $n$ and $k$. This statement does not fix the best exponent
+at $k=3$ or $4$. The two upper estimates follow immediately from
+Theorems~\ref{thm:gridbounds} and~\ref{thm:gridvar}, using the
+central bound when $d_k$ is too small. For the lower estimate we
+first describe the design, then give the analytic details.
+
+\subsection{A layout with local groups of contacts}
+
+Place vertices at half-integers in $[0,n]^2$. Use scales
+$H,2H,4H,\ldots$ up to $n$, appending $n$ itself, for any $1\le H\le n$.
+Fix an integer $J\ge 2$. At scale $L$ take the nearest boundary
+vertices to a mesh of spacing at most $L/J$ along each side (use
+$\lceil nJ/L\rceil$ equal intervals). Always include the four corner
+vertices. Divide each side into at most $1+n/L$ intervals of length
+at most $L$. Around each interval form a group of all the same-scale
+vertices on all sides within Euclidean distance $JL$ of the interval.
+Measure every pair within each group. Omit duplicates and loops.
+
+There are $O_J(1)$ contacts per group and $O_J(n/H)$ pairs in all,
+by summing a geometric series. In particular, for any moving edge
+with nearest-side depth $d$, put $s=\max\{H,d\}$. Some scale is in
+$[s,2s]$. As $s,J\to\infty$, a group at this scale near the
+projection of the edge contains approximations, with errors $o(s)$,
+to any fixed finite list of boundary poles at distance $O(s)$.
+It also contains the actual corner vertex whenever the corner is
+at bounded scaled distance. The number of poles needed in the proof
+at a time is finite. The complete group matters because the
+polarization identity
+\[
+ 2(z_i-z_a)(z_j-z_a)=(z_i-z_a)^2+(z_j-z_a)^2-(z_i-z_j)^2
+\]
+recovers all mixed products of pair fields, with the same gain factor.
+Thus any two bounded linear combinations on a fixed list have
+product discrepancy bounded by a constant times the maximum pair
+discrepancy.
+
+\input{kernel}
+
+\subsection{Separation of limiting profiles}
+
+Here is the local fact we need about the limiting kernels.
+Use $Z$ for a limiting edge midpoint and $P$ for a varying pole on
+an open side interval, away from the points being compared. Regard
+functions of $P$ modulo constants, since a pair takes a difference.
+For an interior horizontal edge the profile is the function
+$\partial_X G(Z,P)$. The vertical profile uses $\partial_Y$.
+When a midpoint approaches a reflecting side, use the tangential
+derivative for a tangential edge and the second normal derivative
+for a normal edge, after dividing the vanishing first derivative
+by normal distance. At a corner take the corresponding second
+derivative. All our limits have a finite side because $d/s\le1$.
+
+\begin{lemma}[Local independence]\label{lem:local}
+Each of these profiles is nonconstant. Two profiles proportional
+modulo constants have the same point and the same orientation,
+except that the two orientations at a corner can agree up to sign.
+Away from a corner, the profile and its two parameter derivatives
+are linearly independent modulo constants. The parameters are
+the Cartesian coordinates at an interior point and the tangential
+coordinate and squared normal distance at a side.
+\end{lemma}
+
+\begin{proof}
+Use symmetry of the kernel to treat each derivative as a function of
+the source variable. Away from the finitely many indicated points
+it is harmonic in that variable, since differentiation removes
+the constant background. Its normal derivative is zero on the
+open interval. If a combination is constant there, subtract that
+constant. Even reflection across the interval gives a harmonic
+function with both Cauchy data zero. All derivatives vanish by the
+Laplace equation, hence it vanishes throughout the connected interior
+away from the points by real analyticity.
+
+Inspect the singularities of this combination. In a neighborhood of
+each point the kernel is a sum of $-(2\pi)^{-1}\log|P-Z|$ and its
+local reflected images, plus a smooth function. This follows also
+by removing the fundamental solution from the periodic Green
+equation. Differentiating in $Z$ at a side doubles the singular
+part for even numbers of normal differentiations, and at a corner
+gives a factor four for derivatives even in both coordinates.
+The orders of the poles of a derivative of order $j$ are read
+from the real or imaginary part of $(P-Z)^{-j}$ in complex
+coordinates. Distinct points cannot cancel. The two first derivatives
+at an interior point are independent. At a side the tangential
+derivative and the second normal derivative have different orders.
+At a corner the two second derivatives have opposite leading terms.
+
+For the parameter assertion in the interior, the three derivatives
+for a horizontal profile are $G_X,G_{XX},G_{XY}$. The two second
+derivatives have independent angular parts. In coordinates $(T,N)$
+tangent and normal to a side, the tangential triple at $N=0$ is
+$G_T,G_{TT},G_{TNN}/2$. The normal triple, from $G_N/N$, is
+$G_{NN},G_{TNN},G_{NNNN}/6$. In each triple the three singular
+orders are distinct and all leading coefficients are nonzero.
+This proves the assertions.
+\end{proof}
+
+In particular, one can choose three differences of pole values so
+that the three columns formed by a profile and its two derivatives
+are independent. Otherwise the span of all evaluation differences
+would be a proper subspace and some nonzero combination would be
+constant. Choose a nonzero first entry. Dividing the other two
+entries by it gives a two-dimensional map with invertible derivative.
+For the actual lattice interpolants the maps converge in $C^1$ by
+Lemma~\ref{lem:kernel}, also when poles are rounded. They are uniformly
+inverse Lipschitz on a small convex neighborhood of the limiting
+point. Indeed the derivative is uniformly close there to a fixed
+invertible matrix, so integration on a segment gives a lower
+Lipschitz bound. At a side use a one-sided neighborhood in the
+squared normal coordinate.
+
+\input{corner}
+
+\subsection{Uniformity across locations and scales}
+
+We now prove that for some fixed $J,c>0$ and all sufficiently large
+$H\le n$ the layout separates all distinct locations by at least
+\begin{equation}\label{eq:two-scales}
+ c\min\{n^{-3},H^{-p}\}.
+\end{equation}
+Write $a_e$ for the actual gain at a candidate, so
+$1/10\le a_e\le4$ in both models. In the full-opening case
+$a_e=\alpha_e$. If the claim fails, take $J\to\infty$, $H\to\infty$
+and offending pairs $e,f$ of distinct edges with maximum discrepancy
+$\epsilon=o(\min\{n^{-3},H^{-p}\})$. This follows by testing
+$J=j$, $H\ge j$, $c=1/j$ along the integers. Pass throughout to
+subsequences to fix orientations, nearest sides and limits.
+
+For each edge let $d$ be its distance to the nearest side,
+$\ell$ its distance to the nearer of the two sides perpendicular
+to the edge, and
+\[
+ s=\max(H,d),\qquad b=\min(s,\ell),\qquad W=b/s^2 .
+\]
+In particular $\ell$ is an integer at least one. Take $e$ with
+larger $s$, breaking a tie by larger $b$, and from now on use
+$s,b,W$ for $e$. Translate to $e$ and divide distances by $s$.
+For local poles avoiding the limiting point, the edge response
+in voltage units divided by $W$ converges to a nonzero multiple of
+the appropriate limiting profile difference. This is the ordinary
+derivative limit if $\ell/s$ stays positive, and the divided normal
+derivative limit otherwise. Moreover $\epsilon=o(W^2)$. Indeed, if $s>H$ then $W=1/s$, and if $s=H$ then $W\ge H^{-2}$.
+Choose a pair with nonzero limiting profile difference by
+Lemma~\ref{lem:local}.
+
+\paragraph{The second edge stays in the same scaled picture.}
+If the distance $R$ between the candidates satisfies $R/s\to\infty$,
+the field at $f$ of these poles is $O(1/R)$ by
+Lemma~\ref{lem:kernel}. When $b/s$ stays positive this is $o(W)$.
+Otherwise $s=H$ eventually, both scales equal $H$ and
+$\ell_f\le\ell_e=b=o(s)$ by the tie rule. Odd reflection gives
+the improved bound $O(\ell_f/R^2)=o(W)$ since the short segment
+to the normal side remains remote from the contacts. Both cases
+contradict the small discrepancy with gains bounded above and below.
+
+Consequently $f$ has a finite limiting point after passage to a
+subsequence. Normalize its field at the \emph{same} scale $s$ by
+$W'=\min(s,\ell_f)/s^2$. Choose a pole pair giving a nonzero limit
+at $f$ while avoiding both locations. The upper bound at $e$ forces
+$W'=O(W)$. Using a pair nonzero at $e$ gives the reverse bound.
+Take limits of $W'/W$ and both gains. For every finite list of
+nonsingular side poles all squared differences of the two limiting
+profiles then agree up to one fixed positive factor. Subtract a
+common reference value and polarize. This shows the profiles are
+proportional modulo constants, with a single choice of sign
+(fix one nonzero difference). Thus the two limits coincide, with
+the same orientation except possibly at a corner.
+
+If this point is a corner, $s=H$ eventually and both radii are
+$o(H)$. The result of Section~\ref{sec:corner} gives equality of
+the edges. For a finite limiting square its side length in scaled
+units is at least one, and for an unbounded limit the corner domain
+is a quadrant. Both were covered there.
+
+\paragraph{The two points coalesce away from a corner.}
+Use the three evaluation differences following Lemma~\ref{lem:local}.
+The first field has magnitude comparable to $W$ at both edges,
+and all three are $O(W)$. The two ratios are recovered by dividing
+mixed products by the first squared field, so each ratio discrepancy
+is $O(\epsilon/W^2)$. Thus the parameter distance in scaled coordinates
+is $O(\epsilon/W^2)$ by the uniform inverse Lipschitz bound.
+
+At an interior limit $W\asymp s^{-1}$. The distance is
+$o(s^2 n^{-3})=o(s^{-1})$, smaller than one lattice step for
+parallel edges. At a flat side we have $s=H$. For tangential
+edges $W\asymp H^{-1}$, so the distance is $o(H^{2-p})$.
+The tangential coordinate changes by at least $H^{-1}$ if it changes,
+and squared normal coordinates of distinct depths differ by at
+least $H^{-2}$. This also forces equality.
+
+For normal edges let $x,x'$ be the tangential coordinates and
+$a,a'$ the positive integer depths, both $o(H)$. Now $W=a/H^2$ and
+\begin{equation}\label{eq:normal-last}
+ \frac{|x-x'|}{H}+\frac{|a^2-a'^2|}{H^2}
+       =o(H^{4-p}/a^2).
+\end{equation}
+Thus $x=x'$ eventually. For unknown severity $p=6$ also forces
+$a=a'$. For a full opening, suppose instead that $a<a'$ after
+reordering. The first selected field is $a H^{-2} F$ where $F$
+is bounded away from zero and is uniformly Lipschitz in the scaled
+squared depth by Lemma~\ref{lem:kernel}. The analogous expression
+holds with primes. The transverse margins are bounded below by a
+positive multiple of $H$, so \eqref{eq:foster-local} gives
+$\alpha_f a'^2-\alpha_e a^2\ge a'^2-a^2$. Consequently
+\[
+ |\alpha_f a'^2 F'^2-\alpha_e a^2 F^2|
+ \ge (a'^2-a^2)\left(c_0-O(a^2/H^2)\right)
+\]
+for some $c_0>0$. This contradicts $H^4\epsilon=o(1)$.
+All cases contradict distinctness, proving \eqref{eq:two-scales}.
+
+\paragraph{Counting the measurements.}
+Let $C_0 n/H$ bound the number of pairs for the fixed $J$. For
+$k\ge 2C_0$ take $H=\max\{n^{3/p},C_0n/k\}$.
+Then $H\le n$ and the design uses at most $k$ pairs, with gap
+at least a constant times $\min\{n^{-3},(k/n)^p\}$ for large $n$.
+Increase $K$ to include all boundary pairs at the finitely many
+smaller sizes. This proves Theorem~\ref{thm:main}.

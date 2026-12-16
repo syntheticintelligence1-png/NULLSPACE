@@ -1,0 +1,37 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+Checking Leaf.lean
+'HiddenCorner.same_readout' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HiddenCorner.leaf_equivalent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HiddenCorner.three_spoke_corner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HiddenCorner.two_spoke_partial' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Cube.lean
+'HiddenCorner.Cube.retained_edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HiddenCorner.Cube.cube_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking CubeResponse.lean
+'HiddenCorner.Cube.unique_response' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Commute.lean
+'ContactCommutator.compare_scenarios' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContactCommutator.comm_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContactCommutator.project_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking CornerJets.lean
+'CornerJets.quadratic_cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CornerJets.quartic_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CornerJets.matched_losses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CornerJets.weighted_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+Joint import
+'HiddenCorner.same_readout' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HiddenCorner.leaf_equivalent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HiddenCorner.three_spoke_corner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HiddenCorner.two_spoke_partial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HiddenCorner.Cube.retained_edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HiddenCorner.Cube.cube_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HiddenCorner.Cube.unique_response' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContactCommutator.compare_scenarios' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContactCommutator.comm_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContactCommutator.project_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CornerJets.quadratic_cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CornerJets.quartic_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CornerJets.matched_losses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CornerJets.weighted_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+PASS 5 modules and 14 axiom checks

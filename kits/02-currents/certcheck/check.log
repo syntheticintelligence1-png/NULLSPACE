@@ -1,0 +1,40 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+minimal.py SHA256 b1719542b494630333d8f5d10772c1fec2e7551f3e618edcaa9a0e59acf4bdda
+K 1 M 9 rank 15 prime 191 det 109
+sites [(-1, -1, 0), (-1, 0, 0), (-1, 1, 0), (0, -1, 0), (0, 0, 0), (0, 1, 0), (1, -1, 0), (1, 0, 0), (1, 1, 0)] centers [(0, 0, 1)] roots {2: 134, 3: 24, 5: 177}
+currents [(1, -4, 3, -1, -2, 3, 3, -1, -2), (0, -2, 3, -3, 0, 4, -2, 1, -1)]
+minor in row order (pad,drive), zero-based [(1, 0), (1, 1), (2, 0), (3, 0), (4, 0), (5, 0), (6, 0), (7, 0), (8, 0), (5, 1), (2, 1), (6, 1), (4, 1), (7, 1), (3, 1)]
+Raw 225 bytes SHA256 42e11e988188c8b28d1ebea2a566aed71fba0bf90371312eeeda765bf201e91a
+Data191.lean agrees with minimal.py
+Checking Data191.lean
+Checking Inverse191.lean
+'Minor191.prime191' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Minor191.dot_certificate' does not depend on any axioms
+'Minor191.left_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Design191.lean
+'Minor191.ordering' does not depend on any axioms
+'Minor191.distinct_labels' does not depend on any axioms
+'Minor191.balanced' depends on axioms: [propext]
+'Minor191.radicals' depends on axioms: [propext]
+'Minor191.raw_entries' depends on axioms: [propext]
+'Minor191.match_minor' depends on axioms: [propext, Quot.sound]
+'Minor191.design_left_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Minor191.recovery' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Minor191.identifiable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Minor191.allData_identifiable' depends on axioms: [propext, Classical.choice, Quot.sound]
+Joint import
+'Minor191.prime191' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Minor191.dot_certificate' does not depend on any axioms
+'Minor191.left_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Minor191.ordering' does not depend on any axioms
+'Minor191.distinct_labels' does not depend on any axioms
+'Minor191.balanced' depends on axioms: [propext]
+'Minor191.radicals' depends on axioms: [propext]
+'Minor191.raw_entries' depends on axioms: [propext]
+'Minor191.match_minor' depends on axioms: [propext, Quot.sound]
+'Minor191.design_left_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Minor191.recovery' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Minor191.identifiable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Minor191.allData_identifiable' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+PASS 3 modules and 13 axiom checks

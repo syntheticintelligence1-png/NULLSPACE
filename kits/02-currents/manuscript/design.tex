@@ -1,0 +1,30 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,top=0.98in,bottom=.96in,left=1.04in,right=1.04in,headheight=16pt,headsep=21pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr,titlesec}
+\definecolor{ink}{HTML}{132D42}
+\definecolor{sea}{HTML}{006D70}
+\definecolor{fade}{HTML}{526778}
+\definecolor{paper}{HTML}{EDF5F4}
+\usepackage[colorlinks=true,linkcolor=sea,urlcolor=sea,citecolor=sea]{hyperref}
+\hypersetup{pdfauthor={Research note},pdfsubject={One-face inverse problems}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{sea}\bfseries INVERSE PROBLEMS\quad / \quad\hdr}
+\fancyhead[R]{\footnotesize\sffamily\color{fade}RESEARCH DRAFT\quad 15 DEC 2026}
+\fancyfoot[L]{\footnotesize\sffamily\color{fade}\shorttitle}
+\fancyfoot[R]{\small\sffamily\bfseries\color{sea}\thepage}
+\renewcommand{\headrulewidth}{.4pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\renewcommand{\baselinestretch}{1.035}
+\titleformat{\section}{\color{ink}\sffamily\Large\bfseries}{\color{sea}\thesection}{.7em}{}
+\titleformat{\subsection}{\sffamily\large\bfseries\color{ink}}{\thesubsection}{.65em}{}
+\titleformat{\paragraph}[runin]{\bfseries\color{ink}}{}{0pt}{}
+\titlespacing*{\section}{0pt}{14pt plus 3pt minus 3pt}{5pt}
+\titlespacing*{\subsection}{0pt}{10pt plus 3pt minus 2pt}{3pt}
+\titlespacing*{\paragraph}{0pt}{5pt plus 1pt}{.5em}
+\newcommand{\headline}[1]{{\color{ink}\sffamily\bfseries\fontsize{25}{28}\selectfont#1\par}\vspace{6pt}}
+\newcommand{\blurb}[1]{\begingroup\setlength{\fboxsep}{11pt}\noindent\colorbox{paper}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\endgroup\par}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\widowpenalty=7000\clubpenalty=7000
+\allowdisplaybreaks[1]
+\renewcommand{\labelitemi}{\(\bullet\)}

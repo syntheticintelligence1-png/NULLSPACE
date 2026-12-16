@@ -1,0 +1,168 @@
+\newpage
+\section{Twenty-one drives cancel the nuisance parameters}
+\label{sec:protocol}
+
+For a mask $m$ on the face and balanced patterns $f,g$ such that
+$mf,mg$ are balanced, write
+\[
+ C_mT(f,g)=T(mf,g)-T(f,mg).
+\]
+Products here are pointwise. At each terminal the contact contribution is
+$r_i m_i f_i g_i-r_i f_i m_i g_i=0$. The cancellation requires only that
+the series terms stay fixed within a run. For an array of triples write
+$C$ for the map collecting these coordinates. In particular
+\begin{equation}
+ CT=c^{-1}CB+g_e C(d_e\otimes d_e). \label{eq:ct}
+\end{equation}
+We give the entire list below. A pair of integers means the face pattern
+$b_{pq}$ of Section~\ref{sec:one-face-modes}. The mask $C_\ell(y)$ is the
+unscaled cosine, and similarly for $x$.
+
+\paragraph{Location measurements.} In each row of the table take every
+$f\in\mathcal M$ and every combination of the listed masks and $g$.
+\[
+\begin{array}{lll}
+\toprule
+ \text{mask }m&\text{pattern }g&\text{number of triples}\\
+\midrule
+ C_\ell(y),\ \ell=6,7 &(p,q),\ p=1,2,\quad q=0,6,7&144\\
+ C_\ell(x),\ \ell=6,7 &(q,1),\quad q=0,6,7&72\\
+\bottomrule
+\end{array}
+\]
+\paragraph{Reference measurements.} For $m=C_6(y)$ also take all ordered
+pairs $f,g$ in the set
+\[
+ \mathcal D=\{(1,0),(1,6),(2,0),(2,6),(1,1),(1,7)\}.
+\]
+Use the entry $m=C_6(y), f=(1,0), g=(1,6)$ as the anchor, denoted by a star.
+The list including repetitions has $216+36=252$ coordinates.
+
+\paragraph{Drives and error budget.}
+For $n\ge15$ all patterns are balanced, as is seen by the cosine product
+formula. Symmetry permits driving $g$ and $mg$ and reading with $mf$
+and $f$. The identity $2C_\ell C_q=C_{|\ell-q|}+C_{\ell+q}$ reduces
+everything on the drive side to the following 21 distinct modes:
+\[
+ (1,q),\ (2,q),\ (q,1)\quad(q\in\{0,1,6,7,12,13,14\}),
+ \qquad (1,5).
+\]
+The mode $(1,1)$ occurs twice in this display. The extra mode $(1,5)$
+comes from the reference set. Every actual drive and pickup has norm at
+most one. The coefficient sum for synthesizing a masked drive is at most one.
+
+Set $R_j=(CB)_j/(CB)_*$ and form the fixed outputs
+\begin{equation}
+ (\mathcal P T)_j=\frac{(CT)_j-R_j(CT)_*}{2(1+|R_j|)}.
+ \label{eq:project}
+\end{equation}
+The unit model computes $B$. No measurement of the intact body is needed.
+The total absolute weight is at most one, so an error at most $\eta$ per
+normalized transfer gives error at most $\eta$ per output.
+The location signal is exactly $g_e\mathcal P(d_e\otimes d_e)$.
+
+\subsection{Why the reference subtraction preserves separation}
+On the cosine basis the unit form $B$ is diagonal. With
+$\nu_0=1$ and $\nu_p=1/2$ for $p>0$, the entry at $(p,q)$ is
+$\nu_p\nu_q G_{pq}(0)/n^2$, using the function $G$ from
+Section~\ref{sec:one-face-modes}. For fixed indices,
+\[
+ \frac{G_{pq}(0)}n\longrightarrow
+ \frac{\coth r}{r},\qquad r=\pi\sqrt{p^2+q^2}.
+\]
+For fixed $p>0$, $G_{pq}(0)$ decreases strictly as $q$ increases. Indeed it
+is the first diagonal element of $(P+(t_p^2+t_q^2)I)^{-1}$ for the path
+Laplacian $P$, strictly decreasing in the positive shift by diagonalization.
+
+On $\mathcal D$, the matrix $C_{C_6(y)} B$ has three skew-symmetric
+two-by-two blocks in the listed order. Each upper off-diagonal entry is a
+positive constant times $(G_{pq'}(0)-G_{pq}(0))/n^2$ for the paired
+$q<q'$. This follows by expanding each cosine product, or by using
+the equality of the two unweighted cosine inner products
+$\langle mf,g\rangle=\langle f,mg\rangle$. The three constants are
+$1/4,1/4,1/8$. Each block has smallest singular value $\gtrsim1/n$,
+by the strict decrease, the limit above and the finitely many remaining
+sizes. Thus the anchor is nonzero and all $|R_j|$ are bounded independently
+of $n$.
+
+Let $L$ be a difference of two weighted drop outer products. The
+restriction of $C_{C_6(y)}L$ to $\mathcal D$ has rank at most four, since
+each fault gives the difference of two rank-one matrices. Put
+$\beta=(CL)_*/(CB)_*$. Test $CL-\beta CB$ on the six-by-six block against
+a unit vector in the kernel of the first matrix. The preceding lower bound
+on the singular values of $CB$ gives
+\[
+  |\beta|/n\ \lesssim\ \|CL-\beta CB\|_\infty
+  \ \lesssim\ \|\mathcal P L\|_\infty .
+\]
+Here the infinity norm is the largest absolute entry. Only constant-size
+matrices occur, so conversion to operator norm costs a fixed factor.
+Since $\|CB\|_\infty\lesssim 1/n$, we obtain
+\begin{equation}
+                 \|CL\|_\infty\lesssim\|\mathcal P L\|_\infty .
+ \label{eq:rank-scale}
+\end{equation}
+This bound uses the entire reference block. One anchor alone removes the
+intact term algebraically, but by itself would give no such estimate.
+
+\input{gram}
+
+\subsection{Combining the angle and the three-column test}
+Let $e$ be the first candidate and $e'$ the second. Extend the notation
+$U_e(f)=n^2d_e(f)/s_e$ by linearity to every drive used in the protocol.
+Set
+\[
+ L=g_e d_e\otimes d_e-g_{e'}d_{e'}\otimes d_{e'},\qquad
+ \rho_e=\begin{cases}1& e\text{ tangential},\\
+ 1-k/n&e\text{ normal}.\end{cases}
+\]
+We use two independent test vectors in the proof. The instruments
+already record all their component readings and need no knowledge of the
+candidate locations.
+
+First, by \eqref{eq:modal-minor}, there is a unit vector $w$ on the
+12 low modes with
+\[
+                 w\cdot U_{e'}=0,\qquad |w\cdot U_e|\gtrsim n^{-4}.
+\]
+Take the two coordinates giving the largest minor, exchange the entries
+of $U_{e'}$ with one sign changed, and divide by their Euclidean norm.
+This denominator is bounded above and the minor is nonzero.
+
+Second, use the three patterns $g$ from the Gram estimate for $e$.
+Write $u,u'$ for the restrictions of $U_e,U_{e'}$ to these three columns
+and $v_\ell$ for the vector of $U_e(m_\ell g)$ on them. Choose a unit
+$h\in\mathbb R^3$ orthogonal to both $u$ and $u'$. The least singular
+value bound on $[u,v_6,v_7]$ gives
+$\max_{\ell=6,7}|h\cdot v_\ell|\gtrsim\rho_e$.
+For such an $\ell$, evaluate the corresponding twelve-by-three block:
+\[
+ w^\top (C_{m_\ell} L) h
+      =-g_e n^{-4}s_e^2\,(w\cdot U_e)(h\cdot v_\ell).
+\]
+The first term for each candidate vanishes by $h$, and the remaining
+term for $e'$ vanishes by $w$. Therefore
+\[
+ \|\mathcal P L\|_\infty \gtrsim \|CL\|_\infty
+       \gtrsim n^{-8}s_e^2\rho_e \gtrsim n^{-10}.
+\]
+For a tangential edge $s_e\ge1/n$. For a normal edge,
+$s_e^2\rho_e=(k/n)^2(1-k/n)\ge 1/(4n^2)$, by splitting at $k=n/2$.
+The loss of sensitivity immediately below the measuring face is thus
+included in the estimate. Together with Section~\ref{sec:corner-upper}
+this proves the theorem. \hfill$\square$
+
+\paragraph{Decoder and noise.}
+Compute the finite template $a_e=\mathcal P(d_e\otimes d_e)$ for each
+edge from the explicit drop formulas. For observed vector $y$, minimize
+$\|y-t a_e\|_\infty$ over candidates and $1/20\le t\le4$. This is a
+one-dimensional interval problem per edge. At trial tolerance $r$, intersect
+$[1/20,4]$ with the intervals given by $|y_j-t (a_e)_j|\le r$.
+A zero coefficient requires $|y_j|\le r$. Alternatively minimize
+Euclidean distance by clipping $y\cdot a_e/\|a_e\|_2^2$ to the allowed
+interval. The proof used only the amplitude bounds, so it separates the
+whole enlarged family of segments. No two locations fit under coordinate
+noise less than half their minimum gap. The Euclidean rule loses at most
+a fixed factor because the output count is fixed. This is a finite template
+search, with $3n^2(n-1)$ locations, and gives no claim of constant decoding
+time or optimality of the number of drives.

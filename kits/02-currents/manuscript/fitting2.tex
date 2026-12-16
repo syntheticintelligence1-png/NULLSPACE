@@ -1,0 +1,137 @@
+\section{An algebraic fit and a convergent correction}
+\label{sec:fit}
+
+The leading small-ball model yields a second inverse procedure.
+Its initialization is a global algebraic optimization. The same
+optimization can be reused with a changed right side to reach the
+accuracy of the nonlinear model. This separates the complexity
+of the geometric inverse from the evaluation of the forward map.
+
+\paragraph{Algebraic part.}
+Work first in Section~\ref{sec:small} and rescale the readings by
+$2\pi$. Write $x=(\theta,t)$ where $t=2\pi\mathbf d$. Allow all
+$t\in\mathbb R^M$, extending only the correction by the floor rule
+in Section~\ref{sec:profile}. The joint distance is
+$D(x,x')=\rho_\delta(\theta,\theta')+\|t-t'\|$.
+Use the ideal data $f_0(x)$ obtained by applying the two currents
+and taking voltage differences for the matrix
+\[
+  \operatorname{diag}(t)+2\pi F\left(
+     \alpha N+\alpha\sum_j\{\delta^3 A_j D_{x_j}
+                              +\delta^5 B_j Q_{x_j}\}\right),
+\]
+where $F$ samples the kernel omitting the homogeneous diagonal
+singularity. Write $e_0(x)$ for the difference between the full
+extended prediction and $f_0(x)$. For sufficiently small scales,
+\begin{equation}
+ \|\Delta f_0\|\ge cD,\qquad
+ \|\Delta e_0\|\le L D,\qquad
+ \|e_0\|\le B,\qquad
+ L\le C(h^2+\delta),\qquad B\le C(h^2+\delta^6).
+ \label{eq:algfit}
+\end{equation}
+Indeed the proof of the point estimate in Section~\ref{sec:small}
+allows arbitrary diagonal shifts. Removing the multiple-scattering
+remainder changes its gain by at most $C\delta$. Its absolute cost
+is $O(\delta^6)$. The disk correction satisfies \eqref{eq:clipgain}.
+Exactly the same reasoning works with the four currents of
+Section~\ref{sec:pos}, after adding the position distance to $D$,
+by the moving-site estimates there.
+
+For a semialgebraic body prior, such as boxes with clearance and
+contrast inequalities, the task
+\[
+                  \min_x \|f_0(x)-y\|_\infty
+\]
+is a finite real polynomial optimization with auxiliary variables.
+At each possible count impose one positive square root variable
+per distance, clear positive denominators and impose upper and
+lower residual inequalities with a common variable to be minimized.
+All factors of $\pi$ cancel in the kernel columns upon rescaling.
+The body coordinates stay in compact sets. The minimizing $t$ may
+be restricted to a bounded set by comparing with any test fit
+and using the positive lower gain on pure diagonal shifts.
+Consequently the minimum is attained. Quantifier elimination over
+the reals and sample selection give a finite procedure at rational
+or real algebraic inputs. This is a statement about computability,
+with no favorable runtime bound. The deterministic choices with
+transcendental entries admit sufficiently close rational perturbations
+by compactness. No explicit rounding threshold follows from that fact.
+Real observations and computed forward corrections may instead
+be rounded with stated absolute errors.
+
+\paragraph{Convergence from a single algebraic fit.}
+Write $Y=f_0(x_*)+e_0(x_*)+\xi$, $\|\xi\|_\infty\le\epsilon$.
+First fit $f_0$ to $Y$, obtaining $x_0$. Then fit $f_0$ to
+$Y-e_0(x_j)$, obtaining $x_{j+1}$. Allow a residual tolerance
+$t_{\rm fit}$ above each global minimum. For $D_j=D(x_j,x_*)$
+the true state as competitor and the triangle inequality give
+\[
+  cD_0\le2(B+\epsilon)+t_{\rm fit},\qquad
+  cD_{j+1}\le 2L D_j+2\epsilon+t_{\rm fit}.
+\]
+An error of at most $a$ in evaluating a right side adds at most
+$2a$ to the residual tolerance. For $2L<c$ it follows that
+\begin{equation}
+ D_j\le (2L/c)^jD_0+
+               \frac{2\epsilon+t_{\rm fit}}{c-2L}.
+ \label{eq:fitrate}
+\end{equation}
+No bound on the contact magnitudes enters $D_0$. In particular
+the first algebraic fit alone suffices for the full noise order
+when $h^2+\delta^6\lesssim\epsilon$ and the fit tolerance is of
+that order. For smaller errors the correction uses forward
+evaluations of the actual electrode problem. This argument gives
+a limit in the noiseless case with exact optimization. It does
+not express the general finite-disk inverse by a finite list
+of field operations.
+
+\subsection{Concrete designs at the local minimum}
+
+The supplied integer check \texttt{minimal.py} gives fully specified
+patterns at the sharp local count for $K=1,2,3$. For $K=1$
+choose the nine sites of $\{-1,0,1\}^2$ in increasing lexicographic
+order, with nominal ball center $(0,0,1)$. The two patterns, before
+normalizing each, are
+\[
+ \begin{pmatrix}
+  1&-4&3&-1&-2&3&3&-1&-2\\
+  0&-2&3&-3&0&4&-2&1&-1
+ \end{pmatrix}.
+\]
+Both are balanced. For the others the coordinates and currents
+are printed in \texttt{minimal.txt}. For each layout use columns
+for the $M$ isolated shifts, then $2\pi N$ and, for each nominal
+center, $2\pi$ times $D_x$, its three center derivatives and $Q_x$.
+Set every body diagonal to zero, an allowed column operation
+since all self columns are present. Measure with the two currents
+and use the first electrode as reference.
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+Balls & Disks & Independent columns & Prime & Minor modulo prime\\
+\midrule
+1 &9&15&191&109\\
+2 &14&25&191&17\\
+3 &19&35&5711&5433\\
+\bottomrule
+\end{tabular}
+\end{center}
+The check uses the multiquadratic specialization justified in
+Section~\ref{sec:pos}. All roots, row orders and reductions are
+reproducible from the included script. Explicitly, with
+$g_a=\nabla_x |a-x|^{-1}$, $H_a=\nabla_x^2 |a-x|^{-1}$, the
+dipole, translation and quadrupole entries after rescaling are
+$2g_a\cdot g_b$, $2(H_ag_b+H_bg_a)$ and $H_a:H_b/3$.
+Full column rank on this limiting span and the compact limit
+argument imply the local estimate at sufficiently small positive
+radii and fixed disk centers. These certificates
+give no numerical lower bound for finite-area gains.
+
+As a separate check, \texttt{nine.py} computes the positive-radius
+Jacobian in the finite spectral model. With $h=0.05$ and contrast
+$0.37$, the smallest singular value after projecting off the
+bulk and nine contact derivatives decreases from about
+$5.62\cdot10^{-7}$ at radius $0.32$ to $1.58\cdot10^{-11}$
+at radius $0.04$, using log radius. Full rank is compatible with
+severe noise sensitivity.

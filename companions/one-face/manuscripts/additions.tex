@@ -1,0 +1,54 @@
+\subsection{What changes with the layout}
+For a suitable symmetric layout the order $\varepsilon^6$ is attained
+already for $M=4$, and for every larger $M$. Put four centers at the
+vertices of a square whose two diagonals are reflection axes of the
+face, numbered cyclically. For example take equal displacements along
+the positive and negative coordinate axes from the face center.
+Add any further distinct centers on one of those axes, avoiding the
+vertices. Set
+\[
+ A_{12}=A_{34}=1,\qquad A_{23}=A_{41}=-1
+\]
+with symmetric counterparts and all other entries zero. This matrix has
+zero row sums and unit maximum entry. For each center $i$ there is a
+reflection through that center preserving the body and the square, and
+reversing the signs in $A$. The entire local trace
+$\operatorname{tr}(A B_i^*L_i B_i)$ therefore vanishes. In detail,
+the reflection acts unitarily on disk $i$ and commutes with $L_i$.
+It takes the first four columns of $B_i$ to the same columns permuted
+by the reflection. These columns involve only the source disk and
+the receiving disk, so other centers need not be preserved. Invariance
+of the pairings and the change of sign of the coefficients give zero.
+Equation \eqref{cem:expansion} now gives the upper bound.
+
+For $M=2,3$ the diagonal determines a symmetric matrix with zero row
+sums. At $M=3$, for example, $2A_{12}=A_{33}-A_{11}-A_{22}$.
+Normalization forces some $|A_{ii}|\ge 2/3$. Varying that contact alone
+in \eqref{cem:schur} gives variation at least
+$2(b-a)/(3\pi\varepsilon^2)-O(1)$ since $B$ is bounded in the scaled
+spaces. The same formula gives an $O(\varepsilon^{-2})$ upper bound on
+variation. Thus four is the minimum count for \emph{some} layout to
+attain the sixth-power order. Theorem 3 works for every fixed layout
+with at least eight centers.
+
+\newpage
+\subsection{A consequence for unknown contrast}
+On the bounded cube let $\sigma_\lambda=1-\lambda\chi_D$ for a fixed
+measurable inclusion $D$ in the interior and $0<\lambda<1$. Suppose a
+single fixed linear functional cancels contacts for every contrast in
+a nonempty open subinterval, with its value allowed to vary with
+$\lambda$. It must also cancel them at $\lambda=0$. Indeed, at each
+fixed contact vector the grounded variational operator is affine in
+$\lambda$. Its quadratic form on pairs $(u,U)$, modulo common constants,
+is
+\[
+ \int_\Omega \sigma_\lambda|\nabla u|^2+
+ \sum_i z_i^{-1}\int_{E_i}|u-U_i|^2 .
+\]
+It is coercive locally uniformly for $\lambda<1$, by comparison with
+the homogeneous form [1]. A Neumann series about each fixed contrast
+therefore gives a real analytic inverse. The difference between outputs
+at two contact settings vanishes on the contrast interval and hence
+also at zero. By Theorem 1 the functional must vanish on the space of
+symmetric, grounded transfer data. This conclusion requires one set of
+coefficients across contrasts and does not exclude nonlinear estimators.

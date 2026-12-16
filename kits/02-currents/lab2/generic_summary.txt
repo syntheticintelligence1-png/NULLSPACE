@@ -1,0 +1,11 @@
+Two simultaneous spheres, constrained to separate preassigned left and right boxes.
+25 disks, two full-support random balanced unit l1 drives. All 36 unknowns fitted.
+Success for a pair requires BOTH spheres to meet the single-sphere criteria.
+The first three statistics are per-sphere fractional medians, over 24 spheres.
+The next two are per-case medians. Last columns are counts.
+sd         center/R    radius     kappa   bulk b     worst z    sign    balls   pairs  maxit
+ 0.0e+00     0.00084  0.001466  0.003617 2.244e-06  0.003293   24/24  24/24  12/12   1
+ 2.0e-06     0.01293   0.03805   0.07489  3.18e-05  0.002912   24/24  18/24   6/12   1
+ 2.0e-05     0.07817    0.1166    0.2358 0.0002907  0.003366   24/24   8/24   1/12   1
+ 2.0e-04      0.5402      0.11    0.6717   0.00239   0.02809   24/24   0/24   0/12   1
+RMS projected signal min/median/max 0.00021903 0.00040703 0.0005489

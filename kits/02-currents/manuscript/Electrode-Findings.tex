@@ -1,0 +1,116 @@
+\input{design}
+\usepackage{graphicx}
+\def\hdr{RESEARCH BRIEF}
+\def\shorttitle{Two currents for three-dimensional impedance tomography}
+\hypersetup{pdftitle={What two current patterns can recover},pdfsubject={Finite electrodes on one boundary patch}}
+\begin{document}
+\headline{What two current patterns can recover}
+\textsf{\large\color{sea}A three-dimensional inverse problem with unknown contacts}\par
+
+\blurb{\textbf{The result to review.} Under a single current, a change
+in the contacts can hide every small movement of a ball. With two
+currents and fixed contacts, the proposed sharp local minimum is
+\textbf{nine electrodes for one ball and fourteen for two}.
+Both patterns use the same patch. No healthy reference scan enters the calculation.}
+
+\subsection*{Why those numbers arise}
+In a half-space or a ball, take $K$ separated spherical inclusions.
+Count three center coordinates, a radius and a conductivity ratio
+per inclusion, one background resistivity and one contact
+resistivity per electrode. Two patterns on $M$ electrodes yield
+$2(M-1)$ voltage differences. Reciprocity costs one equation.
+\[
+        2M-3\ \ge\ 5K+1+M
+        \quad\Longrightarrow\quad
+        \boxed{M\ge 5K+4.}
+\]
+The hard part is attaining equality. For small disks, write the
+exact response as the sum of a diagonal self term, the sampled
+body response and a controlled correction. The proof counts
+which layouts and pairs of currents could miss a body change
+after \emph{any} diagonal shift. Almost every design at the local
+count avoids those failures near a specified body. The correction
+accounts for contact-dependent current redistribution within the
+disks. Reconstruction uses a nonlinear fit.
+
+\subsection*{A design you can check}
+Place disks on the nine points of $\{-1,0,1\}^2$ in lexicographic
+order. For a small ball near $(0,0,1)$, normalize each row below
+by its sum of absolute values.
+\[
+\begin{pmatrix}
+1&-4&3&-1&-2&3&3&-1&-2\\
+0&-2&3&-3&0&4&-2&1&-1
+\end{pmatrix}
+\]
+The limiting matrix for the unnormalized currents has a $15$-row
+minor equal to $109$ modulo $191$. The package gives the arithmetic
+for one, two and three balls. Passing from this matrix to finite
+disks requires the estimates in the paper.
+
+\subsection*{Where the result applies}
+The global sufficient count is $10K+5$ for up to $K$ balls with
+radii bounded below. Assume positive clearances, contrasts away
+from zero, known sites and sufficiently small electrodes in a
+fixed open patch. Contacts may include shunts and arbitrarily large
+finite values. The model assumes ideal current control and measures
+voltages on driven pads too. Neither the admissible electrode size
+nor the noise amplification constant has a numerical guarantee.
+
+\subsection*{The price of a narrow patch}
+For a small sphere on the patch axis, halving grid pitch and disk
+radius together costs roughly a factor of $16$ in the weakest
+signal as the patch shrinks. The five powers are $2,3,3,4,4$.
+A separate derivative calculation gave $1.999,3.000,3.000,4.000,3.999$.
+
+\newpage
+\headline{When contacts change between readings}
+In a half-space, let disk radius $h$ decrease on a fixed layout.
+Allow independent contact changes before every reading, with a
+fixed positive lower bound on contact resistivity. For a smooth
+six-parameter one-ball family, the analytical bounds below concern
+worst-case body error with exact voltage data and enough electrodes.
+\begin{center}\small
+\begin{tabular}{@{}llr@{}}
+\toprule
+Protocol & Mechanism & Error order\\
+\midrule
+Fixed finite list & Two disjoint drives attain the bound & $\Theta(h^3)$\\
+Two pilots, six new drives & Two passive pads suppress drift & $O(h^6)$\\
+Same number of drives & Four passive pads estimate drift & $O(h^7)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The sixth power is sharp after a fixed finite pilot list if each
+adaptive drive has at most three passive pads and active current
+fractions bounded below. The four-pad rate is an upper bound.
+With zero contact allowed the powers become $2,4,5$.
+Voltage error $\epsilon$ adds $C\epsilon$ to the upper estimates.
+
+\begin{center}
+\includegraphics[width=.82\linewidth]{feedback.pdf}
+\end{center}
+{\small\color{fade}\textbf{One simulated voltage difference.}
+Two passive contacts change by $+10\%$ and $-10\%$. A current
+selected from the first readings reduces the resulting voltage
+change. The smallest differences use a flux identity in the
+numerical model. They are below ordinary subtraction accuracy.}
+
+\subsection*{A separate test on 24 fresh simulated spheres}
+At $h=0.035$, with a new contact array on each drive and raw noise
+standard deviation $2\cdot10^{-6}$, the two pilots passed 14 cases.
+Adding six drives passed 15 with the initial rule and \textbf{22 with
+selection for lower noise amplification}. At $h=0.004375$ the
+pilots alone passed 23 and the revised design passed 22. A pass
+requires center error within $0.1$ radii, radius within $10\%$,
+conductivity ratio within $20\%$ and correct contrast sign.
+These 20-disk tests use fewer sites than the 26 sufficient for
+the two-passive theorem. A separate 48-disk calculation tests one
+step of the four-passive construction at a known body.
+
+\vfill
+{\small\color{fade}\textbf{Evidence.} Fourteen Lean modules check
+selected algebra and recovery arguments. The continuum proofs await
+independent review. The trials are synthetic. The work supplies
+no clinical validation or general conductivity recovery theorem.}
+\end{document}

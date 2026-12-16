@@ -1,0 +1,13 @@
+4 x 4 | 48 direct solves | both location decoders correct on all cases
+Maximum absolute parameter errors | conductivity 2.33e-14 | fractional loss 4.85e-14
+5 x 5 | 80 direct solves | both location decoders correct on all cases
+Maximum absolute parameter errors | conductivity 9.17e-14 | fractional loss 6.42e-14
+10 x 10 | 360 direct solves | both location decoders correct on all cases
+Maximum absolute parameter errors | conductivity 8.94e-13 | fractional loss 4.01e-13
+Example from (11,7) to (11,8) with c=0.55836429, loss=0.42270385
+Raw s1, s2, s3, sJ, s4 -0.000150108990936 -0.000112581743202 2.2516348641e-05 1.85759876289e-05 0.0223752122439
+Inferred endpoint IDs (151, 171) recovered c and loss 0.55836429 0.42270385
+20 x 20 | 1520 direct solves | both location decoders correct on all cases
+Maximum absolute parameter errors | conductivity 5.27e-12 | fractional loss 5.02e-12
+31 x 31 | 3720 direct solves | both location decoders correct on all cases
+Maximum absolute parameter errors | conductivity 1.01e-11 | fractional loss 1.27e-11

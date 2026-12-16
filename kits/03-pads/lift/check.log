@@ -1,0 +1,4 @@
+uniform bound 199199/2250000000 8.853288888888889e-05 required 1/10000 node conductance 12000000
+quarter-face bound 2659657/27000000000 9.850581481481482e-05
+indices [54, 70] node error <= 3.013512744e-06 common midpoint ppb 5768145 SNR 44.77927661657573
+indices [0, 38] node error <= 2.981716573e-06 common midpoint ppb 7363039 SNR 42.658857983566776

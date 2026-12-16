@@ -1,0 +1,8 @@
+grade,thickness_mm,pieces_or_films
+Cu,2,128
+Ni,0.003,768
+SAC305,0.025,384
+CuNi10,9.9535,128
+CuNi10,7.969,128
+430,7.969,32
+NiCr40,7.969,32

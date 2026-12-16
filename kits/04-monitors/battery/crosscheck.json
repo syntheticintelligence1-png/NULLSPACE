@@ -1,0 +1,14 @@
+[
+  {
+    "name": "intact",
+    "relative_discrepancy": 2.2730125108495434e-15,
+    "real_transfer": 54.84440804515865,
+    "reference": 54.84440804515857
+  },
+  {
+    "name": "stripe",
+    "relative_discrepancy": 4.2914701552147367e-16,
+    "real_transfer": 66.28912919410027,
+    "reference": 66.28912919410024
+  }
+]

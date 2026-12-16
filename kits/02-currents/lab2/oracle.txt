@@ -1,0 +1,43 @@
+True-body disk-mode oracle, no pilot. One sphere, 20 disks, passive pair (6,13).
+Base z_i of 0.08 or 1.5h. Change only z6 to 1.1 z6 and z13 to 0.9 z13.
+Absolute change of U6-U13 by exact stationary cross energy, and halving slopes.
+Drives share a random target. Fixed balances it. Empty and oracle additionally
+suppress two linear modes, a radial quadratic mode and a bi-Laplacian on each passive site.
+Empty uses the homogeneous kernel. Oracle uses the true kernel. Heterogeneous factors seeded at 511.
+Signal = absolute difference against a homogeneous body with same currents and contacts.
+fixed contacts heterogeneous
+h           fixed        empty        oracle       slopes (same ordering)       oracle_signal
+0.07000000 2.72799e-06  8.72587e-08  1.41045e-09                                2.16625e-04
+0.03500000 2.96352e-07  1.30358e-08  9.49910e-11     3.2025   2.7428   3.8922   2.27500e-04
+0.01750000 3.11322e-08  1.80454e-09  2.40919e-12     3.2508   2.8528   5.3012   2.30374e-04
+0.00875000 3.30295e-09  2.36073e-10  4.63471e-14     3.2366   2.9343   5.6999   2.31096e-04
+0.00437500 3.65490e-10  3.01245e-11  8.02271e-16     3.1759   2.9702   5.8522   2.31277e-04
+0.00218750 4.23076e-11  3.80217e-12  1.31968e-17     3.1108   2.9860   5.9258   2.31322e-04
+0.00109375 5.06258e-12  4.77490e-13  2.11607e-19     3.0630   2.9933   5.9627   2.31333e-04
+contacts proportional to h heterogeneous
+h           fixed        empty        oracle       slopes (same ordering)       oracle_signal
+0.07000000 2.45605e-06  7.39423e-08  1.80121e-09                                2.17424e-04
+0.03500000 3.73210e-07  1.69528e-08  2.46694e-11     2.7183   2.1249   6.1901   2.27364e-04
+0.01750000 6.62815e-08  3.95915e-09  1.03627e-11     2.4933   2.0983   1.2513   2.30336e-04
+0.00875000 1.33203e-08  9.49820e-10  9.43306e-13     2.3150   2.0595   3.4575   2.31090e-04
+0.00437500 2.93017e-09  2.32269e-10  6.83325e-14     2.1846   2.0319   3.7871   2.31276e-04
+0.00218750 6.82903e-10  5.74116e-11  4.56513e-15     2.1012   2.0164   3.9038   2.31322e-04
+0.00109375 1.64542e-10  1.42706e-11  2.94534e-16     2.0532   2.0083   3.9541   2.31333e-04
+fixed contacts equal
+h           fixed        empty        oracle       slopes (same ordering)       oracle_signal
+0.07000000 2.05476e-06  5.48348e-08  5.03557e-09                                2.16152e-04
+0.03500000 2.00635e-07  7.95467e-09  1.24229e-10     3.3563   2.7852   5.3411   2.27478e-04
+0.01750000 2.07286e-08  1.02567e-09  2.46378e-12     3.2749   2.9552   5.6560   2.30374e-04
+0.00875000 2.27179e-09  1.28718e-10  4.33881e-14     3.1897   2.9943   5.8274   2.31097e-04
+0.00437500 2.62110e-10  1.60725e-11  7.19780e-16     3.1156   3.0016   5.9136   2.31277e-04
+0.00218750 3.13297e-11  2.00640e-12  1.15886e-17     3.0646   3.0019   5.9568   2.31322e-04
+0.00109375 3.82433e-12  2.50584e-13  1.83810e-19     3.0343   3.0012   5.9783   2.31333e-04
+contacts proportional to h equal
+h           fixed        empty        oracle       slopes (same ordering)       oracle_signal
+0.07000000 1.72897e-06  4.53582e-08  4.70495e-09                                2.17035e-04
+0.03500000 2.72874e-07  1.09955e-08  1.49600e-10     2.6636   2.0444   4.9750   2.27332e-04
+0.01750000 5.05541e-08  2.58172e-09  4.68892e-12     2.4323   2.0905   4.9957   2.30335e-04
+0.00875000 1.05233e-08  6.19276e-10  1.45112e-13     2.2642   2.0597   5.0140   2.31090e-04
+0.00437500 2.37116e-09  1.51292e-10  4.43050e-15     2.1499   2.0332   5.0336   2.31276e-04
+0.00218750 5.60599e-10  3.73681e-11  1.31901e-16     2.0806   2.0175   5.0699   2.31322e-04
+0.00109375 1.36142e-10  9.28435e-12  3.71376e-18     2.0419   2.0089   5.1504   2.31333e-04

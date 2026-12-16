@@ -1,0 +1,120 @@
+\section{How to recover the contacts and the body together}
+\label{sec:profile}
+
+The lower bound in Section~\ref{sec:sampcompact} applies to all pairs of
+states. This section turns it into a reconstruction rule. The key is to
+keep the information along the diagonal shifts. We use it to predict
+the contact-dependent error in the other readings. All operations below
+use a single pair of voltage columns. No measurement of a reference
+body is used.
+
+Write $\theta$ for the body and $\mathbf d$ for the vector of isolated
+self terms. Use the reference coordinates of Section~\ref{sec:sampling2}.
+With $Y=P^\top ZPJ$, put
+\[
+  A t=L(t)J,\qquad f(\theta)=P^\top F_\theta PJ,\qquad
+  e(\theta,\mathbf d)=P^\top E_{\theta,\mathbf d}PJ.
+\]
+Thus $Y=A\mathbf d+f(\theta)+e(\theta,\mathbf d)$.
+The scalar energy minima in \eqref{eq:liftdef} and \eqref{eq:sphself}
+are continuous and strictly increasing in the contact parameter up
+to infinity. Continuity at zero follows from the weak convergence
+argument for the resolvents. Thus, given the body, each admissible
+self term determines exactly one contact.
+
+Choose a linear left inverse $T$ of $A$ and put $B=\operatorname{Id}-AT$.
+For example one can take $T=(A^\top A)^{-1}A^\top$ with the data
+written as a vector. To see injectivity directly for a generic design,
+write $s=\sum_i J_{i,:}$. Taking the determinant of a pivot row
+$(At)_{i,:}$ with $J_{i,:}$ recovers $t_0$ after division by
+$\det(s,J_{i,:})\ne0$. Each remaining coordinate is obtained from a
+nonzero current component in its own row.
+Taking $t=-T\Delta f$ in \eqref{eq:sampuniform} gives
+\begin{equation}
+  \|B\Delta f\|\ge c\rho,\qquad
+  \|\Delta f\|\le C\rho .
+  \label{eq:bodygain}
+\end{equation}
+For the upper bound use $|\Delta\alpha|+\|\Delta H\|_*\le C\rho$
+and the fixed layout. This argument also works for any design with
+injective $A$ and the same lower bound modulo shifts.
+
+\paragraph{Extending the correction.}
+For any $w\in\mathbb R^M$ replace
+$w_i$ by $\max(w_i,d_{i,\min}(\alpha))$ \emph{only in $e$}, where
+$d_{i,\min}$ is the isolated value at $z_i=0$. Denote this extension
+by $\bar e(\theta,w)$. Each floor has Lipschitz constant $O(1/h)$
+in $\alpha$. Equations~\eqref{eq:liftdiff} and \eqref{eq:spherediff}
+therefore imply
+\begin{equation}
+ \|\Delta\bar e\|\le C h^2(\rho+h\|\Delta w\|),\qquad
+ \|\bar e\|\le Ch^2 .
+ \label{eq:clipgain}
+\end{equation}
+Here and below the constants can increase from one use to the next.
+They are independent of the contact magnitudes.
+
+\paragraph{Eliminating the contact variables.}
+For measured $Y$ set $v=TY$. At each trial body iterate
+\begin{equation}
+        w_{k+1}=v-T\{ f(\theta)+\bar e(\theta,w_k)\},
+        \qquad w_0=v-Tf(\theta).
+ \label{eq:iterate2}
+\end{equation}
+The contraction factor $\lambda\le Ch^3$ is less than one for small
+$h$. This gives a unique fixed point $w_\theta(v)$ and
+$\|w_k-w_\theta(v)\|\le\lambda^k\|w_1-w_0\|/(1-\lambda)$.
+For true data and the true body the fixed point is exactly
+$\mathbf d$. For other candidates a fictitious $w$ below a floor
+is allowed during the search. From the fixed point equation,
+\[
+ (1-\lambda)\|w_\theta(v)-w_{\theta'}(v')\|
+       \le \|v-v'\|+C\rho(\theta,\theta').
+\]
+Define the predicted remaining observations
+\[
+   \mathcal P_v(\theta)=B\{f(\theta)+\bar e(\theta,w_\theta(v))\}.
+\]
+The preceding estimates imply
+\begin{align}
+  (c-Ch^2)\rho(\theta,\theta')
+      &\le\|\mathcal P_v(\theta)-\mathcal P_v(\theta')\|
+         \le C\rho(\theta,\theta'),\label{eq:profilegain}\\
+  \|\mathcal P_v(\theta)-\mathcal P_{v'}(\theta)\|
+      &\le Ch^3\|v-v'\|. \nonumber
+\end{align}
+In the first line subtract the two corrections using \eqref{eq:clipgain}
+and apply \eqref{eq:bodygain}. In the second line the difference is
+entirely in the correction.
+
+\paragraph{Exact inverse and noisy data.}
+For attainable data the true body is the unique root of
+$\mathcal P_{TY}(\theta)=BY$ by \eqref{eq:profilegain}, for $h$ small.
+Evaluate its fixed point and invert each scalar minimum.
+If the data error is at most $\epsilon$, the true body has residual
+at most $C\epsilon$ in the perturbed equation. A trial body within
+distance $a$ of the truth has residual at most $C(\epsilon+a)$.
+Take a finite $a$-net of the compact prior. If all computed predictions
+have error at most $b$ and minimization costs an additional tolerance
+$t$, the selected body $\widehat\theta$ satisfies
+\[
+  \rho(\widehat\theta,\theta)+
+  \|w_{\widehat\theta}(T Y_{\rm obs})-\mathbf d\|
+                 \le C(\epsilon+a+b+t).
+\]
+Indeed use the net competitor, add twice the evaluation tolerance,
+compare to the true prediction using \eqref{eq:profilegain}, and
+apply the fixed point estimate. Evaluating the final fixed point
+to accuracy $b$ adds at most $b$ to the second error. Clipping this
+last estimate to the trial floors and converting to physical $z_i$
+gives error at most $Ch(\epsilon+a+b+t)$ by \eqref{eq:liftraw}
+or \eqref{eq:sphereraw}. The clipping can cost $O(\rho/h)$ in self
+coordinates if the scale changed. With known scale the raw error
+bound improves to $Ch^2(\epsilon+a+b+t)$.
+
+This is an existence and convergence guarantee given forward solves.
+The global net can be expensive, and its numerical certification
+would require effective model constants and forward error control.
+The experiments in Section~\ref{sec:lab} use a faster local fit with
+a different stopping rule. A fixed projection $BY$ alone generally
+retains contact dependence through $Be$.

@@ -1,0 +1,14 @@
+3 x 3, lambda=1, 12 distinct break triples modulo 1000003
+4 x 4, lambda=1, 24 distinct break triples modulo 1000003
+5 x 5, lambda=1, 40 distinct break triples modulo 1000003
+6 x 6, lambda=1, 60 distinct break triples modulo 1000003
+7 x 7, lambda=1, 84 distinct break triples modulo 1000003
+3 x 3, lambda=101/100, 12 distinct break triples modulo 1000003, 12 distinct unknown-size rays
+4 x 4, lambda=101/100, 24 distinct break triples modulo 1000003, 24 distinct unknown-size rays
+5 x 5, lambda=101/100, 40 distinct break triples modulo 1000003, 40 distinct unknown-size rays
+6 x 6, lambda=101/100, 60 distinct break triples modulo 1000003, 60 distinct unknown-size rays
+7 x 7, lambda=101/100, 84 distinct break triples modulo 1000003, 84 distinct unknown-size rays
+8 x 8, lambda=101/100, 112 distinct break triples modulo 1000003, 112 distinct unknown-size rays
+9 x 9, lambda=101/100, 144 distinct break triples modulo 1000003, 144 distinct unknown-size rays
+10 x 10, lambda=101/100, 180 distinct break triples modulo 1000003, 180 distinct unknown-size rays
+11 x 11, lambda=101/100, 220 distinct break triples modulo 1000003, 220 distinct unknown-size rays

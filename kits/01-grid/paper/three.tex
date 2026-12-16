@@ -1,0 +1,277 @@
+\section{Ordinary two-terminal measurements on every rectangle}
+\label{sec:ordinary}
+
+The square roots of the resistance changes encode a planar drawing of the
+edges of the intact grid. The drawing folds along a symmetry axis. Four
+corner measurements locate an edge everywhere off the fold, and one
+displaced terminal resolves the entire fold.
+
+\begin{theorem}[Corner measurements and one displaced terminal]
+\label{thm:ordinary}
+Let the vertices be $(x,y)$, with $0\le x<n$ increasing to the right and
+$0\le y<m$ increasing downwards, where $n,m\ge3$. Write
+\[
+ A=(0,0),\quad B=(n-1,0),\quad C=(n-1,m-1),\quad
+ D=(0,m-1),\quad E=(1,m-1).
+\]
+Start with a known grid of unit conductances. More generally, allow
+\[
+ c_{(x,y),(x+1,y)}=u_x/v_y,\qquad
+ c_{(x,y),(x,y+1)}=p_y/q_x,
+\]
+where $u,v,p,q$ are positive sequences of lengths $n-1,m,m-1,n$,
+respectively, each equal to its reversal. One edge changes to any
+different finite nonnegative conductance, including zero.
+\begin{enumerate}
+\item The five fixed pairs $AB,DC,AD,CB,AE$ determine the edge and its
+new conductance. If both $n$ and $m$ are even, the first four suffice.
+\item Four measurements suffice with one adaptive choice. Start with
+$AB,DC,AD$. If the change for $AD$ vanishes, or if the changes for
+$AB$ and $DC$ both vanish, use $AE$ last. In every other case use $CB$.
+\item For the first four pairs, two distinct edges have proportional
+vectors of absolute changes exactly when both are horizontal on the
+middle row or both vertical on the middle column. Such a row or column
+exists only when the corresponding number of rows or columns is odd.
+Even all six corner pairs together fail to separate certain full breaks
+in that case.
+\end{enumerate}
+The theorem uses exact effective resistances and the known intact
+network. It makes no positive uniform noise claim for arbitrarily small
+faults.
+\end{theorem}
+
+\subsection{What is recovered before the fault size is known}
+
+For a unit drive from terminal $i$ to terminal $j$, write $d_{ij}(e)$
+for the signed intact potential drop on an oriented edge $e$. Let $r_e$
+be the intact effective resistance across that edge, and let $a$ be the
+old conductance minus the new one. With the reduced Laplacian $L$ and
+signed edge incidence $b_e$, the perturbed matrix is $L-a b_e b_e^T$.
+It is positive definite even at a complete break, since every edge lies
+on a square. The rank-one inverse identity gives
+\[
+ \delta R_{ij}=\frac{a}{1-a r_e}\,d_{ij}(e)^2,\qquad 1-a r_e>0.
+\]
+Consequently the quantities $\sqrt{|\delta R_{ij}|}$ reveal the
+magnitudes $|d_{ij}(e)|$ up to one common positive factor. Once $e$ is
+known, any nonzero response gives $b=\delta R_{ij}/d_{ij}(e)^2$ and
+$a=b/(1+b r_e)$. It suffices to separate rays of magnitudes. The proof
+will also show that a genuine fault cannot give all zero responses.
+
+\subsection{An equation on horizontal edges}
+
+Index the horizontal edges by their left endpoints $(x,y)$ and put
+$w=n-1$, so $0\le x<w$. Let $D_x$ be the difference operator
+$(D_x f)(x,y)=f(x,y)-f(x+1,y)$, and define $D_y$ analogously.
+Use $U,V,P,Q$ for the diagonal matrices of $u,v,p,q$ acting on the
+appropriate coordinate. Operators on different coordinates commute.
+The potential $f$ for a balanced injection $b$ solves
+\[
+ (V^{-1}D_x^T U D_x+Q^{-1} D_y^T P D_y)f=b.
+\]
+Multiply by $QV$, then apply $U D_x$. The weighted drops $h=U D_x f$
+satisfy
+\begin{equation}\label{eq:edgegrid}
+ K h=U D_x QV b,\qquad
+ K=U D_x Q D_x^T+V D_y^T P D_y .
+\end{equation}
+Weighting the drops multiplies every reading for a given edge by the
+same positive factor and preserves the ray. The off-diagonal entries of
+$K$ are negative precisely between neighboring sites of the edge
+rectangle. Its row sums are nonnegative and strictly positive at the
+two ends of each row.
+
+Here and below we use the following elementary maximum principle. A
+matrix with these signs on a connected graph and nonnegative row sums,
+at least one positive, has a strictly positive inverse. Indeed, for a
+nonnegative right-hand side, a negative minimum forces equality at every
+neighbor and a zero row sum. Propagation gives a contradiction. Applying
+this to both signs at zero right-hand side proves invertibility. A zero
+minimum likewise propagates for nonnegative data, so a nonzero
+nonnegative source gives a strictly positive solution.
+
+Denote the fields $h$ for $AB,DC,AD,CB$ by $X,Y,H,J$ respectively.
+Write $l,r,l',r'$ for the top left, top right, bottom left, bottom right
+sites of the edge rectangle, and $s=u_0 q_0 v_0$. Reflection symmetry of
+the profiles gives
+\[
+\begin{aligned}
+ KX&=s(\delta_l+\delta_r), & KY&=s(\delta_{l'}+\delta_{r'}),\\
+ KH&=s(\delta_l-\delta_{l'}),& KJ&=s(\delta_r-\delta_{r'}).
+\end{aligned}
+\]
+In particular $X,Y>0$ and $X-Y=H+J$. Reflection across the horizontal
+axis exchanges $X,Y$ and negates $H,J$.
+
+Let $S$ be the first $\lfloor m/2\rfloor$ rows, strictly above the
+axis. For an antisymmetric field the next row is zero when $m$ is odd
+and the negative of the last retained row when $m$ is even. Thus the
+operator $M$ on $S$ is the principal submatrix $K_{SS}$, with
+$\beta=v_k p_k$ added to the diagonal on its bottom row $k=\lfloor
+m/2\rfloor-1$ in the even case. The maximum principle gives $H,J>0$
+on $S$ because their sources there are $s\delta_l,s\delta_r$. Both are
+negative below the axis and zero on it.
+
+Write $(\xi,\eta,\rho,\sigma)$ for the measured square roots in the
+order $AB,DC,AD,CB$. For a horizontal fault,
+\[
+ \xi,\eta>0,\qquad |\xi-\eta|=\rho+\sigma,
+ \qquad \xi+\eta>\rho+\sigma.
+\]
+Transposing the grid interchanges $(u,v,p,q)$ with $(p,q,u,v)$
+and relabels the pairs, up to sign, as $AD,CB,AB,DC$.
+Hence a vertical fault has $\rho,\sigma>0$ and
+$\rho+\sigma>\xi+\eta$. This recovers orientation. In the horizontal
+case the sign of $\xi-\eta$ selects the upper or lower half, or the
+middle row if zero. In the vertical case apply the transposed rule.
+
+\subsection{The two ratios form an embedding}
+
+It suffices by reflection and transposition to distinguish sites on $S$.
+Let $T=X+Y$. Consider the point
+\[
+ F(z)=\left(\frac{H(z)}{T(z)},\frac{J(z)}{T(z)}\right)
+     =\left(\frac{\rho}{\xi+\eta},\frac{\sigma}{\xi+\eta}\right),
+ \qquad z\in S .
+\]
+The symmetry of $T$ and the definition of $M$ give
+\[
+ MT=s(\delta_l+\delta_r)+d,\qquad
+ d(x,k)=\begin{cases}
+ \beta T(x,k+1)&m\text{ odd},\\
+ 2\beta T(x,k)&m\text{ even},
+ \end{cases}
+\]
+with $d=0$ elsewhere. Every bottom entry of $d$ is positive.
+Add three vertices $L_*,R_*,O_*$ forming an outer triangle, pinned to
+$(1,0),(0,1),(0,0)$, respectively. Join $L_*$ to $l$, $R_*$ to $r$,
+and $O_*$ to every site in the bottom row of $S$. The equations for
+$H,J,T$ say that $F(z)$ is a strictly positive weighted average of all
+its neighbors. The unnormalized weights are $-M_{zz'}T(z')$ for a grid
+neighbor, $s$ for an incident upper pin, and $d(z)$ for an incident
+lower pin. Their sum is $M_{zz}T(z)$.
+
+This is a plane graph with the added triangle as outer face. To check
+3-connectivity, from each grid site route one path left along its row
+then up the left side to $L_*$, another right then up to $R_*$, and a
+third straight down to $O_*$. They have only their starting site in
+common. After any two deletions each surviving grid site therefore
+reaches a surviving pin, and all surviving pins are connected. The
+argument also covers a single retained row and $w=2$.
+
+By the positive barycentric form of Tutte's embedding theorem, the
+straight-line drawing is an embedding. In particular $F$ is injective.
+The version used here allows a different weight at each end of an
+edge. See S.~J.~Gortler, C.~Gotsman and D.~Thurston,
+\emph{Discrete One-Forms on Meshes and Applications to 3D Mesh
+Parameterization}, Theorem~4.1. This proves separation off the middle
+axes without using the fifth pair.
+
+\subsection{One shifted contact orders every edge on the fold}
+
+Assume $m=2h+1$ and consider horizontal edges $z_t=(t,h)$,
+$0\le t<w$. Here $H=J=0$ and $X=Y>0$, so all four-pair rays agree.
+Both diagonal drives are linear combinations of the side drives,
+and their magnitudes also equal $X$ on this row. Reflection from left to
+right gives the same intact conductance and effective resistance on a
+reflected pair of edges and preserves $X$ on that pair. Thus, for
+example, the first and last edges of this row give identical full-break
+readings for every corner pair. Transposition proves the vertical claim.
+
+Put $G=K^{-1}$ and for a fixed $t$ define
+\[
+ f_t(x,y)=u_x v_y G(z_t,(x,y)),\qquad
+ g_i(t)=f_t(i,0),\qquad b_*=w-1.
+\]
+Since $(UV)^{-1}K$ is symmetric,
+$f_t(z)=u_t v_h G(z,z_t)$. In particular $K f_t=u_t v_h\delta_{z_t}$
+and $f_t$ is symmetric about the middle row. We prove two strict
+inequalities that will determine the ordering.
+
+\paragraph{Growth towards the middle row.}
+For $0\le y<h$, $f_t(x,y+1)>f_t(x,y)$. Indeed, take
+$a=-P D_y f_t$. Applying $-P D_y$ to the last equation gives
+\[
+ (U D_x QD_x^T+P D_y V D_y^T)a
+  =u_t v_h\big(p_{h-1}\delta_{(t,h-1)}-p_h\delta_{(t,h)}\big).
+\]
+The vector $a$ is antisymmetric across the gap between rows $h-1,h$.
+Restricting to rows $0,\ldots,h-1$ adds a positive diagonal term at
+the cut, as before. The source on this half is nonnegative and nonzero,
+and the maximum principle gives $a>0$ there. The equation for $f_t$ at
+$(0,0)$ now yields
+\begin{equation}\label{eq:Zpositive}
+ Z(t):=(q_0+q_1)g_0(t)-q_1g_1(t)
+ =\frac{v_0 p_0}{u_0}\big(f_t(0,1)-f_t(0,0)\big)>0.
+\end{equation}
+
+\paragraph{Ordered ratios along the middle row.}
+For every $1\le j<w$, $g_j(t)/g_0(t)$ is strictly increasing in $t$.
+To prove this, fold the equation for $f_t$ onto rows $0,\ldots,h$ by
+reflection. The resulting matrix $N$ has the original rows above $h$,
+and the two vertical neighbor coefficients at $h$ are combined into
+one coefficient toward $h-1$. It still has nonnegative row sums and is
+strict at the ends of every row. All principal determinants are positive.
+For instance, each connected component of a principal submatrix has a
+strict row from an original strict row or from an omitted neighbor.
+The same maximum principle applies while scaling off-diagonal entries
+from zero to their actual values, so the determinants cannot change
+sign. We have
+\[
+ g_j(t)=u_t v_h (N^{-1})_{(j,0),(t,h)} .
+\]
+Take top sites $i=(0,0)$, $j'=(j,0)$ and bottom sites $a=(t,h)$,
+$b=(t',h)$ with $t<t'$. The coefficient of $\lambda\mu$ in
+\[
+ \det(N+\lambda e_a e_i^T+\mu e_b e_{j'}^T)
+\]
+is $\det N$ times the minor of $N^{-1}$ with ordered rows $i,j'$ and
+columns $a,b$, by the determinant lemma. Expand instead by permutations.
+The two marked entries close directed paths in their permutation cycles.
+If they occur in different cycles the resulting paths join $i$ to $a$
+and $j'$ to $b$. Each cycle's sign cancels the signs of its negative
+off-diagonal factors. If they are in the same cycle, the pairing is
+reversed and the contribution has opposite sign. In either case the
+paths are vertex-disjoint, and summing on unused vertices contributes
+the corresponding positive principal determinant, with empty determinant
+one. The reversed pairing is impossible by planarity. For the direct
+pairing, go straight down column zero then along the bottom to $a$, and
+from $j'$ go along the top to column $t'$ then down to $b$. These
+paths are disjoint since $j,t'>0$ and $t<t'$. The minor is strictly
+positive, proving the assertion.
+
+\paragraph{Decoding.}
+On the horizontal middle row the fields for $AB$ and $AE$ respectively
+are
+\[
+ X(z_t)=q_0(g_0(t)+g_{b_*}(t)),\qquad h_{AE}(z_t)=Z(t).
+\]
+Indeed the source at $A$ contributes $q_0 g_0$, and the sink at $E$
+contributes $q_1(g_0-g_1)$ by reflection and \eqref{eq:edgegrid}.
+Thus the observable ratio is
+\[
+ \frac{\sqrt{|\delta R_{AE}|}}{\sqrt{|\delta R_{AB}|}}
+ =\frac{Z(t)}{X(z_t)}
+ =\frac{q_0+q_1-q_1g_1(t)/g_0(t)}
+ {q_0(1+g_{b_*}(t)/g_0(t))}.
+\]
+The numerator is positive by \eqref{eq:Zpositive} and strictly decreasing.
+The denominator is positive and strictly increasing. This identifies $t$.
+
+For the vertical middle column, use the transposed grid and all the
+preceding notation in its coordinates. The displaced terminal is now
+$(n-1,1)$ in those coordinates, one row below the top right corner.
+The field for $AE$ is
+\[
+ X(z_t)+q_0\big(f_t(b_*,1)-f_t(b_*,0)\big)
+ = X(z_t)+\frac{q_0 u_0}{v_0 p_0}Z(b_*-t).
+\]
+The equality follows by horizontal reflection of \eqref{eq:Zpositive}.
+As $X(z_t)=X(z_{b_*-t})$, the ratio to the transposed $AB$ field
+(original $AD$) is strictly increasing. This proves separation on both
+middle axes.
+
+Finally, the initial $AD$ response vanishes exactly on the horizontal
+middle row, and the initial $AB,DC$ responses both vanish exactly on
+the vertical middle column. The adaptive rule follows. This completes
+the proof of Theorem~\ref{thm:ordinary}.

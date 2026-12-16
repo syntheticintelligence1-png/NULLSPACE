@@ -1,0 +1,45 @@
+\subsection{An integer certificate for a cube with 16 vertices per side}
+\label{sec:integer}
+A smaller subset of the instrument suffices for a concrete finite
+guarantee. The stand-alone checker \texttt{certify16.py} uses the anchor
+and 14 of the projected coordinates, requiring 16 physical drives.
+The subset was selected by pivoted QR on numerical templates. The check
+does not rely on that heuristic. Write $a_e$ here for the 14-component
+unit-gain template and $v_e=a_e/\|a_e\|_\infty$. The checker establishes
+\[
+  \min_e\|a_e\|_\infty\ge10^{-11},\qquad
+  \min_{e\ne f}\|v_e-v_f\|_\infty\ge 10^{-3}.
+\]
+For nonzero vectors $x,y$, the triangle inequality and reverse triangle
+inequality give
+\[
+ \max(\|x\|_\infty,\|y\|_\infty)
+ \left\|\frac{x}{\|x\|_\infty}-\frac{y}{\|y\|_\infty}\right\|_\infty
+ \le 2\|x-y\|_\infty .
+\]
+Apply this with $x=g_e a_e$, $y=g_f a_f$, using $g_e,g_f\ge 1/20$.
+
+\blurb{\textbf{Finite guarantee.} The 14-coordinate gap is at least
+$2.5\cdot10^{-16}$ in the stated normalization. The interval decoder
+therefore tolerates error strictly below $1.25\cdot10^{-16}$ per
+normalized transfer. This is a conservative sufficient condition in an
+ideal circuit. Laboratory accuracy remains untested.}
+
+\paragraph{Reproduction.} Starting with $\cos(\pi/2)=0$, four positive
+half-angle steps give $\cos(\pi/32)$. Integer square roots enclose
+each step. The cosine recurrence generates the entire table. For a mode
+with shift $\alpha=t_p^2+t_q^2$, start at $u_n=u_{n-1}=1$ and work back
+using $u_{j-1}=(2+\alpha)u_j-u_{j+1}$. Divide by
+$(1+\alpha)u_0-u_1$ to get $G(j)$ from the face equation.
+The checker encloses these operations and all projected templates using
+integer endpoints on the grid $2^{-256}\mathbb Z$ with outward rounding.
+
+For every edge it checks $\|10^8 v_e-b_e\|_\infty\le1$ for an integer
+vector $b_e$. The sorted sweep verifies that any two integer vectors
+differ by at least $100002$ in some coordinate. Sorting by the first
+chosen coordinate excludes all pairs outside a strip of width $100002$
+by a single threshold comparison per row. The remaining 4,236,366
+pairs are tested within the strip, accounting in total for all
+66,349,440 pairs. The two units of slack cover both enclosures.
+This check uses Python integer arithmetic and assumes the paper's
+finite response formulas. It is separate from the Lean proofs.

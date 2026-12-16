@@ -1,0 +1,243 @@
+\section{Unknown layers and moving analytic interfaces}
+\label{sec:layers}
+The rank argument extends beyond balls. Here we allow a collection of
+interior inclusions and enclosing layers to move simultaneously. In
+particular, a contrast or shape change can be hidden behind several
+other interfaces. Only the outer boundary and its electrode coordinates
+are presumed known.
+
+\paragraph{Class.}
+Use the upper half-space or the unit ball in $\mathbb R^3$.
+Inside it take finitely many pairwise disjoint, compact, connected,
+embedded real analytic surfaces without boundary. Each bounds its own
+bounded interior $D_j$. The interiors may be nested. The conductivity
+is positive and constant on each region, with a nonzero jump at
+every listed surface. Write the exterior collar value as $1/\alpha$.
+Use only compact families with positive clearances between distinct
+surfaces and from the outer boundary, a compact spatial envelope in
+the unbounded case, uniform positive upper and lower conductivity bounds
+and jumps bounded away from zero. A fixed number of possible model
+types suffices. We identify any relabelings.
+
+For clarity, the following assumptions specify the parameterization.
+Use finite-dimensional smooth charts, with each surface moving by a
+smooth local family of ambient diffeomorphisms fixed in the outer collar.
+Charts extend to open neighborhoods. Two distinct parameters describe
+distinct physical configurations. At each point, if all normal velocities
+and all material derivatives are zero then the parameter velocity is zero.
+We can take $\alpha$ separately and use conductivities relative to the
+collar for all other regions. The latter choice allows one scale
+parameter to drop out of the projective count. Compact subfamilies
+of separated balls, of ellipsoids parameterized by centers and positive
+definite matrices, and of nested concentric spheres meet these chart
+requirements. Indeed the normal velocity of an ellipsoid
+$(X-x)^\top A(X-x)=1$ vanishes identically only if
+$-2\dot x^\top A v+v^\top\dot A v=0$ on $v^\top A v=1$.
+Its odd and even parts force both variations to vanish.
+General surface charts must also pass the stated condition.
+
+\paragraph{Claim.}
+All nontrivial differences and all nonzero first variations of the
+boundary Neumann kernel have infinite rank on any accessible open
+patch. Their smooth dependence on model parameters and their analytic
+spatial dependence away from coincident points meet the assumptions of
+Section~\ref{sec:sampling2}.
+
+\subsection{The bounded-domain reduction}
+
+On the ball use zero boundary mean as voltage gauge and first take
+zero-total Neumann inputs. The unit homogeneous map on spherical
+harmonics of degree $\ell\ge1$ multiplies by $1/\ell$.
+Let $N_0$ be its symmetric kernel, extended by zero on constants.
+At unequal points of the unit sphere the addition and generating
+formulas for Legendre polynomials give, with $t=X\cdot Y$,
+\[
+ N_0(X,Y)=\frac1{4\pi}\left[
+ 2\big((2-2t)^{-1/2}-1\big)+
+ \int_0^1\frac{(1-2st+s^2)^{-1/2}-1}{s}\,ds
+ \right].
+\]
+Indeed $(2\ell+1)/\ell=2+1/\ell$ and integrating the generating
+series gives the second term, first at radial parameter below one
+and then by taking the limit. This locally integrable expression
+is analytic for $t<1$ and has leading singularity $1/(2\pi|X-Y|)$.
+The integral is $O(1+|\log|X-Y||)$ there by comparison near $s=1$
+with $((1-s)^2+1-t)^{-1/2}$.
+
+For general conductivities in our class the kernel is
+$\alpha N_0+H_\theta$, with $H_\theta$ regular. To justify the
+regularity directly, choose $q<1$ enclosing every perturbation of the
+collar. For boundary spherical harmonic input of unit $L^2$ norm and
+degree $\ell\ge1$, the homogeneous solution at unit conductivity is
+$r^\ell Y_{\ell m}/\ell$. Its interior gradient norm on any fixed
+ball of radius less than one is exponentially small in $\ell$ up
+to polynomial factors. Subtracting $\alpha$ times that solution
+and testing the correction equation bounds the global gradient
+of the correction by the same type of estimate on the support
+of the perturbation, exactly as in Section~\ref{sec:rankballs}.
+Pairing against a second spherical harmonic, the identity
+\[
+ \langle g,(\Lambda_\sigma-\alpha\Lambda_1)f\rangle
+ =\int (1/\alpha-\sigma)\nabla u_f^\sigma
+                 \cdot\nabla(\alpha u_g^1)
+\]
+then bounds the entries of $H_\theta$ by $C b^{\ell+k}$ with $b<1$
+for degrees $\ell,k$. These bounds hold also for any fixed number
+of parameter derivatives. Pull back as in Section~\ref{sec:rankballs},
+keeping all changes inside a ball of radius $q'<1$. Differentiation
+of the forcing and of the last pairing costs only polynomial factors
+in the degrees on that ball, absorbed by slightly enlarging $b$.
+
+Each boundary harmonic of degree $\ell$ can be continued across the
+sphere with homogeneous Neumann condition by the radial multiplier
+\[
+        \frac{(\ell+1)r^\ell+\ell r^{-\ell-1}}{2\ell+1}.
+\]
+The exponentially decaying double coefficients allow both continuations
+on a fixed collar, including parameter derivatives, since multiplicities
+and sup norms grow only polynomially. This proves the bounded harmonic
+lift, its uniform bounds and spatial analyticity. In the half-space
+the correction equation and pullback of Section~\ref{sec:rankballs}
+already apply to this class. A change of exterior scale now gives
+independent columns by their point singularities in either geometry.
+At equal exterior scale vanishing minors propagate over the whole
+boundary product by analyticity.
+
+The Runge approximation used in Section~\ref{sec:rankballs} extends
+unchanged in the half-space. In the bounded domain we use approximation
+modulo constants on the target union. To see this, add constants to
+the space of global solutions before taking an annihilator. Its source
+then has total integral zero, so the dual homogeneous Neumann problem
+is solvable. Subtract the exterior constant from the dual solution
+in the earlier proof. Continuation across a smooth interface with
+constant conductivities uses only continuity of voltage and flux as
+before. All required conclusions concern gradients.
+
+\subsection{Nonlinear differences for nested surfaces}
+
+For equal collar scales the difference is a sum
+$\sum_j c_j{\bf1}_{D_j}$, with coefficients given by the jumps on
+entering the interiors, subtracted between configurations.
+Combine geometrically identical surfaces and remove zero coefficients.
+The remaining list is nonempty for distinct models. There is a direction
+in which exactly one remaining domain has largest support value.
+Here are details that avoid any convexity assumption on the interfaces.
+
+The support function of the union of their closures is Lipschitz on
+bounded sets of direction vectors. At a differentiability direction the
+maximizing point is unique, since each maximizing point gives a
+supporting linear function with that slope. Such directions have full
+measure by Rademacher's theorem and homogeneity. Distinct connected
+analytic surfaces intersect in a set of surface area zero. Locally
+restrict an analytic defining function of one to the other, and use
+the zero-set property of nonzero real analytic functions. If the
+restriction vanishes on an open patch, analytic continuation in local
+surface charts and connectedness force the surfaces to coincide.
+The zero-set property itself follows by the derivative stratification
+of Section~\ref{sec:sampling2}. The smooth Gauss maps of the compact
+surfaces send these null intersections to area-zero sets of normals.
+Choose a differentiability direction avoiding all of them. The
+maximizing point then belongs to just one remaining surface.
+
+An open test ball strictly within that domain, beyond every other
+remaining support value, has difference of fixed sign. Choose its closure
+away from all interfaces, including the canceled ones. The opposite
+sign region is contained in the convex hull of the other remaining
+domains. This hull stays in the ambient domain by convexity of the
+ball or half-space. The test ball and a convex thickening of the hull can
+be kept disjoint. The same Runge and monotonicity argument now gives
+arbitrarily large definite subspaces.
+
+\subsection{First variations at moving interfaces}
+
+For a normal velocity $w$ outward from an interface, let $k_i,k_o$
+denote the constant conductivities on its inner and outer sides.
+The pullback computation in \eqref{eq:shape-spheres} gives in the
+negative derivative of the response the term
+\begin{equation}
+ (k_i-k_o)\int_{\partial D}w
+     \left(\nabla_\tau u\cdot\nabla_\tau v+
+                \frac{k_i}{k_o}\partial_\nu u^-\partial_\nu v^-\right).
+ \label{eq:generalshape}
+\end{equation}
+Each varying material contributes
+$\dot k\int_{\text{region}}\nabla u\cdot\nabla v$.
+Here the exterior scale variation has already been disposed of.
+
+We detail why Runge approximation suffices also for these boundary
+pairings. In local smooth flattened coordinates the coefficient matrix
+is $k_\pm A$ on the two sides, with $A$ smooth and uniformly elliptic.
+On a smaller chart, the piecewise $H^2$ norm of a solution is bounded
+by its $H^1$ norm on a larger chart. Indeed take tangential difference
+quotients $D_h$ and test the weak equation with
+$-D_{-h}(\chi^2D_hu)$ for an interior cutoff $\chi$. Translation
+preserves the sides. After discrete integration by parts the coercive
+term bounds $\|\chi\nabla D_hu\|_2^2$. The terms involving
+$\nabla\chi$ or $D_h A$ are bounded by
+$C\|u\|_{H^1}(\|\chi\nabla D_hu\|_2+\|u\|_{H^1})$
+since $\|D_hu\|_2\le C\|\nabla u\|_2$ locally. Take weak limits.
+The equation on each side solves for the remaining normal second
+derivative by ellipticity. A finite cover and the trace theorem give
+convergence of first derivative traces in $L^2$ on each interface
+when the local solutions converge in $H^1$ on its neighborhood.
+It follows as well that the divergence computation for
+\eqref{eq:generalshape} is valid by trace approximation.
+
+Select an outermost interface $S=\partial D$ for which either the
+normal velocity or the derivative of the conductivity immediately
+inside it is nonzero. Thus all strictly enclosing interfaces and the
+regions immediately inside those enclosing interfaces have zero
+variations. Choose a thin enlargement of $D$ and disjoint thin
+enlargements of any other outermost changed domains. Their union
+has connected exterior. In fact a path can be rerouted near each
+connected exterior boundary in its outer tubular neighborhood,
+avoiding the corresponding closed domain. Prescribe zero near the other
+changed domains. We construct test solutions near $\overline D$.
+
+Choose any $m$ distinct points $p_j$ of $S$, in an open portion where
+$w$ has a fixed strict sign if $w$ is not identically zero. Put
+$y_j=p_j+t\nu(p_j)$ with $t>0$ small. Inside $D$ start with
+$\phi_j(X)=1/(4\pi |X-y_j|)$. Add a correction $v_j$ for all the
+strictly nested structures by solving the whole-space energy equation
+with conductivity $\widetilde\sigma$ equal to the true interior
+conductivity on $D$ and to $k_i$ everywhere outside. We solve
+\[
+ \int_{\mathbb R^3}\widetilde\sigma\nabla v_j\cdot\nabla f
+    =-\int_{\mathbb R^3}(\widetilde\sigma-k_i)
+                  \nabla\phi_j\cdot\nabla f .
+\]
+The right side is supported a fixed distance from $S$, so $v_j$ has
+bounded energy and uniformly bounded derivatives near $S$ by harmonic
+interior estimates. Thus $\phi_j+v_j$ solves the interior equation
+and is analytic across $S$ for each fixed $t$ in a possibly thin
+neighborhood. Give its trace and $k_i/k_o$ times its normal derivative
+as analytic Cauchy data for the exterior Laplace equation.
+Cauchy--Kovalevskaya applies since the analytic surface is
+noncharacteristic. Uniqueness glues the local continuations to an
+exterior collar by compactness. They satisfy both transmission
+conditions. Only existence for each fixed $t$ is used. Shrink the
+target enlargements to lie in that collar before applying Runge.
+
+The self pairing of this test in \eqref{eq:generalshape} has magnitude
+at least $c t^{-2}$ for small $t$ if $w$ is nonzero at the point.
+Indeed the two squared derivative terms together dominate a positive
+multiple of $|\nabla(\phi_j+v_j)|^2$. On a surface disk of radius
+comparable to $t$ this is at least $c t^{-4}$, with the same sign of
+$w$ throughout a fixed larger disk. The rest outside the larger disk
+is bounded. Its volume energy in the adjacent inner material is
+$O(t^{-1})$ by radial integration, and also at least $c/t$ by
+integration on a small interior ball of radius comparable to $t$.
+The other, deeper variations contribute bounded terms by the energy
+and local trace estimates. If $w=0$ identically, the nonzero inner
+material derivative therefore gives diagonal entries of order $t^{-1}$.
+
+For different points the cross terms are $O(1+|\log t|)$ on $S$
+and bounded in volume. Near one pole the other gradient is bounded,
+and on the surface the singular bound is
+$C/(t^2+|X-p_j|^2)$ by the tubular geometry. Hence for fixed $m$
+the matrix is strictly diagonally dominant for all sufficiently small
+$t$. At such fixed $t$ the local approximation and trace estimates
+transfer nonsingularity to a matrix of global measurements.
+As $m$ was arbitrary, the derivative has infinite rank. This proves
+the claim for all the indicated shape and material parameters.
+\hfill$\square$

@@ -1,0 +1,23 @@
+Direct contact circuit. Six unit L1 drives, each with both polarities.
+Sizes (4, 7, 12, 20, 31) seed 29165520
+Log-uniform c in 10^[-0.5,0.5], independent r_i in 10^[-2,2].
+Offsets uniform on [-0.25,0.25] and fixed between opposite polarities.
+Loss is 1 with probability 1/4, uniform on [0.1,1) otherwise.
+One draw per edge. All location and calibration inputs come from electrode voltages.
+Max errors. The r column includes the analytic bias before rounding.
+ n edges  full   r_error    j_error    ABC_abs    label_abs  c_relative loss_abs   reversal   KCL
+ 4    24     6   3.025e-02  1.595e-12  3.516e-17  7.338e-16  6.217e-15  2.002e-13  4.441e-16  1.421e-14
+ 7    84    20   3.033e-02  8.949e-12  8.323e-17  1.637e-15  1.865e-14  1.110e-12  8.882e-16  1.421e-14
+12   264    72   3.033e-02  8.926e-11  1.017e-16  1.868e-15  9.570e-14  2.443e-12  8.882e-16  1.421e-14
+20   760   198   3.033e-02  4.804e-10  2.119e-16  3.593e-15  1.090e-13  5.667e-12  4.441e-16  2.842e-14
+31  1860   486   3.033e-02  4.000e-09  4.162e-16  3.280e-15  3.926e-13  2.463e-11  2.220e-16  2.842e-14
+ n  label_cost A_cost     B_cost     C_cost     min_A_raw  min_n^3|label|/gain  min_r_margin
+ 4  7.071e-01  2.639e-02  1.557e-02  1.443e-02  9.705e-01  1.934e-01  4.697e-01
+ 7  6.420e-01  2.132e-02  1.376e-02  1.349e-02  9.706e-01  1.740e-01  4.697e-01
+12  6.440e-01  2.034e-02  1.362e-02  1.352e-02  9.706e-01  1.733e-01  4.697e-01
+20  6.392e-01  1.996e-02  1.362e-02  1.357e-02  9.706e-01  1.716e-01  4.697e-01
+31  6.369e-01  1.979e-02  1.363e-02  1.360e-02  9.706e-01  1.708e-01  4.697e-01
+Max residuals for harmonicity, drive balance, pickup balance, contact coefficient, intact work
+7.105e-15  6.939e-17  5.204e-17  3.496e-19  1.388e-17
+All 47872 signed endpoint perturbations decoded at (loss/c)/(8192 n^3).
+PASS: 2992 locations and losses including 782 full breaks.

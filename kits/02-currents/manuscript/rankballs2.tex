@@ -1,0 +1,277 @@
+\section{Infinite rank for separated spheres of arbitrary sizes}
+\label{sec:rankballs}
+
+Work in $\mathbb H=\{X\in\mathbb R^3:X_3>0\}$. Use parameters
+$\theta=(\alpha,(x_j,R_j,\kappa_j)_j)$ with at most $K$ balls,
+conductivity $\sigma=1/\alpha$ outside and $\kappa_j/\alpha$
+on $B_j=B(x_j,R_j)$. The radii here are actual radii. Assume
+a compact class with positive lower bounds for the distance of each
+ball from the plane, the distance between two distinct closed balls,
+all radii, the positive conductivity parameters and
+$|\kappa_j-1|$. Identify permutations of balls. There is no
+small-radius assumption in this section.
+
+\paragraph{Rank assertion.}
+Write $G_\theta(X,Y)$ for the zero-at-infinity boundary kernel
+with observation $X$ and source $Y$ on the plane. For any disjoint
+nonempty open source and receiver patches, both kernel families
+below have infinite rank even after taking differences from one
+fixed source and one fixed receiver.
+\begin{itemize}
+\item $G_\theta-G_{\theta'}$ for any two distinct configurations,
+including configurations with different numbers of balls,
+\item $\partial_\theta G_\theta[v]$ for every nonzero direction $v$
+in a fixed labeled parameter chart.
+\end{itemize}
+Infinite rank means that the span of the columns as functions of
+the receiver is infinite dimensional. This is an assertion about
+the continuum kernel before electrode sampling.
+
+The rank strategy is related to Harrach's
+\emph{Identifying piecewise polynomial conductivities with a single
+boundary measurement}, arXiv:2612.09272, Lemmas 1 and 3, and to
+the localized potential argument in Harrach,
+\emph{Inverse Problems} 35 (2019), 024005,
+doi:10.1088/1361-6420/aaf6fc. Here the motion of each interface
+has a surface derivative. We give the rank proof for that derivative
+as well as the nonlinear differences.
+
+\subsection{Parameter dependence of the regular kernel}
+
+Use the energy space of functions in $L^6(\mathbb H)$ with gradient
+in $L^2$, with gradient norm. Completeness and the Sobolev estimate
+follow by even reflection and the homogeneous Sobolev inequality
+in $\mathbb R^3$. Smooth compactly supported face currents are
+bounded functionals by the local trace theorem and this estimate.
+For current $f$ the potential $u_f^\sigma$ is the unique solution of
+\[
+  \int_{\mathbb H}\sigma\nabla u_f^\sigma\cdot\nabla v
+       =\int_{\partial\mathbb H}fv
+\]
+by coercivity. Denote its trace operator by $\Lambda_\sigma$.
+For $Y$ in a thin slab about the plane write
+$N(X,Y)=(|X-Y|^{-1}+|X-Y^*|^{-1})/(4\pi)$, with $Y^*$ the mirror
+of $Y$ in the plane. Solve for $W_Y$ in the energy space by
+\[
+ \int_{\mathbb H}\sigma\nabla W_Y\cdot\nabla v
+  =-\alpha\int_{\mathbb H}(\sigma-\alpha^{-1})
+                           \nabla_X N(X,Y)\cdot\nabla v(X)\,dX.
+\]
+Only the balls contribute on the right. The solution $W_Y$ is even
+and harmonic in $Y$ as an energy-space-valued function, since the
+slab misses the balls. Its homogeneous Neumann condition in the
+collar gives an even harmonic extension in $X$. For $X,Y$ on the
+plane one has
+\[
+ G_\theta(X,Y)=\frac{\alpha}{2\pi|X-Y|}+H_\theta(X,Y),
+ \qquad H_\theta(X,Y)=W_Y(X).
+\]
+Indeed integrating the background kernel against a smooth face
+current gives the half-space Neumann solution, by the Poisson
+kernel formula, and adding the integrated $W_Y$ gives exactly
+the weak equation above. Symmetry follows from the weak equation.
+
+Locally a smooth diffeomorphism equal to the identity on the slab
+and outside a bounded set takes the reference balls to nearby balls.
+Use $X\mapsto X+\sum_j\chi_j(X)(d_j+s_j(X-x_j))$, where the fixed
+cutoffs have disjoint supports and equal one near their respective
+balls, $d_j$ is the center displacement and $s_j$ the relative
+radius change. The perturbation has Lipschitz norm less than one
+for small parameters. After pullback the coefficient on each fixed
+region contains the factor $\det DF\,(DF)^{-1}(DF)^{-\top}$, with
+$F$ the map just specified. It depends real analytically in
+$L^\infty$ on all parameters. The pulled back right side does so
+in the energy dual, since the transformed balls stay away from
+$Y,Y^*$. The inverse is locally analytic by the operator Neumann
+series at the reference coercive form. Thus $H_\theta$ and all
+finite spatial derivatives on smaller slabs are real analytic
+in the parameters. To see the norm bounds, use the Sobolev
+estimate followed by the interior harmonic estimate in $X$,
+and differentiate the right side in $Y$. These steps apply also
+to parameter derivatives, since $F$ fixes the slab. Finite chart
+covers give uniform bounds in particular through order two in
+parameters. The two harmonic variables give joint spatial
+analyticity, also directly by harmonicity in the product domain.
+
+\paragraph{Reduction to local currents.}
+If the background coefficient of $1/|X-Y|$ in a difference or
+derivative is nonzero, any finite set of columns with distinct
+source points is independent on the receiver patch. A linear
+relation would continue across the connected plane minus the
+sources, where the individual singularities force all coefficients
+to vanish. In the remaining cases the kernel is real analytic on
+the entire product of planes. A finite rank bound on a patch
+product then holds everywhere by continuing the vanishing minors
+in every source and receiver variable. A rank bound on point
+columns would give the same bound on the bilinear form on smooth
+face currents. Indeed one can expand the kernel in a finite column
+basis by evaluating at finitely many receiver points yielding an
+invertible minor. Subtracting a fixed source and receiver changes
+rank by at most two. It remains to obtain unbounded ranks for
+balanced smooth currents on a single open patch in the equal
+background case.
+
+\subsection{Local approximation and the nonlinear differences}
+
+We record the needed Runge property. Suppose $D$ is a bounded
+Lipschitz open set, possibly disconnected, compactly contained in
+$\mathbb H$, and $\mathbb H\setminus\overline D$ is connected.
+Solutions with smooth zero-integral Neumann data supported in
+the given open patch approximate in $L^2(D)$ any solution to
+$\operatorname{div}(\sigma\nabla u)=0$ in a neighborhood of
+$\overline D$. Convergence also holds in $H^1$ on smaller open
+sets compactly contained in $D$, by testing the difference
+equation against the difference times a squared cutoff.
+
+For the proof, let $w\in L^2(D)$ annihilate all those global
+solutions. Solve
+$\int\sigma\nabla v\cdot\nabla\psi=\int_D w\psi$ in the energy
+space. Testing with the global solutions shows that $v$ has
+constant trace on the patch and zero Neumann data there. Thus
+$v$ equals a constant on the connected exterior of $\overline D$.
+Indeed one first extends the difference from the constant by zero
+through the patch and uses harmonic analyticity. One can cross
+each spherical interface by the same argument because the trace
+and flux of the difference both vanish from the known side.
+Equivalently, on a small neighborhood meeting only that interface,
+the equation reduces to the usual weak Laplace equation when the
+gradient vanishes on one of the sides. The resulting local
+continuation propagates throughout the connected exterior.
+The constant is zero by $L^6$ integrability. For any local
+solution near $\overline D$, extend it with a cutoff in that
+neighborhood and test the equation for $v$ with the extension.
+Since $v$ is supported in $\overline D$, the local homogeneous
+equation makes the pairing zero. Hence $w$ annihilates every
+target solution, proving the density assertion.
+
+Now let $\sigma,\tau$ have the same background and be distinct.
+Combine identical geometric balls in $\sigma-\tau$, dropping
+zero coefficients. A generic unit direction $e$ gives a unique
+maximum of $e\cdot x_j+R_j$ over the remaining distinct balls.
+After interchanging $\sigma,\tau$ if needed, a small cap in this
+extreme ball has $\sigma-\tau$ a strictly positive constant. Choose
+an open ball inside the cap whose closure lies strictly above all
+other remaining balls in direction $e$. The negative part of
+$\sigma-\tau$ is contained in the convex hull of those other
+closed balls. This hull is compactly inside the half-space. Use a
+small open convex thickening of the hull and a slight enlargement
+of the cap test ball that is still strictly separated from the
+thickening. Their union $D$ has connected exterior. Omit the hull
+when there are no other balls. On the test ball the two individual
+conductivities are constant, since any dropped identical balls
+are disjoint from it.
+
+For any $m$, prescribe $m$ independent nonconstant harmonic
+polynomials modulo constants there and zero on the thickened hull.
+By the approximation just proved, obtain $m$ global solutions for
+$\sigma$ whose gradient Gram matrix on the test ball is positive
+definite with a fixed positive lower bound, while their gradient
+energies on the entire negative region are arbitrarily small.
+For every current in their span,
+\[
+ \langle f,(\Lambda_\tau-\Lambda_\sigma) f\rangle
+ \ge \int_{\mathbb H}(\sigma-\tau)|\nabla u_f^\sigma|^2.
+\]
+The difference of the two sides is exactly
+$\int\tau|\nabla(u_f^\tau-u_f^\sigma)|^2$ by the weak equations.
+Thus the form is positive definite on an $m$-dimensional current
+space for sufficiently close approximations. This proves the
+difference assertion.
+
+\subsection{The derivative from moving the balls}
+
+Suppose $\dot\alpha=0$. Write $u=u_f^\sigma$ and $v=u_g^\sigma$.
+With $\nu$ pointing out of each ball, let
+$w_j=\dot R_j+\dot x_j\cdot\nu$. The derivative is
+\begin{align}
+ -\alpha\langle g,\dot\Lambda f\rangle
+  =\sum_j \bigg[&
+ \dot\kappa_j\int_{B_j}\nabla u\cdot\nabla v\notag\\
+ &+(\kappa_j-1)\int_{\partial B_j} w_j
+   \left(\nabla_{\!\tau}u\cdot\nabla_{\!\tau}v+
+           \kappa_j\,\partial_\nu u^-\partial_\nu v^-\right)
+       \bigg]. \label{eq:shape-spheres}
+\end{align}
+The minus traces are interior traces. To verify this, differentiate
+the pulled-back weak form at fixed currents. The derivative of the
+inverse contributes the minus sign. The geometric part of the
+form derivative for velocity field $V$ is the contraction of
+$\nabla u,\nabla v$ with
+$\sigma((\operatorname{div}V)I-DV-DV^\top)$.
+In each constant region this is the divergence of
+\[
+ \sigma\big[(\nabla u\cdot\nabla v)V
+       -(V\cdot\nabla u)\nabla v-(V\cdot\nabla v)\nabla u\big].
+\]
+At an interface the terms involving the tangential part of $V$
+cancel by continuity of trace and flux. The normal terms use
+$\partial_\nu u^+=\kappa_j\partial_\nu u^-$, giving
+\eqref{eq:shape-spheres}.
+
+For completeness, smoothness up to each sphere and approximation
+of the traces in this formula can be seen directly. About a sphere
+of radius $R$ and relative conductivity $\kappa$, take an
+orthonormal real spherical harmonic basis $Y_{\ell m}$ on the unit
+sphere. The radial multiplier on an interior mode of unit surface
+amplitude is $(r/R)^\ell$. Continuity and the flux condition give
+the exterior multiplier in a surrounding annulus
+\[
+ a_\ell(r/R)^\ell+(1-a_\ell)(R/r)^{\ell+1},
+ \qquad
+ a_\ell=\frac{(\kappa+1)\ell+1}{2\ell+1}.
+\]
+These formulas follow by testing the weak equation against a radial
+test times the spherical harmonic. Regularity at the center excludes
+the interior singular term. The exterior multiplier is at least
+$\min(1,a_\ell)(r/R)^\ell$ for $r\ge R$. Consequently the
+$L^2$ norm on any fixed outer subannulus bounds the sum of the
+squared surface amplitudes weighted by $c\,b^{2\ell}$ for some
+$b>1,c>0$. Derivatives at the surface require only polynomial
+weights in $\ell$, by the spherical harmonic eigenvalues
+$\ell(\ell+1)$ and the radial formulas. This gives convergence in
+the trace norms used above, and justifies the interface integration
+by parts by smooth modal truncation.
+
+Apply the local approximation theorem to the disjoint union of
+slightly enlarged balls. On one selected ball prescribe any finite
+set of interior solid harmonics and extend them into its annulus
+by the preceding formula. Prescribe zero on every other component.
+Thus arbitrary finite matrices of local pairings in
+\eqref{eq:shape-spheres} are limits of global pairings on our
+patch. The rank of a finite matrix cannot jump up in such a
+limit if all approximants have a common rank bound.
+
+Select a ball with nonzero variation and suppress its index.
+On the degree-$\ell$ solid harmonic normalized by unit angular
+$L^2$ norm on the surface, the diagonal pairing is
+\[
+ \dot\kappa R\ell+(\kappa-1)\dot R
+                \big[\ell(\ell+1)+\kappa\ell^2\big].
+\]
+The translation term vanishes by parity. If either $\dot R$ or
+$\dot\kappa$ is nonzero, this polynomial is nonzero for all
+sufficiently large degrees. Picking degrees at least three apart
+gives nonsingular diagonal matrices of arbitrary size.
+
+To see the off-diagonal rule and handle pure translations, align
+the polar axis with $\dot x$ when nonzero and use normalized
+zonal harmonics $Y_\ell$. Multiplication by $\cos\vartheta$
+couples degrees $\ell$ to $\ell\pm1$ only, by the three-term
+Legendre recurrence. For the tangential product, integration
+by parts on the unit sphere gives
+\[
+ \int \cos\vartheta\,\nabla_S Y_\ell\cdot\nabla_S Y_k
+  =\frac{\ell(\ell+1)+k(k+1)-2}{2}
+      \int \cos\vartheta\,Y_\ell Y_k.
+\]
+Thus when $\dot R=\dot\kappa=0$ and $\dot x\ne0$ the entry
+between degrees $\ell$ and $\ell+1$ equals
+\[
+ (\kappa-1)|\dot x|\,[\ell(\ell+2)+\kappa\ell(\ell+1)]
+     \int \cos\vartheta\,Y_\ell Y_{\ell+1},
+\]
+which is nonzero for every $\ell\ge1$ by the recurrence.
+Use rows of degrees $3,6,\ldots,3m$ and columns one degree higher.
+This gives another nonsingular diagonal matrix of size $m$.
+All cases give unbounded rank, proving the assertion.
+\hfill$\square$

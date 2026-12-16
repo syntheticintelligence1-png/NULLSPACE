@@ -1,0 +1,35 @@
+Python 3.12.16 NumPy 2.3.5 SciPy 1.17.0
+Single-ball validation point [ 0.072 -0.114  0.402  0.216  0.37   1.04 ]
+same-disk mean interaction times radius, exact 8/(3*pi^2): 0.27018982304623407
+Independent ray-length integral: 0.27018982304623407
+Fixed disk order 6. Sphere transmission residuals on 48 extra points
+L    max potential jump   max R-scaled normal-current jump
+ 3     5.370425e-03           2.662570e-02
+ 5     1.309755e-03           8.982884e-03
+ 7     2.794284e-04           2.469749e-03
+ 9     5.872783e-05           6.351349e-04
+11     1.214046e-05           1.544561e-04
+13     2.197234e-06           3.204856e-05
+16     1.016122e-07           1.770282e-06
+20     4.714236e-09           1.064898e-07
+Fixed L=13, disk refinement. Driven = all centered voltages, cross = centered undriven voltages.
+n    max change all   max change cross   CEM retained-mode residual   first omitted modes
+ 2      nan      nan             2.162682e-08             1.357748e-02
+ 4      1.885219e-03      1.412602e-05             8.079437e-10             5.359338e-03
+ 6      3.648911e-04      1.587089e-06             6.264187e-11             2.436824e-03
+ 8      8.629295e-05      2.671429e-07             3.720555e-11             1.224685e-03
+10      2.391646e-05      6.206608e-08             3.720550e-11             6.682409e-04
+12      7.626925e-06      1.774637e-08             3.720551e-11             3.909926e-04
+14      2.753854e-06      6.146029e-09             3.720559e-11             2.427428e-04
+Two-ball validation point [-0.245  0.054  0.31   0.157  0.38   0.252 -0.065  0.281  0.151  2.31
+  0.96 ]
+Mirror translation quadrature vs analytical coefficients 3.975624e-12
+Direct plus mirror translation reciprocity discrepancy 2.561959e-10
+Jacobian, max entry difference vs centered finite differences 4.620244e-07
+Jacobian after second- to fourth-order extrapolation 4.977638e-10
+Two-ball / 25 disks. Changes relative to highest order in table.
+N  L     all centered max       after projecting diagonal effects
+ 4  7       3.034650e-04               2.226171e-06
+ 6  9       7.313108e-05               4.835948e-07
+ 8 11       2.042306e-05               1.252528e-07
+12 13       1.615175e-06               8.989670e-09

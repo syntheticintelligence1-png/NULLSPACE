@@ -1,0 +1,50 @@
+\input{design}
+\def\hdr{01\quad RESISTOR NETWORKS}
+\def\shorttitle{One-face measurements on a cubic resistor network}
+\hypersetup{pdftitle={One fault costs ten powers of resolution. Two can be invisible.}}
+\begin{document}
+\headline{One fault costs ten powers of resolution.\\Two can be invisible.}
+\textsf{\large\color{sea}Sharp separation on a cubic resistor network from one face}
+
+\blurb{\textbf{Main result, subject to review.} In an $n\times n\times n$ unit mesh, with a loss between 10 and 100 percent on one unknown link, the smallest distinguishable location gap has order $n^{-10}$. Both injection and readout are confined to one face. Fixed linear combinations attain this order with independent, unknown series resistances and an unknown common conductance scale. With two complete breaks, distinct connected networks can give identical data.}
+
+\section{The experiment and the claim}
+Take the nearest-neighbor cube $\{0,\ldots,n-1\}^3$ with free sides. Each link has conductance $c$, except edge $e$ with conductance $c(1-\lambda)$. For definiteness take $1\le c\le2$ and $1/10\le\lambda\le1$. All $n^2$ vertices of $z=0$ are individually accessible. Currents elsewhere vanish. A drive $b$ and voltage weight $p$ each sum to zero and each has $\ell^1$ norm at most one. A reading $T(b,p)$ is the weighted terminal voltage. Terminal $i$ adds $r_i b_i$ to that voltage before weighting. Each $r_i\ge0$ is arbitrary and fixed throughout the patterns. A common voltage reference has no effect.
+
+A coordinate can combine transfers with total absolute coefficient at most one. For any chosen list of coordinates let its gap be the infimum of the $\ell^\infty$ distance between data from \emph{distinct locations}, allowing $\lambda,c,r$ to differ independently between scenarios. Let $\Delta_n$ be the supremum over lists. Noise is bounded per transfer, with no averaging assumption. This normalization differs by a constant factor from driving one ampere between two nodes.
+
+\paragraph{Theorem.} There are absolute constants $0<A<B<\infty$ such that for every $n\ge15$
+\[
+                     A n^{-10}\ \le\ \Delta_n\ \le\ B n^{-10}.
+\]
+The lower bound uses at most 21 preassigned distributed current patterns with face voltages recorded for each. The upper bound holds even for unlimited unit transfers with known $c=1$ and zero series resistances. For two unrestricted complete openings the analogous gap is zero for every $n\ge2$.
+
+\textbf{Proof status.} The exponent is a written argument. Lean checks the connected two-opening obstruction, the contact and scale algebra, and selected finite algebraic steps. The uniform constant $A$ has no numerical estimate here. At $n=16$, a separate integer check gives a conservative gap of $2.5\cdot10^{-16}$ using 16 drives. A finite-area electrode obeys a different law, treated in the companion note.
+
+\newpage
+\subsection{Why two single faults can look almost identical}
+The difficult pair consists of two edges parallel to the accessible plane, pointing along $x$. Their starting vertices are $(1,1,n-2)$ and $(3,2,n-3)$. Relative to the three reflecting planes at the far corner their midpoint coordinates are
+\[
+                  (2,3/2,3/2)\quad\text{and}\quad(4,5/2,5/2).
+\]
+The change of their squared coordinates is $(12,4,4)$. Each face cosine mode sees the same quadratic correction after the leading amplitude is removed. An unknown loss can match those leading amplitudes. The edge drops are $O(n^{-3})$ and their rescaled difference is $O(n^{-7})$. Multiplying two drops gives the $O(n^{-10})$ transfer gap. Section~\ref{sec:corner-upper} proves the estimate uniformly over all loads, including point probes.
+
+\subsection{What two breaks can hide}
+Pick the unmeasured corner $(0,0,n-1)$ and label its three incident edges $a,b,d$. Open $\{a,d\}$ in one scenario and $\{b,d\}$ in another. Each surviving link ends in a leaf with zero injection. Kirchhoff's law forces its drop to be zero. Removing that leaf from both circuits leaves the same network with exactly the same equations under every face load. Conversely every potential on this reduced network extends to either circuit by copying the neighbor's voltage. All noncorner vertices have a path to the opposite corner avoiding the leaf, so both networks remain connected.
+
+This also works with any common positive weights off the corner. Any additional experiment confined to the same terminals and governed by the same static network sees the same response. In two dimensions a hidden corner has degree two. Even a single positive partial loss on either of its links is ambiguous because only the sum of the two series resistances is visible. In three dimensions the two-break example specifically uses complete openings.
+
+\subsection{The response identity}
+Let $B$ be the intact unit transfer form computed from the mesh. Write $d_e(b)$ for the signed intact unit drop and $R_e$ for the intact effective resistance across $e$. Then
+\begin{equation}
+ T(b,p)=c^{-1}B(b,p)+g_e d_e(b)d_e(p)+\sum_i r_i b_i p_i,
+ \qquad g_e=\frac{\lambda}{c(1-\lambda R_e)}. \label{eq:law}
+\end{equation}
+Indeed on the zero-mean subspace the new unit Laplacian is $L-\lambda vv^\top$ for the edge incidence $v$. Multiplication verifies its inverse is $L^{-1}+\lambda L^{-1}vv^\top L^{-1}/(1-\lambda v^\top L^{-1}v)$. A three-edge detour in parallel with the original edge gives $R_e\le3/4$ by the minimum-energy principle. Thus $1/20\le g_e\le4$. The same proof works on any fixed compact positive interval for $c$, with adjusted constants.
+
+\newpage
+\input{modes}
+\input{corner-evidence}
+\input{quotient}
+\input{evidence}
+\end{document}

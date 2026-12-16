@@ -1,0 +1,39 @@
+40 model UNIQUE -1 REJECT 1410
+40 model UNIQUE -1 UNIQUE 4230
+45 model UNIQUE -1 REJECT 1410
+45 model UNIQUE -1 UNIQUE 4230
+50 cancel UNIQUE 0 UNIQUE 30
+50 extra UNIQUE 3 REJECT 30
+50 mirrorHi REJECT -1 REJECT 30
+50 mirrorLo REJECT -1 REJECT 30
+50 model UNIQUE -1 REJECT 1410
+50 model UNIQUE -1 UNIQUE 4230
+50 offband REJECT -1 REJECT 30
+50 partial REJECT -1 REJECT 3
+50 partial UNIQUE 0 UNIQUE 27
+50 ref0 UNIQUE 0 UNIQUE 30
+50 ref1 UNIQUE 1 UNIQUE 30
+50 ref2 UNIQUE 2 UNIQUE 30
+50 severe REJECT -1 REJECT 30
+50 swap UNIQUE 1 UNIQUE 30
+50 twice UNIQUE 2 UNIQUE 30
+55 model UNIQUE -1 REJECT 1410
+55 model UNIQUE -1 UNIQUE 4230
+60 model UNIQUE -1 REJECT 1410
+60 model UNIQUE -1 UNIQUE 4230
+checked paired bridge probes 22600
+{'N': 8, 'bits': 6, 'db': 40, 'p50_ms': np.float64(0.0192485), 'p95_ms': np.float64(0.029690100000000004), 'max_ms': 0.112737}
+{'N': 8, 'bits': 6, 'db': 50, 'p50_ms': np.float64(0.019249), 'p95_ms': np.float64(0.02336455000000001), 'max_ms': 0.327243}
+{'N': 8, 'bits': 6, 'db': 60, 'p50_ms': np.float64(0.0194585), 'p95_ms': np.float64(0.02293555), 'max_ms': 0.07427}
+{'N': 16, 'bits': 8, 'db': 40, 'p50_ms': np.float64(0.0278615), 'p95_ms': np.float64(0.10542555), 'max_ms': 0.554138}
+{'N': 16, 'bits': 8, 'db': 50, 'p50_ms': np.float64(0.0275205), 'p95_ms': np.float64(0.05850205000000001), 'max_ms': 0.315006}
+{'N': 16, 'bits': 8, 'db': 60, 'p50_ms': np.float64(0.027341), 'p95_ms': np.float64(0.09387960000000002), 'max_ms': 0.30488}
+{'N': 32, 'bits': 10, 'db': 40, 'p50_ms': np.float64(0.060039), 'p95_ms': np.float64(0.13158655000000002), 'max_ms': 0.380462}
+{'N': 32, 'bits': 10, 'db': 50, 'p50_ms': np.float64(0.061631), 'p95_ms': np.float64(0.119689), 'max_ms': 0.296127}
+{'N': 32, 'bits': 10, 'db': 60, 'p50_ms': np.float64(0.061351), 'p95_ms': np.float64(0.13920305), 'max_ms': 0.220065}
+{'N': 64, 'bits': 12, 'db': 40, 'p50_ms': np.float64(0.19604), 'p95_ms': np.float64(0.3229829000000002), 'max_ms': 1.224889}
+{'N': 64, 'bits': 12, 'db': 50, 'p50_ms': np.float64(0.194222), 'p95_ms': np.float64(0.28891540000000004), 'max_ms': 1.156568}
+{'N': 64, 'bits': 12, 'db': 60, 'p50_ms': np.float64(0.1970355), 'p95_ms': np.float64(0.34037320000000004), 'max_ms': 0.451987}
+{'N': 128, 'bits': 14, 'db': 40, 'p50_ms': np.float64(0.729978), 'p95_ms': np.float64(0.9461741), 'max_ms': 2.476066}
+{'N': 128, 'bits': 14, 'db': 50, 'p50_ms': np.float64(0.722457), 'p95_ms': np.float64(0.93613505), 'max_ms': 1.999352}
+{'N': 128, 'bits': 14, 'db': 60, 'p50_ms': np.float64(0.7369985), 'p95_ms': np.float64(0.9573998000000001), 'max_ms': 1.402071}

@@ -1,0 +1,396 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm,top=24mm,bottom=23mm,headheight=15pt,headsep=9mm,footskip=12mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[scaled=.90]{helvet}
+\usepackage{amsmath,amssymb,booktabs,array,graphicx,xcolor,fancyhdr,microtype,hyperref}
+\definecolor{ink}{HTML}{15283B}\definecolor{sea}{HTML}{00796E}
+\definecolor{muted}{HTML}{445D70}\definecolor{tint}{HTML}{EAF4F1}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Finite pads, drifting contacts and the limits of electrical tomography},pdfauthor={Research draft}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\small\color{sea}INVERSE PROBLEMS\quad /\quad FINITE ELECTRODES}
+\fancyhead[R]{\sffamily\small\color{muted}RESEARCH DRAFT\quad 16 DEC 2026}
+\fancyfoot[L]{\sffamily\small\color{muted}Synthetic evidence\quad /\quad No clinical use}
+\fancyfoot[R]{\sffamily\bfseries\small\color{ink}EIT\quad\textcolor{sea}{\thepage}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\renewcommand{\arraystretch}{1.14}
+\setlength{\emergencystretch}{2em}
+\newcommand{\topline}[2]{\noindent{\color{sea}\sffamily\bfseries\small #1\par}\vspace{3pt}{\color{ink}\sffamily\bfseries\fontsize{22}{25}\selectfont #2\par}\vspace{4pt}}
+\newcommand{\sub}[1]{\par\vspace{4pt}{\sffamily\bfseries\large\color{sea}#1\par}\nopagebreak}
+\newcommand{\call}[1]{\par\smallskip\noindent\begingroup\setlength\fboxsep{9pt}\colorbox{tint}{\parbox{\dimexpr\linewidth-18pt\relax}{\sffamily\color{ink}#1}}\endgroup\par\smallskip}
+\newcommand{\note}[1]{\par{\small\sffamily\color{muted}#1\par}}
+\newcommand{\eb}[1]{\textbf{\color{ink}#1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\texttt{#1}}}
+\newcommand{\abs}[1]{\left|#1\right|}\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}
+\newcommand{\Rea}{\operatorname{Re}}\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\half}{\tfrac12}
+\newcommand{\en}{\hfill$\square$}
+\raggedbottom
+\begin{document}\color{ink}
+
+\topline{01\quad / \quad RESULTS}{Finite pads, drifting contacts and the\\limits of electrical tomography}
+{\large\itshape What can a single scan establish without an intact reference?}\par
+\call{\textbf{A positive result for a designed conductor.} For a four-layer test structure, 16 top pads and four drives suffice to identify a single severe vertical-link fault, its type and its 3D site, or the intact state. A pad may land anywhere on its junction if it covers a quarter of the face. The proof covers continuous component errors, arbitrary passive complex contact changes between drives and a 50 dB bounded-error measurement.}
+\eb{A different outcome for the head.} On 16 synthetic heads, the conservative decoder returned indeterminate on every scan. More fundamentally, 80 of 96 paired high- and low-conductivity inclusions admit a common answer to \emph{every} balanced drive at 60 dB in one fixed-contact experiment. This statement concerns the stored transfer matrices and a specified full-voltage error model. For the prescribed sequence, all six pairs on one head also have \emph{exact noiseless collisions} in the finite models on page 9.
+\par\medskip\includegraphics[width=\linewidth]{contrast.pdf}
+\note{Left, the share of 192 matched pairs whose two error balls meet for a prescribed sequence. Right, the share of 97 stack states guaranteed distinguishable across admissible realizations with 24 drives. The two panels measure different things. Lower is better on the left, higher on the right.}
+\sub{What carries from a graph to a solid}
+A conforming trial potential and a conservative trial current enclose a complex voltage in a computable disk. Their energy difference prices current redistribution on finite pads. For the stack, explicit fields on conducting cubes turn a resistor calculation into a bound for the continuum complete electrode model (CEM). A second calculation produces two different depths consistent with a common noisy record at 44.77 dB.
+\sub{Scope of the evidence}
+The computations and proofs concern synthetic conductors. H and I name \emph{assigned spectra}. No patient diagnosis, medical current limit, deployed device, new priority, commercial valuation or universal recovery claim has been established. Lean checks selected mathematical implications. The PDE argument and physical applicability require independent review.
+\newpage
+\topline{02\quad / \quad OBSERVABILITY}{What a safe decision requires}
+Let a state specify the body, electrodes, material spectrum, label and location. A protocol chooses a balanced current and a frequency for each reading. Include every permitted geometry, contact history and error in the set of transcripts for that state. A sound decision can report a label only if the observation is compatible with at least one state and every compatible state has that label. For localization, return the union of possible sites. An unmodeled state breaks this implication even when the surviving cases agree.
+\sub{Sharp separation for bounded errors}
+Write $x,y$ for noiseless vectors in the \emph{same} measurement coordinates. With closed balls of radii $r_x,r_y$, a common observation exists exactly when
+\[
+                    \norm{x-y}\le r_x+r_y. \tag{1}
+\]
+Necessity follows by the triangle inequality. For sufficiency take the point a fraction $r_x/(r_x+r_y)$ along the segment from $x$ to $y$, treating the zero sum separately. Thus for $\norm e\le\epsilon\norm x$ the critical relative radius is $\norm{x-y}/(\norm x+\norm y)$, zero for two zero vectors. For a compact family of nonzero signals, minimize over unlike pairs for the uniform threshold. Ties count as overlap. Intersection of two \emph{outer approximations} only defeats a certificate based on those approximations.
+\call{\textbf{Noise convention.} We use amplitude SNR $=-20\log_{10}\epsilon$. The radii at 40, 50, 60 and 70 dB are $0.01$, $0.0031623$, $0.001$ and $0.0003162$. A radius of $0.0003$ is about 70.46 dB. A measured RMS ratio or a Gaussian standard deviation does not guarantee a deterministic bound.}
+\sub{Why unrestricted contacts defeat a universal requirement}
+For symmetric positive real conductivities and finite positive contacts $z_e=R|E_e|$, with $E_e$ a pad, the mean-zero terminal map is $R\Id+M$ on balanced currents. Dissipation gives $M\succeq0$. The uniform-flux comparison on pages 3--4 gives $M\preceq U$, with $U$ independent of $R$. For two bodies with these same series terms, the distance between replies to $i$ is at most $(\|U_1\|+\|U_2\|)\|i\|$, while each reply has norm at least $R\|i\|$. A common midpoint therefore works at \emph{every} drive whenever
+\[
+             R\ \ge\ (\|U_1\|+\|U_2\|)/(2\epsilon).
+\]
+This counterexample uses full-terminal relative error. For separately amplified passive readout, a finite compliance norm $V_{\max}$ forces $\|i\|\le V_{\max}/R$. A nonzero absolute noise floor $\eta$ then admits a common midpoint if $R\ge V_{\max}(\|U_1\|+\|U_2\|)/(2\eta)$. Refusing over-range drives is valid. It sacrifices coverage. The contact \emph{ratio} does not constrain the common scale.
+\newpage
+\topline{03\quad / \quad CONTINUUM THEOREM}{A disk for one passive transfer}
+Work on a bounded connected Lipschitz domain with separated finite pads. Let $m_e$ denote the surface mean and $\ell_i(w)=\sum_e i_e m_e(w)$ for real balanced $i$. Write $A$ for the possibly complex admittivity tensor. The CEM with padwise constant $z_e$ and $\Rea z_e\ge0$ has terminal voltage $V_e=m_e(u)+z_e i_e/|E_e|$. Assume the weak solution exists, up to a constant. Eliminating the terminals gives
+\[
+ \int\nabla\bar w^T A\nabla u+
+ \sum_e z_e^{-1}\!\int_{E_e}\overline{(w-m_e w)}(u-m_e u)=\ell_i(\bar w).
+ \tag{2}
+\]
+At a shunt constrain both traces to be constant on that pad and omit the term. For real balanced $q$ with $q_e i_e=0$ on every pad, $q^TV=\ell_q(u)=M(q,i)$. This removes the direct series term. The second term in (2) still changes the body field.
+\sub{Theorem 1. Computable contact and material bound}
+Choose real symmetric tensor fields $0<a\preceq b$, uniformly bounded and coercive, with $\delta=b-a$. Assume pointwise
+\[
+  (A-a)^*\delta^{-1}(A-a)\preceq (A+A^*)/2-a. \tag{3}
+\]
+Allow $\delta=0$ on regions where $A=a$, using a zero second component there. Elsewhere take $\delta$ positive definite. This includes real $a\preceq A\preceq b$ by conjugating with $\delta^{-1/2}$. For scalar complex $A$, (3) describes the closed disk of diameter $[a,b]$.
+ 
+For each balanced $d$, linearly choose real $H^1$ potentials $v_d$ constant on each pad and equilibrated fields $j_d$ with $\int j_d^T\nabla w=\ell_d(w)$ for all $w$. Thus $j_d$ is divergence free with uniform outward flux $d_e/|E_e|$ and insulated elsewhere. Define symmetric forms
+\[
+\begin{aligned}
+ U(q,i)&=\int j_q^Ta^{-1}j_i,\\
+ L(q,i)&=\ell_q(v_i)+\ell_i(v_q)-\int\nabla v_q^Tb\nabla v_i,\qquad D=U-L.
+\end{aligned}
+\]
+Then $D\succeq0$, and independently for every drive, frequency and admissible contact array,
+\[
+ \boxed{\displaystyle \left|q^TV-\frac{U(q,i)+L(q,i)}2\right|
+ \le\frac12\sqrt{D(q,q)D(i,i)}.} \tag{4}
+\]
+The trials may be approximate solutions, but their feasibility and the energy bounds must hold rigorously. For fixed real material the optimal endpoints are the uniform-flux and perfect-shunt responses. They are reached in the body map by taking the contact impedances to infinity or setting them to zero. For disjoint transfers the bound can be loose.
+\newpage
+\topline{04\quad / \quad PROOF}{Passivity controls a shared field}
+Use an $L^2$ inner product conjugate-linear in its first argument. Set $s=\nabla u$ and introduce two vector fields in a direct sum space,
+\[
+ h_d=\binom{a^{-1/2}(j_d-a\nabla v_d)}{\delta^{1/2}\nabla v_d},
+ \qquad g=\binom{a^{-1/2}(j_i-as)}{\delta^{-1/2}(A-a)s}.
+\]
+Expanding gives $\ip{h_q}{h_i}=D(q,i)$ by equilibrium. Pairing $h_q$ with $g$ gives
+\[
+ U(q,i)-\ell_q(u)-\ell_i(v_q)+\int\nabla v_q^T A s
+       =U(q,i)-M(q,i).
+\]
+The last two terms cancel by (2) with $w=v_q$. By (3) and then (2) with $w=u$,
+\[
+ \begin{aligned}
+ \|g\|^2 &\le U(i,i)-2\Rea M(i,i)+\Rea\int s^*As\\
+ &\le U(i,i)-\Rea M(i,i)=\Rea\ip{h_i}{g}.
+ \end{aligned}
+\]
+Here the real part of every nonzero contact admittance is nonnegative. Consequently $\|2g-h_i\|\le\|h_i\|$. Pair this with $h_q$ and use Cauchy--Schwarz to obtain (4). For real symmetric $A$ and real contacts, (2) also gives $M\succeq0$ and the first inequality above implies $M\preceq U$. Minimizing the flux energy and maximizing the trial-potential functional for $a=b=A$ gives the two endpoint variational problems.\en
+\sub{Use all passive channels together}
+Let $P$ contain the passive test rows for a drive. Put $c=P(U+L)i/2$ and $K=PDP^T$. The same vector $2g-h_i$ generates every channel error. The Gram factorization above gives
+\[
+ y-c\in\operatorname{range}K,\qquad (y-c)^*K^\dagger(y-c)\le D(i,i)/4. \tag{5}
+\]
+Indeed the error is the vector of inner products against the $h_q$ divided by $-2$. The left side is one quarter of the squared projection of $2g-h_i$ onto their span. Equivalently each complex direction $w$ has radius $\sqrt{D(i,i)\,w^*Kw}/2$.
+\sub{A checkable separator}
+For two models choose any unit $w$. Subtract both radii from $\Rea w^*(c_1-c_2)$ and take the positive part. Stack the resulting scalar gaps over drives. If their Euclidean norm exceeds the sum of the two total error budgets, the models separate. A numerical algorithm may propose $w$. Only the recomputed inequality matters. Drift requires a separate field per drive, so no cross-drive reciprocity is assumed.
+\newpage
+\topline{05\quad / \quad GEOMETRY}{How to include unknown deformation}
+For a bi-Lipschitz map $\Phi$ from reference to physical body, $F=D\Phi$, pull the material back as $A=|\det F|F^{-1}\sigma(\Phi)F^{-T}$. Transport the pads too. If the singular values lie in $[s,t]$ and the physical scalar conductivity in $[m,M]$, one may use
+\[
+                  a=m s^2/t,\qquad b=M t^2/s.
+\]
+Indeed each metric eigenvalue is a product of two singular values divided by the third. The material bounds must include every interface assignment possible in that part of the reference body. A displacement bound alone does not bound $F$. A prescribed millimeter jitter therefore needs a specified extension or a separate enclosure.
+\sub{Surface area matters}
+If the surface Jacobian is constant on each pad, means are preserved regardless of its value. Otherwise the trial flux must have the correct weighted normal trace. A concrete correction is available on flat rectangular reference pads with disjoint straight inward collars. Let $w$ be the area Jacobian, $|w/\bar w-1|\le\eta_e$, $f=i_e(w/\bar w-1)/|E_e|$ on each pad. Solve $-\Delta_s\psi=f$ with zero normal derivative and mean zero. In inward coordinate $0<r<d_e$ add
+\[
+        (\nabla_s\psi/d_e,\;-(1-r/d_e)f).
+\]
+This field has zero divergence and the required extra outward flux. It vanishes in normal component at the other faces. For longest side $l_e$, the cosine series gives $\|\nabla_s\psi\|\le l_e\|f\|/\pi$. If $a\succeq\alpha_e\Id$ in the collar, its energy is at most $c_e i_e^2$, with
+\[
+ c_e=\frac{\eta_e^2}{\alpha_e|E_e|}
+       \left(\frac{d_e}{3}+\frac{l_e^2}{\pi^2d_e}\right).
+\]
+By Young's inequality a common upper matrix is $U_0=(1+\lambda)U+(1+1/\lambda)\operatorname{diag}c$ for any $\lambda>0$. The lower matrix is unchanged. To see why this still gives (4), append $(U_0-U)^{1/2}d$ to $h_d$ and $(U_0-U)^{1/2}i$ to $g$. The Gram and transfer identities and passivity remain true. A common smaller lower matrix follows by appending only to $h$.
+\sub{An exact localization limit}
+For an anisotropic family closed under interior coordinate changes, a map equal to the identity near the boundary moves an inclusion while preserving terminal data by change of variables. At least one of two centers $d$ apart must then incur point error $\ge d/2$. This argument requires the transformed tensor to remain admissible. It gives no such equivalence inside an arbitrary isotropic prior.
+\newpage
+\topline{06\quad / \quad EXPERIMENT DESIGN}{A sharp test over every current}
+Fix two known linear maps $A,B$ on a balanced drive subspace. Include the gauge and readout projection in each map. Allow complex drives and arbitrary relative errors for each query. On the complement of the joint kernel define
+\[
+ r_*=\sup_x\frac{\|(A-B)x\|}{\|Ax\|+\|Bx\|}.
+\]
+\eb{Theorem 2.} At $\epsilon\ge r_*$ one can give exactly the same noisy answers in both worlds for every drive, including adaptive choices. Below it some drive separates the pair. For multiple available frequencies with independent per-query bounds take the maximum of their $r_*$. This is a binary design test. It does not by itself identify the right drive when the true pair is unknown.
+ 
+\eb{Proof.} Apply (1) separately to every allowed query. A common answer function induces the same history by induction. Conversely the definition of a supremum gives a drive with disjoint balls at a strictly smaller radius. For $D=A-B$ and positive denominators,
+\[
+ r_*^2=\sup_{0<t<1}t(1-t)\,
+ \lambda_{\max}\!\left(D^*D,(1-t)A^*A+tB^*B\right). \tag{6}
+\]
+Use $(s+u)^2=\inf_{0<t<1}(s^2/t+u^2/(1-t))$ with $s=\|Ax\|$ and $u=\|Bx\|$, then interchange the suprema. At $t_j=j/(n+1)$, $1\le j\le n$, let $r_n^2$ be the largest sampled value. If $t\in[(j-1)/n,j/n]$, both $t_j$ and $1-t_j$ are at least $n/(n+1)$ times the corresponding arguments at $t$. Hence $r_n\le r_*\le\sqrt{1+1/n}\,r_n$.\en
+\sub{A short exact certificate for nearly equal responses}
+Put $S=A+B$. For any proposed drive $v$ and number $u\ge0$ satisfying $D^*D\preceq u^2 S^*S$,
+\[
+ \frac{\|Dv\|}{\sqrt{\|Sv\|^2+\|Dv\|^2}}\ \le\ r_*\ \le\ u. \tag{7}
+\]
+The left inequality uses the parallelogram identity, the right the triangle inequality. If $\|Dv\|/\|Sv\|$ attains its maximum $u$, the bracket width is at most $u^3/2$. This avoids a grid of generalized eigenproblems in the small-signal regime.
+ 
+The checker represents the stored binary64 matrices exactly as dyadic numbers. It applies balanced columns $e_j-e_{20}$ and projects away the output mean. An integer witness proves the lower bound. Fraction-free Hermitian elimination verifies all positive leading minors for the upper bound. No floating eigenvalue is trusted. No continuum accuracy is inferred from those digits.
+\newpage
+\topline{07\quad / \quad HEAD PHANTOMS}{Two independent discretizations}
+\eb{Truth generator.} Sixteen smoothly perturbed ellipsoids with nominal semiaxes $(85,100,95)$ mm use a 5 mm scalp, spatially varying 4.8--7.2 mm skull, 2 mm CSF and brain. The observed radial perturbations reached 2.90 mm. The upper patch has eight pads at polar angle $28^\circ$ and twelve at $63^\circ$, with 12 mm chord radius and approximately 1--2.53 mm position offsets. The chosen spheres have centers $(34,0,40)$ and $(-15,5,5)$ mm. We call the first superficial. It is not a segmented cortical lesion.
+\begin{center}\small
+\begin{tabular*}{.97\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+Frequency&Scalp&Skull&CSF&Brain&H&I\\\midrule
+10 kHz&0.40&0.012&1.65&0.25&0.70&0.16\\
+100 kHz&0.43&0.015&1.75&0.30&0.72&0.23\\\bottomrule
+\end{tabular*}
+\end{center}
+\note{Assigned real conductivities in S/m. Bulk phase, tissue variation, edema, sulci and ventricles are absent. The brain compartment exceeds two liters. No validated pathology model is implied.}
+The independent solver uses continuous linear tetrahedra with 205,715--207,737 cells, cut-element lesion quadrature and integrated boundary mass matrices. Ten diameter-pair drives at a simulated $0.5$ mA give full voltages and 17 single-reference passive differences per drive per frequency. Contact magnitudes span $0.0005$ to $0.05$ or $0.5\ \Omega\,\mathrm m^2$ on each drive, with phases from $-60^\circ$ to $-5^\circ$. For each body and history there is a control and both contrasts at two sites and three volumes. This gives $16\cdot2\cdot13=416$ scans, with shared nuisance draws within a group.
+\sub{Inverse calculation}
+A separate 15,659-cube union uses 6 mm pitch and 12 boundary faces per pad. The seven hypotheses include a control, H and I near each site, and two broad alternatives. The file \texttt{grid.npz} defines cellwise envelopes with ambiguous interface bands and deformation factors 0.73 and 1.35. The surface area ratio is assumed constant per transported pad. No patient-specific or simulated healthy scan enters the decoder.
+ 
+Trilinear potentials with pad vertices tied and lowest-order Raviart--Thomas currents give the two trials. Quantize face currents and repair conservation exactly along a spanning tree. Opposite-face fluxes $p,r$ in the same axial orientation contribute $[p^2+r^2+(p+r)^2]/(6ha)$ per axis to $U$ for cube side $h$. Potential differences use the tensor product of the one-dimensional mass matrix $\left(\begin{smallmatrix}2&1\\1&2\end{smallmatrix}\right)/6$ in the transverse directions. Integer Gram sums and rational energy weights give outward nanovolt bands.
+ 
+\note{The smooth truth geometries have not been proved to map into these voxel envelopes. This is a cross-model test, with no assumption that refining one solver certifies the other.}
+\newpage
+\topline{08\quad / \quad HEAD RESULTS}{Where the signals overlap}
+\includegraphics[width=\linewidth]{threshold.pdf}
+\note{Each dot represents a head shape. To guarantee distinguishing a specified pair with some drive, SNR must exceed its threshold in the full-terminal, per-query model. The shaded band is 50--60 dB.}
+\sub{All currents, fixed contact array}
+In this separate experiment, one pad has $|z|=0.0005$, the others $0.5\ \Omega\,\mathrm m^2$, all with phase $-30^\circ$. For each of 96 pairs, (7) was verified at both frequencies. The largest bracket width after taking the better frequency was below $1.7\cdot10^{-9}$ in relative radius. At 50 dB all pairs admit a common reply function. At 60 dB only the 16 superficial 30 mL pairs escape that obstruction. All 48 deep pairs still overlap at 70 dB. Another montage or noise weighting requires new matrices.
+\sub{Prescribed sequence, drifting contacts}
+For each matched H/I pair, compare the stacked noiseless signals by (1). Here U uses all 400 complex voltages and Y uses the 340 passive differences. Each column has its own Euclidean error normalization. Y describes an independently ranged instrument. Computing differences after noisy U acquisition does not grant Y's noise budget.
+\begin{center}\small
+\begin{tabular*}{.98\linewidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}
+\toprule SNR in dB &40&45&50&55&60&65&70\\\midrule
+Overlaps in U, of 192&192&192&192&192&176&149&91\\
+Overlaps in Y, of 192&192&192&187&129&72&32&0\\
+Decisions per 416, either mode&0&0&0&0&0&0&0\\\bottomrule
+\end{tabular*}
+\end{center}
+The replay adds a complex isotropic direction at the stated total norm, reused across levels. All seven hypotheses survived every case. The median enclosure radii for the control were 1.28 V and 1.03 V versus 12.2 mV passive RMS overall. Even the origin fits every box. \eb{Zero wrong declarations here is uninformative.} The outer bound is too loose to use as a diagnostic test. Pair overlap separately proves unavoidable ambiguity for some observations, not an expected error rate.
+ 
+\note{A monolithic check agreed to $2.05\cdot10^{-13}$ relative voltage error. Refining body 0 to 431,228 tetrahedra moved the raw fields by 0.37--1.25\% and passive fields by 0.68--0.92\%. This exceeds the 60 dB noise fraction. Solver agreement cannot replace a continuum error bound.}
+\newpage
+\topline{09\quad / \quad FIXED PROTOCOL}{An exact collision before adding noise}
+\call{\textbf{Theorem 3, for the archived finite models.} On body 0, for each of six matched H/I pairs, there exist two admissible sequences of real positive contacts producing identical gauge-free terminal voltages for all ten prescribed drives at both frequencies. This includes the driven pads. Even a noiseless terminal record then has two labels.}
+\eb{The object proved.} The file \texttt{collision/dyadic.npz} defines rational finite systems derived from the tetrahedral solver. Each has a grounded $581\times581$ body Schur block $S$ and 20 electrode potentials. Symmetrize and round the body block at $2^{-58}$ and pad mass matrices at $2^{-62}$, adding $2^{-52}$ to each mass diagonal. Positive definiteness is checked. This is a specified nearby finite model. No exact equality for the continuum, unrounded forward solver or arbitrary current patterns is asserted.
+\sub{A proof that does not trust the fitted zero}
+For side $s=\pm1$, write $A_s(t)=\operatorname{diag}(S_s,0)+\sum_e g_{se}(1+s t_e)B_e$, where $B_e$ represents the integrated square of trace minus terminal voltage. The $g_{se}$ are center admittances. Solve both 601-dimensional equations $A_s(t)x_s=b$ with the same drive. Append 19 equalities of terminal differences, scaled by $2^{-10}$, and pin one free $t_e$ at zero. This yields a square quadratic system $F$ of dimension 1,222. The 20 free adjustments serve only one drive and frequency at a time.
+ 
+For a rounded center $p$ and approximate inverse $T$, consider $w\mapsto w-F(p+Tw)$. Use the infinity norm. Bound $\|F(p)\|$ by $r$, $\|\Id-F'(p)T\|$ by $q$, and the two row-block norms of $T$ by $t_x,t_g$. Put $b_0=\max_s\|\sum_e g_{se}|B_e|\|_\infty$ with entrywise absolute values. The only nonlinear terms multiply changes in admittance and potential. On a ball of radius $a$, their norm is at most $b_0t_xt_ga^2$ and their Lipschitz constant at most $2b_0t_xt_ga$. It suffices that
+\[
+      r/a+q+b_0t_xt_ga<1,\qquad q+2b_0t_xt_ga<1. \tag{8}
+\]
+Banach's theorem then gives an exact zero. Check the entire contact interval using $|t_e|\le t_ga$. All 120 systems pass, with the first left side below 0.543, the second below 0.086 and every relative correction below $4.66\cdot10^{-9}$. Independent choices concatenate because the stipulated contacts may drift freely.\en
+\par\smallskip\includegraphics[width=.94\linewidth]{admittance.pdf}
+\note{Relative impedances $z_H/z_I$ at the proof centers for the 10 mL deep pair, ordered by drive and pad. The scale is logarithmic. All impedances here lie between 0.00183 and 0.00633 $\Omega\,\mathrm m^2$.}
+\note{A floating optimizer proposes center values. The checker uses integer bounds on residuals, inverse defects and rounding. The hardest case was also rerun using integer dot products throughout the fixed-point verification. The checker is separate from Lean.}
+\newpage
+\topline{10\quad / \quad TRANSFER CHECK}{Does the ambiguity survive refinement?}
+The matched experiments on page 8 share contacts across labels. The collision experiment lets each possible world have its own contacts. It asks whether \emph{any} admissible contact history can hide the label. This is the relevant question for a uniform guarantee. The constructed histories are deterministic examples, with no probability assigned to them.
+\sub{Reusing contacts without another fit}
+Freeze the original numerical contact sequences. Change the mesh and the surface integration geometry, reassemble the full response on the finer body 0 and evaluate (1) again. The table shows the relative error radius where the two recorded signals first share an observation. Columns are in parts per million. The last column requires a separate bound on every drive at each frequency.
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrr@{}}
+\toprule
+Site & Size & $z$ span & Raw stack & Passive stack & Passive, worst drive\\\midrule
+Deep &10 mL&$3.45\times$&62&144&453\\
+Deep &20 mL&$5.99\times$&127&290&934\\
+Deep &30 mL&$11.50\times$&202&459&1,565\\
+Superficial &10 mL&$6.46\times$&141&307&984\\
+Superficial &20 mL&$120.89\times$&159&482&1,092\\
+Superficial &30 mL&$122.17\times$&421&918&2,994\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\note{Span is the largest over smallest resistance across both worlds, all pads and all reads for that pair. The range was allowed to vary within $[0.0005,0.5]\ \Omega\,\mathrm m^2$. Display values rounded.}
+\call{At 60 dB the allowance is 1,000 ppm. All six pairs still overlap in the stacked passive readout. Three of six overlap even with a separate 1,000 ppm bound on each passive reading vector. Exact equality did not survive the mesh change.}
+\sub{What follows for measurement design}
+This example does not need complex phases or an unbounded upper impedance. The 10 mL deep pair uses only a 3.45-fold span in real contacts. Increasing ADC precision while retaining these ten drive pairs cannot remove a noiseless collision in the finite model. The more useful intervention is to constrain how the contact field can change between queries or measure additional quantities that make the two histories observably different.
+ 
+A synchronized multitone instrument may restrict admissible spectra. A change between drives also has a time scale. Neither causality nor a measured drift-rate law is imposed here. Such restrictions shrink the nuisance set and require rerunning the collision search and the coverage calculation. These examples do not rule out a different instrument.
+\newpage
+\topline{11\quad / \quad HARDWARE EXPERIMENT}{What changing the pad can buy}
+Divide each existing footprint into 16 metal tiles separated by 0.75 mm insulating seams. Gang them into one, four or sixteen terminals per footprint. Keep the physical gaps fixed, prescribe currents proportional to tile area, open each passive terminal independently, and area-average its footprint voltage. Compare orthonormal differences over passive footprints.
+\sub{A finite monotonicity rule for wiring}
+For positive real bulk conductivity, let $S$ be the grounded stiffness and $B$ the mean current lift. For a group with surface mass $M$, load $m=M\mathbf1$ and area $a$, the fluctuation term is $P=M-mm^T/a$. At common positive contact floor $\rho$, define
+\[
+ G=B^TS^{-1}B,\qquad
+ D=G-B^T(S+\rho^{-1}\sum P)^{-1}B .
+\]
+Subdividing a gang removes a positive semidefinite between-group variance from $\sum P$, with unchanged $B$. Inversion reverses the order, so $D$ decreases. For arbitrary complex group contacts with $\Rea z\ge\rho$, factor the fluctuation terms as $CC^T$ with separate columns per group. Woodbury gives $G-F^T(C^TS^{-1}C+Z)^{-1}F$ for the body map with $F=C^TS^{-1}B$. Normalize by $C^TS^{-1}C+\rho\Id$. The remaining contact operator is accretive. The contraction in (4) then gives (5) with midpoint $G-D/2$. This proves a reduction in width for fixed seams.
+\par\smallskip\includegraphics[width=\linewidth]{tiles.pdf}
+\note{Left, median shift from uniform flux at 10 kHz over 12 contact draws. Right, a sufficient margin for two known 20 mL pairs against aggregate passive error, using 16 terminals per footprint and distributed series resistance. Here SNR uses the larger ideal signal norm as reference.}
+On this mesh, segmentation alone left a 193 $\mu$V RMS median shift versus a 21.1 $\mu$V deep H/I contrast. A hypothetical through-thickness film raising the floor to $0.25\ \Omega\,\mathrm m^2$ gave sufficient thresholds of 56.56 and 66.86 dB. At $5\ \Omega\,\mathrm m^2$ the deep pair barely cleared 60 dB on both meshes and the extra drive-pair drop reached 13.94 V. A lumped lead resistor would not control redistribution. This known-geometry design study does not justify a human exposure or an instrument specification.
+\newpage
+\topline{12\quad / \quad DESIGNED CONDUCTOR}{A four-layer stack with 48 possible sites}
+The conductor is the interior of the union of unit cubes with lower corners in $\{0,\ldots,6\}^3$ having at most one odd coordinate. All-even cubes form 64 junctions. A cube with one odd coordinate is a connector along that axis. Sixteen unit-square electrodes cover only the top faces at $z=0$. The rest of the surface is insulating. All quantities are normalized.
+\par\smallskip\includegraphics[width=\linewidth]{solid.pdf}
+\note{Gold marks the top contacts and two alternative fault sites in the section $y=1$ in node coordinates. The two sites share planar coordinates and differ in depth. The unit-cube junctions have finite conductivity.}
+\sub{The admissible material family}
+Horizontal conductivities on the four levels are $1,4,8,64$. Vertical conductivities are $20,18,16$ by upper level. There is either no fault, or a single vertical connector has multiplier $u\in[0.05,0.20]$ (loss) or $[5,15]$ (shunt). Each connector is then multiplied by $(1+\delta_e)/\tau$, with independent $|\delta_e|\le0.001$ and a common $\tau\in[0.75,1.25]$. Junction conductivity is at least $12{,}000{,}000$. These strong contrast and topology assumptions are essential to this calculation. They are design targets for a test specimen.
+ 
+Drive each of 24 adjacent pairs on the top grid with unit current. For each of the other 14 pads use its voltage minus the mean of those 14. Keep real parts, giving 336 entries. For site $(x,y,z)$ put $j=x+4y+16z$, $0\le j<48$. Assign ID 0 to intact, $1+j$ to loss and $49+j$ to shunt. All pad contacts may change between drives, with ideal current delivery and passive sensing.
+\call{\textbf{Theorem 4.} For that continuum CEM, the integer decoder uniquely identifies the state at aggregate relative error $\le0.003504030$, plus the stated ADC rounding. In particular, 50 dB suffices. The result includes continuous fault strength and process variation, without an intact measurement.}
+\newpage
+\topline{13\quad / \quad PROOF OF THEOREM 4}{Lifting a graph certificate to the PDE}
+Replace each junction by a vertex and each actual unit connector by a graph edge of conductance equal to its conductivity. Let $R$ be the graph transfer form, $\mathcal L$ the full Laplacian, $\phi$ a graph solution to $\mathcal L\phi=i$ and $f_e$ the signed edge currents. The dissipated energy is $R(i,i)=\sum f_e^2/g_e$.
+\sub{Two feasible fields with a small energy gap}
+Extend $\phi$ constantly across each junction and linearly between the ends of each connector. This is a conforming potential, including at the reentrant edges. Its energy is exactly $R(i,i)$ and its pad values equal the graph voltages. Thus the lower trial form in (4) is $L=R$.
+ 
+Use uniform axial flux in each connector, consistent with the potential gradient. In each junction, take each Cartesian component affine in its own coordinate, interpolating its two signed face values. Set unused face fluxes to zero and prescribe the uniform input on each top electrode. Kirchhoff balance gives zero divergence pointwise. Continuity of normal components gives equilibrium. The upper trial is $U=R+N$, where $N$ is the energy in the junctions.
+ 
+For face values $p,r$ in the same axial direction the integrated square is $(p^2+pr+r^2)/3\le(p^2+r^2)/2$. Each connector meets two junctions. With junction lower bound $\kappa$, maximum edge conductance $g_{\max}$ and maximum weighted degree $d_{\max}$, this gives
+\[
+ \begin{aligned}
+ N(i,i)&\le \kappa^{-1}\big(\sum_e f_e^2+\tfrac12\|i\|^2\big)\\
+       &\le \kappa^{-1}(g_{\max}+d_{\max})R(i,i).
+ \end{aligned} \tag{9}
+\]
+Indeed $\|\mathcal L\phi\|^2\le\|\mathcal L\|\phi^T\mathcal L\phi$ and $\|\mathcal L\|\le2d_{\max}$ by the edge energy identity. With at most one fault the degree maxima before scaling are bounded by $304,334,318,496$ and the maximum edge by 300. Hence
+\[
+ \rho_0=\frac{(300+496)\,1.001}{0.75\cdot12{,}000{,}000}
+       =\frac{199199}{2250000000}<10^{-4}.
+\]
+\eb{The transfer bound.} Use $a=b$ equal to the actual conductivity in (4). The midpoint shifts by $N(q,i)/2$. Cauchy--Schwarz and (9) show
+\[
+ |q^TV-R(q,i)|\le\sqrt{N(q,q)N(i,i)}
+    \le \tfrac12\,10^{-4}\big(R(q,q)+R(i,i)\big). \tag{10}
+\]
+This pays for all finite-junction and contact redistribution effects at once. There is no small-pad limit. The allowance cannot be spent again on unrelated modeling errors.
+\newpage
+\topline{14\quad / \quad GLOBAL DECODER}{Four corners per possible fault}
+Ground one graph vertex and set $X=(\sum g_e b_e b_e^T)^{-1}$ for bare edge columns $b_e$. For multiplier $u$ on edge $h$, $p=g_h b_h^TX b_h$ satisfies $0<p<1$ (checked by integers). Direct multiplication gives
+\[
+ X_u=X+\beta Xb_hb_h^TX,\qquad
+ \beta=-g_h(u-1)/[1+(u-1)p].
+\]
+The nominal transfer $\tau q^TX_ui$ is bilinear in $(\beta,\tau)$. The function $\beta$ is monotone. Thus the entire vector is a mixture of four corners with the \emph{same weights in all 336 channels}. Independent component intervals would discard this correlation.
+\sub{Bound the entire continuum of process errors}
+Let $g'_e$ include the fault and write $\eta=0.001$, $\rho=10^{-4}$, $F_{ed}=b_e^TX_ud$, $R^0_{dd}=d^TX_ud$. The normalized perturbation
+$K=X_u^{1/2}(\sum\delta_e g'_e b_e b_e^T)X_u^{1/2}$ satisfies $-\eta\Id\preceq K\preceq\eta\Id$ by the energy identity. Expand $(\Id+K)^{-1}=\Id-K+K^2(\Id+K)^{-1}$. The first-order component is a sum of drop products. Cauchy--Schwarz bounds the remainder, and the actual energies in (10) are at most $\tau R^0_{dd}/(1-\eta)$. The resulting channel radius is
+\[
+ \tau\left[\eta\sum_e g'_e |F_{ei}F_{eq}|+
+ \frac{\eta^2+\rho}{1-\eta}\,\frac{R^0_{ii}+R^0_{qq}}2\right]. \tag{11}
+\]
+Take endpoint maxima of absolute affine drops and energy sums. On the fault itself multiply bare drop products by the maximum of $g_h u/[1+(u-1)p]^2$, attained at $(1-p)/p$ clipped to the band. The bound is then proportional to $\tau$. Corner interpolation still covers every admissible point.
+\sub{Only integer tests run online}
+Round outward in $10^{-9}$ transfer units. Write $Y_k,E_k$ for the four center and radius vectors, $S_k=\lceil\|Y_k\|\rceil+\lceil\|E_k\|\rceil$. For each rival pair use one integer direction $w$. The possible projections on each side lie between the minimum lower and maximum upper endpoints across its corners,
+\[
+ w^TY_k\ \pm\left(|w|^TE_k+
+ \lceil\epsilon S_k\rceil\lceil\|w\|\rceil+\|w\|_1\right).
+\]
+This follows by convexity and one extra tick per channel for acquisition. Reject a state if any of its assigned tests fails. The independent integer checker rebuilds the rational atlas and verifies strict gaps for all $\binom{97}2=4{,}656$ pairs through 3,504,030 parts per billion. The truth survives, and every rival fails its shared test. This proves Theorem 4.\en
+\newpage
+\topline{15\quad / \quad LIMITS}{How close is that threshold?}
+\eb{Exact result for the relaxation.} At every corner allow a continuous componentwise error $D_k=E_k+\mathbf1$ and a Euclidean ball of radius $\epsilon S_k$. Take their convex hull separately for each hypothesis. The first overlap occurs for four depth pairs, $(54,70),(55,71),(58,74),(59,75)$, at
+\[
+  \epsilon_{\mathrm{out}}=
+  \sqrt{\frac{3794112952145582358452504016927921536}
+              {308997812851382500421181173238847744708825}}
+   \simeq 0.00350410753 .
+\]
+This is 49.10845 dB. The implemented integer test conservatively requires 49.109 dB. The relaxed set is larger than the collection of feasible physical measurements.
+\sub{Matching upper and lower witnesses}
+For a pair, stack the four centers of the first and the \emph{negative} of the four of the second as rows of $V$. Stack their nonnegative radii and scales as $D,S$. Let $z\ge0$ have equal positive total weight on each half. Form $c=z^TV$, $w=\operatorname{sign}(c)(|c|-z^TD)_+$ componentwise and $d=z^TS$. Normalize both halves by their common mass. Component errors can cancel all but $w$, and the two noise balls cover the rest at $\|w\|/d$. Conversely let $b=Vw^T-D|w|^T$. The checked inequalities
+\[
+       d(b_k+b_l)\ \ge\ \|w\|^2(S_k+S_l)
+       \qquad (k\le4<l)
+\]
+separate projected intervals for every strictly smaller radius. The four archived integer weight vectors give the same exact value. All remaining pairs have strict separating witnesses through 0.004708074. The script \texttt{stack/tight.py} checks both directions without trusting an optimizer.
+\sub{A physical obstruction in the continuum family}
+For two actual rational graph worlds use their noiseless midpoint as a candidate noisy record. Let $a,b$ be their graph signals. For each world, (9) bounds the squared graph-to-solid error by the sum over channels of $N_{ii}^{+}N_{qq}^{+}$, where $N^+$ uses the first bound in (9) for the exact edge currents. Denote the resulting norm bounds by $d_a,d_b$. The common midpoint works at
+\[
+ \epsilon\ \ge\ \max_{v\in\{a,b\}}
+       \frac{\|a-b\|/2+d_v}{\|v\|-d_v}.
+\]
+Rational checks give $0.005768145$ for different depths 54 and 70, and $0.007363039$ for intact versus loss 38. Thus the uniform localization threshold lies between 44.779 and 49.109 dB for these channels. Closing that gap requires tighter physical sets or closer admissible pairs.
+\newpage
+\topline{16\quad / \quad INDEPENDENT VALIDATION}{What the stack solver actually saw}
+The inverse uses a rational 64-node graph. The primary independent forward solver integrates a 3D volume PDE with finite conductivity in all 208 cubes, conforming trilinear elements and distributed complex contact terms on the 16 square faces. There are 1,664 bricks and 3,023 grounded unknowns. No measured field, site prediction or learned correction from this solver enters the inverse tables.
+ 
+Each of the 97 states has three realizations, two near process extremes and one interior draw. Impedance magnitudes span 100 or 1,000 per drive. Phases are sampled between $-60^\circ$ and zero. The data are real passive contrasts. One noise direction is isotropic and another pushes toward a competing strip, each normalized to the specified total error. Targeting uses ground truth only to generate the challenge.
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrr@{}}
+\toprule
+SNR & Error direction & Unique ID & Class only & Indeterminate & Wrong\\\midrule
+60 dB & Isotropic &291&0&0&0\\
+60 dB & Toward rival &291&0&0&0\\
+50 dB & Isotropic &291&0&0&0\\
+50 dB & Toward rival &291&0&0&0\\
+45 dB & Isotropic &291&0&0&0\\
+45 dB & Toward rival &258&33&0&0\\
+40 dB & Isotropic &256&35&0&0\\
+40 dB & Toward rival &152&119&20&0\\\bottomrule
+\end{tabular*}
+\end{center}
+\note{Rows reuse the same 291 clean scans. No survivor set lost the true state. A class-only report retains multiple locations. The stress direction need not be the worst possible one.}
+\sub{Accuracy and speed}
+The maximum observed energy-normalized mismatch to the graph was $3.524\cdot10^{-7}$. Six finer solves used 13,312 bricks. The observed change on refinement was below the numerical screening estimate, so that difference is unresolved. A separate assembly with explicit electrodes agreed within $2.48\cdot10^{-9}$ on centered complex pad voltages. The exact guarantee comes from (9)--(11), independently of these FEM error estimates.
+ 
+Across the eight main rows, median online time ranged from 1.08 to 1.22 ms and the largest observation was 7.66 ms. These times include integer filtering and verdict assembly on a preloaded x86-64 host. They exclude excitation, settling, demodulation, conversion, loading, offline verification and forward solves. No end-to-end latency guarantee follows.
+ 
+A second, independently assembled 224-node circuit has split branches, parallel probe contacts and 72 extra diagonal paths. It also recovered all 291 IDs at 50 dB under both RMS profiles. Its parasitics use the same reserved discrepancy allowance in a different experiment. Combining both error sources would require a new bound.
+\newpage
+\input{Additional.tex}
+\topline{19\quad / \quad PROOF BOUNDARY}{Which guarantees Lean checks}
+\call{\textbf{Lean 4.19.0 with Mathlib v4.19.0.} Seven proof modules compiled. The joint dependency check passed for all 52 named theorems with only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound} allowed. Nine executable tests passed. No proof placeholders are used.}
+\sub{From a field inequality to a covered label}
+\eb{Spectral and Bridge.} In a complex inner product space, set $b=x+t$ with $\Rea\ip{x}{t}\ge0$. Lean verifies
+$\|2x-b\|^2+4\Rea\ip{x}{t}=\|b\|^2$, Cauchy--Schwarz and the disk bound given the Gram and transfer identities. In the proof on page 4 use $x=g$, $b=h_i$, $t=h_i-g$. Lean also composes a coordinate projection, center error, measurement error and digitization allowance into an integer interval and a conditional correct-label result.
+ 
+\eb{Decision.} For a center vector $c$, radii $r_j$ and extra integer slack $q$, keep a row when $|y_j-c_j|\le r_j+q$ in every coordinate. Empty, mixed or other-only rows do not give a diagnostic label. The exact first common slack for two rows of the same length is
+\[
+   q_*=\max_j\left\lceil\frac{(|c_j-d_j|-r_j-s_j)_+}{2}\right\rceil.
+\]
+Lean proves both directions, including ties, forced abstention for any safe decoder, and location coverage by the union of surviving regions. A covered H row rules out an I verdict. Running the 680-integer head example through the Lean reader gave \texttt{INDETERMINATE 7}, consistent with the Python replay.
+ 
+\eb{Perturbation and Strips.} The checks include the energy-normalized perturbation identity and bounds, clipped via maximum, four-corner interpolation, weighted process errors, integer projections, peak and Euclidean bounds, and conditional uniqueness of the site or class when the assigned strips separate.
+ 
+\eb{Oracle.} Lean checks the relative-ball equivalence, the two estimates in (7) given the corresponding squared inequalities, and existence of a common noisy answer function forcing a safe decision to abstain.
+\eb{Collision.} The generic fixed-point proof checks existence of an exact root assuming the bilinear expansion and norm bounds in (8). It also checks the combination of row bounds and the inequality that keeps the contact resistivities in range. The 120 instantiated numerical certificates are external.
+\sub{What remains outside the kernel}
+The weak PDE argument, physical ranges, all numerical witnesses, software arithmetic, measurement chain and correspondence between the physical state and its true row remain external. The finite collision proof is computer-assisted with its own checker. Lean does not execute that proof or certify a mesh. A missing mimic, an underestimated error or an incomplete material model can turn unanimity into a false conclusion. The public-facing research routines require an explicit model-coverage flag before emitting a positive result.
+\newpage
+\topline{20\quad / \quad INTERPRETATION}{What would change the conclusion?}
+\eb{First hardware test.} Fabricate or simulate a metrologically specified four-layer coupon and bound deviations from its nominal geometry, island conductivity and independent process tolerances. Measure the actual passive error, amplifier loading, compliance and per-pattern transfer stability. A switchable known vertical link can challenge the depth pair $(1,1,0)$ versus $(1,1,1)$. The most valuable negative control is a second fault outside the model. The current proof cannot guarantee that such a sample will be rejected.
+ 
+\eb{For the head.} Measure synchronized contact trajectories and repeat the collision search with independently bounded changes. Improve the shell model and establish a discrepancy budget before asking for coverage on patients. A no-baseline scan can still use an externally measured surface, registered pad locations and hardware telemetry, but that would change the information available here. Any clinical evaluation would need independent imaging labels, mimics and explicit accounting for abstentions.
+ 
+\eb{Clinical boundary.} This work cannot exclude hemorrhage or select treatment. The 2026 AHA/ASA guideline recommends emergent noncontrast CT or MRI to exclude intracranial hemorrhage before reperfusion interventions [6]. No battery electrochemistry, dendrite or thermal model was evaluated. The cross-domain demonstration is the designed stack.
+\sub{Relationship to the supplied work and prior literature}
+The supplied \emph{Two currents for three-dimensional impedance tomography} draft and its brief distinguish static contacts, small-pad drift and adaptive ambiguity. Their electrode counts do not give finite-size margins here. The present construction keeps the disjoint-drive principle and replaces a small-pad expansion with trial fields. The earlier \emph{The price of sparse contacts in resistor-grid fault localization} supplies the closest-pair design question and the use of weighted voltage sums. Here a finite search prices both the unknown fault strength and the cost of replacing metal nodes by finite solids. No earlier asymptotic claim is needed.
+ 
+Prior work includes resolution guarantees under bounded uncertainty [1], variational duality and feasible sets [2], geometry errors [3], compound electrodes [4] and human multifrequency data [5]. The proposed combination, numerical examples and checkers are research contributions for review. A limited literature search cannot establish priority.
+\par\medskip
+{\small\raggedright
+[1] B. Harrach and M. Ullrich. Resolution Guarantees in Electrical Impedance Tomography. IEEE TMI, 2015. \doi{10.1109/TMI.2015.2404133}\par
+[2] J. D. D\'iaz-Avalos and N. M. Kuhl. A framework for EIT models. Inverse Problems and Imaging, 2024. \doi{10.3934/ipi.2023058}\par
+[3] N. Hyv\"onen, H. Majander and S. Staboulis. Compensation for geometric modeling errors by positioning of electrodes in EIT. Inverse Problems, 2017. \doi{10.1088/1361-6420/aa59d0}\par
+[4] P. Hua et al. Using compound electrodes in electrical impedance tomography. IEEE TBME, 1993. \doi{10.1109/10.204768}\par
+[5] N. Goren et al. Multi-frequency electrical impedance tomography and neuroimaging data in stroke patients. Scientific Data, 2018. \doi{10.1038/sdata.2018.112}\par
+[6] S. Prabhakaran et al. 2026 Guideline for the Early Management of Patients With Acute Ischemic Stroke. Stroke, section 3.2. \doi{10.1161/STR.0000000000000513}\par}
+\end{document}

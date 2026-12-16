@@ -1,0 +1,300 @@
+\section{Four fixed ordinary pairs on sufficiently large squares}
+\label{sec:four}
+The adaptive choice can be removed on all sufficiently large unit
+squares. The location of the displaced contact matters in this argument.
+
+\begin{theorem}\label{thm:four}
+Use the corner names of Theorem~\ref{thm:ordinary}, and
+$J=(n-2,n-1)$, one step left of $C$. For all sufficiently large $n$,
+the four pairs
+\[
+                     AB,\quad DC,\quad AD,\quad BJ
+\]
+distinguish every change of a single unit conductance to a different
+finite nonnegative value, including a full opening. This is an asymptotic injectivity theorem.
+It supplies neither an effective starting size nor a noise margin.
+\end{theorem}
+
+\begin{proof}
+Use signed intact drops, left minus right on horizontal edges and top
+minus bottom on vertical ones. Write $a,b,c,d$ for the fields of
+$AB,DC,AD,BC$, so $d=b-a+c$. We compare the four absolute drops
+up to a positive common factor, as justified in Section~\ref{sec:ordinary}.
+For a horizontal edge, $a,b>0$, and $c$ has the sign of $a-b$.
+For a vertical edge, $c,d>0$ and $a,b$ have opposite signs, except
+on the middle column where both vanish.
+The first three magnitudes therefore recover the four corner
+magnitudes for horizontal edges and for vertical edges on a
+\emph{specified} side of the middle column. On the middle column
+$d=c$, and on the middle row of horizontal edges $c=d=0$.
+Both folds are recognized from the first three magnitudes.
+The result of Section~\ref{sec:ordinary} applies within each class.
+The $BJ$ drive is the left-right reflection of $AE$, so the same
+strict ordering resolves the folds. The remaining task is to
+exclude collisions between classes.
+
+\paragraph{Preliminary estimates.}
+Use the vertex-centred coordinates of Lemma~\ref{lem:kernel}, now
+measured from $C$ towards $D$ and $B$. On a horizontal edge let
+$(x,y)$ be its midpoint, where $x$ is integral and $y$ half-integral.
+Set $r=(x^2+y^2)^{1/2}$ and $\ell=\min(x,n-x)$.
+There is an absolute $k>0$ such that
+\begin{equation}\label{eq:four-lower}
+ a,b\ \geq k\ell/n^2,\qquad
+ |a-b|\ \geq k\ell/n^3\quad\text{off the middle row}.
+\end{equation}
+Indeed the horizontal-edge equation~\eqref{eq:edgegrid} has
+Dirichlet conditions at $x=0,n$ and reflecting conditions in $y$.
+Write its inverse as the integral of the product heat kernel.
+For $a,b$ the sources are at $x=1,n-1$ on a single extreme row.
+For $a-b$ on the upper half take the difference of top and bottom
+source kernels, which is nonnegative at every positive time by the
+antisymmetric restriction used in Section~\ref{sec:ordinary}
+(the restricted generator has nonnegative off-diagonals).
+Reflect for the lower half.
+On $Mn^2\leq t\leq (M+1)n^2$ with fixed sufficiently large $M$,
+the horizontal kernel from $1$ is bounded below by a constant
+times $\ell/n^3$, using its first sine mode. The vertical kernel
+is bounded below by a constant times $1/n$ using its constant mode.
+The absolute top-minus-bottom kernel off the middle row is bounded
+below by a constant times $1/n^2$ using its first cosine mode.
+In detail the eigenvalues are $4\sin^2(j\pi/(2n))$, between
+$4j^2/n^2$ and $\pi^2j^2/n^2$. Relative to the first nonzero mode,
+the horizontal trigonometric products are bounded by $j^2$ using
+$|\sin(ju)|\le j|\sin u|$. The vertical difference retains only
+odd modes and uses the same inequality about the middle row,
+since $\cos(j\pi y/n)$ is up to sign $\sin(j\pi(y/n-1/2))$.
+The relative tail is bounded by
+$\sum_{j\ge2} j^2 e^{-M(4j^2-\pi^2)}$.
+For the constant mode the tail is at most
+$2\sum_{j\ge1} e^{-4Mj^2}$. Integrating on this interval proves
+\eqref{eq:four-lower}.
+
+The fourth field is $d+q$ with $q=CJ$ in field notation.
+Upon transposing an edge about the diagonal $AC$, the four signed fields
+$(a,b,c,d)$ become $(c,d,a,b)$, and the displaced drive becomes
+$DC$ plus the field from $C$ to its vertical neighbour.
+Both possible displacements, denoted generically by $q$, obey
+\begin{equation}\label{eq:four-q}
+ q=O(\ell/n^4)\quad (r\geq\epsilon n),\qquad
+ q=O(x/r^4)\quad (1\ll r=o(n)).
+\end{equation}
+Constants in the first bound may depend on $\epsilon>0$.
+Indeed even reflection at the source turns the unit displacement
+next to the corner into a second difference, costing two powers of
+distance by Lemma~\ref{lem:kernel}. The horizontal field costs one
+more power, with an extra factor of the distance to a vertical side
+divided by the observation scale when close to that side, by evenness.
+
+\paragraph{Near the displaced corner.}
+Use the three fields
+\[
+ F=a-c=b-d,\qquad G=a+c,\qquad T=b+d .
+\]
+As $r=o(n)$, we will use
+\begin{align}
+ F&\sim f x/n^2,\qquad G=o(x/n^2),\qquad f>0, \label{eq:four-F}\\
+ T&\sim(4/\pi)x/r^2 \quad (r\to\infty),\qquad
+ T\longrightarrow T_\infty(x,y)>0 \quad (x,y\ \text{fixed}).
+ \label{eq:four-T}
+\end{align}
+For $T$ these follow from Lemma~\ref{lem:kernel} since its load is
+$D+B-2C$, with coordinates read toward $D$.
+Positivity at a fixed lattice site follows from the positive heat
+integral~\eqref{eq:corner-heat}. For $F,G$ we need a sharper expansion
+and give it below. In particular, near $C$, $a\sim -c\sim F/2$
+and $b\sim d\sim T/2$.
+
+\paragraph{Reduction to two horizontal sites near the same corner.}
+Suppose collisions exist along a sequence $n\to\infty$. Pass to
+subsequences freely. On vertical edges transpose to horizontal
+coordinates for estimates. Two vertical edges on opposite sides must
+have the same $|c|$ up to the common scaling, with
+$c>|a|+|b|$ on both, since it holds on the left.
+Neither transposed site can approach $C$ at scale $o(n)$. In transposed coordinates the inequality would read
+$a>|c|+|d|$, contrary to \eqref{eq:four-F}--\eqref{eq:four-T}.
+Their $d$ magnitudes differ by $2(|a|+|b|)$ after scaling.
+For either site this dominates its own perturbation by
+\eqref{eq:four-lower}--\eqref{eq:four-q}, since $|a|+|b|$
+on the vertical edge equals $|a-b|$ after transposition.
+Hence their fourth magnitudes cannot agree.
+
+For a horizontal and a vertical edge use $a,b,c,d$ at the horizontal
+site, $a,b>0$. Scale the vertical drops positively so the first
+three magnitudes agree. The vertical edge must be on the right,
+since $|c|<|a-b|$ when the horizontal site is off its fold.
+Its transposed horizontal drops, with this scaling, are
+\begin{equation}\label{eq:four-transposed}
+ (a',b',c',d')=(|c|,a+b+|c|,-a,b).
+\end{equation}
+In particular the unperturbed fourth magnitudes differ by
+$2(\min(a,b)+|c|)$. If both sites are macroscopically away from $C$,
+each perturbation is smaller by \eqref{eq:four-lower}--\eqref{eq:four-q},
+using $a'=|c|$ for the second. Thus at least one site approaches $C$.
+Then $b/(a+|c|)\to\infty$ by \eqref{eq:four-transposed}
+and \eqref{eq:four-F}--\eqref{eq:four-T}.
+Both sites are consequently in the lower half, and both approach $C$. On the lower half away from $C$, $d=O(\ell/n^2)$ by
+Lemma~\ref{lem:kernel} since $B,C$ are remote, and
+$b=a+|c|+d=O(a+|c|)$ by \eqref{eq:four-lower}.
+Now $c<0$ and \eqref{eq:four-transposed} gives
+\begin{equation}\label{eq:four-constraints}
+ \frac{G'}{F'}=-\frac G F,\qquad
+ \frac{T'}{F'}=\frac T F+2,\qquad
+ 2\leq\frac{|q|}{F}+\frac{|q'|}{F'} .
+\end{equation}
+These relations are independent of scaling.
+
+\paragraph{The two near-corner Taylor series.}
+Put $X=x^2$, $Y=y^2$ and
+\begin{align*}
+ P&=X-3Y-\tfrac14,\\
+ Q&=X^2-10XY+5Y^2-\tfrac52(X+Y)-\tfrac{37}{48},\\
+ W&=X^3-21X^2Y+35XY^2-7Y^3
+ -\tfrac{35}4X^2+\tfrac{35}2XY+\tfrac{105}4 Y^2\\
+ &\hspace{15mm}+\tfrac{161}{48}X+\tfrac{119}{16}Y-\tfrac{59}{192}.
+\end{align*}
+There are nonzero constants $f,g,\kappa$ and common coefficients
+$f_n\sim f n^{-2}$, $g_n\sim g n^{-4}$ such that for $r=o(n)$,
+\begin{align}
+ F/x&=f_n\big(1+2\kappa Q/n^4+o(r^4/n^4)\big),
+ \label{eq:four-Fjet}\\
+ G/x&=g_n\big(P+\kappa W/n^4+o(r^6/n^4)\big).
+ \label{eq:four-Gjet}
+\end{align}
+These formulas include bounded radii. In particular $f>0$ by
+\eqref{eq:four-lower}, as $F=a+|c|$ in this region.
+
+Here are details fixing both the continuum coefficients and the
+lattice correction in $P$. In scaled complex coordinates
+$z=(x+iy)/n$ the limiting square has $C=0,D=1,B=i,A=1+i$.
+Use the elliptic function
+\[
+ p(z)=z^{-2}+
+ \sum_{0\ne\omega\in 2\mathbb Z+2i\mathbb Z}
+ \big((z-\omega)^{-2}-\omega^{-2}\big).
+\]
+It is even, with $p(iz)=-p(z)$, and periodic by reindexing the
+derivative and evaluating the possible additive constants at the
+half-periods. Its three half-period values are $e,-e,0$ with
+$e=p(1)\ne0$. Indeed the derivative vanishes there by symmetry
+and $p$ has only two zeros counting multiplicity per period cell
+by the argument principle. Also $p'^2-4p^3$ is elliptic with at most
+a double pole, hence affine in $p$ by subtracting its principal
+part. Evaluating at the half-periods gives
+$p'^2=4p(p^2-e^2)$, and comparison at zero gives
+$p(z)=z^{-2}+\kappa z^2+O(z^6)$, $\kappa=e^2/5$.
+
+The continuum potentials for $F$ and $G$, up to nonzero constant
+multipliers and additive constants, are respectively
+\[
+ \log\left|\frac{p-e}{p+e}\right|,
+ \qquad
+ \log\left|\frac{p^2}{p^2-e^2}\right|.
+\]
+In fact they have the required logarithmic strengths in the
+proportions $D-B$ and $2A-B-D$ respectively, by the double zeros
+at the half-periods. Reflection gives zero normal derivative on the
+sides. Uniqueness up to a constant follows by removing the matching
+singularities and integrating the squared gradient of the difference.
+The corresponding horizontal derivatives are real parts of constant
+multiples of $p'/(p^2-e^2)$ and $p'/(p(p^2-e^2))$.
+After normalizing each leading term these expand as
+\[
+ z(1+2\kappa z^4+O(z^8)),\qquad
+ z^3(1+\kappa z^4+O(z^8)).
+\]
+The ratio $2:1$ between the correction coefficients is essential.
+
+For the discrete potentials use the interpolants near $C$ in
+Lemma~\ref{lem:kernel}, symmetrized to be even in each variable
+and respectively antisymmetric and symmetric on interchanging the
+variables. In unscaled coordinates their Taylor polynomials of
+degree eight have degree-$j$ coefficients $O(n^{-j})$ converging
+after multiplication by $n^j$ to the continuum ones for $j>0$.
+The error after a horizontal increment and division by $x$ is
+$O(r^8/n^{10})$ by evenness and the second-derivative Taylor
+remainder. Each polynomial can be taken exactly discrete harmonic
+at the cost of changing its coefficients by $O(n^{-10})$.
+Indeed its discrete Laplacian has values $O(n^{-10})$ on a
+fixed unisolvent stencil of half-integer sites by the lattice
+equation and Taylor's theorem. Such a stencil may be taken as a
+$7$ by $7$ array since this Laplacian has degree at most six.
+Thus its coefficients are $O(n^{-10})$, and a fixed linear
+right inverse on the image of this finite-dimensional Laplacian,
+within the prescribed symmetry class, gives the correction.
+
+The highest homogeneous part of a discrete harmonic polynomial is
+harmonic in the ordinary sense. In the even-even class these parts
+are multiples of $\operatorname{Re}(x+iy)^j$ for even $j$.
+The antisymmetric possibilities through degree eight are $2,6$,
+and the symmetric ones are $0,4,8$. Writing $H_j=\operatorname{Re}((x+iy)^j)$, the
+following polynomials are exactly discrete harmonic.
+\begin{align*}
+ &H_4-x^2-y^2,\qquad H_6-5(x^4-y^4),\\
+ &H_8-14(x^6+y^6)+70(x^4y^2+x^2y^4)
+       +\tfrac{70}3(x^4+y^4)-\tfrac{31}3(x^2+y^2).
+\end{align*}
+Their centred unit increments divided by $4x,6x,8x$, respectively,
+are exactly $P,Q,W$. Both assertions follow by binomial expansion.
+Together with $1$ and $H_2$ they give a basis by successively
+subtracting the highest homogeneous part. Combining this basis with
+the continuum coefficients proves
+\eqref{eq:four-Fjet}--\eqref{eq:four-Gjet}, taking $f_n,g_n$
+from the two lowest nonconstant basis coefficients. For example,
+the degree-eight term in $G/x$ has coefficient
+$(g\kappa+o(1))n^{-8}$ on $W$, and the remaining Taylor error
+$O(r^8/n^{10})$ is $o(r^6/n^8)$ even for bounded $r$.
+This establishes \eqref{eq:four-F} as well.
+
+\paragraph{The lattice obstruction.}
+By \eqref{eq:four-F}--\eqref{eq:four-T} and the second relation in
+\eqref{eq:four-constraints}, either both radii stay bounded on a
+subsequence or both grow with $r'/r\to1$. In the latter case
+\eqref{eq:four-q} and the last relation in
+\eqref{eq:four-constraints} give $r=O(\sqrt n)$.
+In either case put $L=\max(r,r')=O(\sqrt n)$.
+Taking the sum of the two ratios $G/F$ and cancelling $g_n/f_n$ gives
+\[
+ 0=P+P'+\frac{\kappa}{n^4}
+      (W-2PQ+W'-2P'Q')+o(L^6/n^4).
+\]
+Here $P$ and $P'$ are integers because $x$ is integral and $y$ is
+half-integral. Since $L^6/n^4=O(1/n)$ this forces $P+P'=0$.
+
+Reorder the two sites so $P\ge0$. Write $R=r^2-5/4$ and
+$S=(r')^2-5/4$, both nonnegative. Then $R\ge P$ since $Y\ge1/4$.
+Direct expansion gives
+\[
+ W-2PQ=-P^3-\tfrac14P^2+PR^2-\tfrac34 PR
+          -\tfrac{23}{12}P-R^3-4R^2-3R.
+\]
+Adding the formula at $(-P,S)$ and completing a square gives
+\begin{align*}
+ W-2PQ+W'-2P'Q'
+ & = -(R-P)R^2-S^3-PS^2-4R^2-\tfrac{29}8 S^2\\
+ &\quad-\tfrac18 P^2-\tfrac38(P-S)^2-\tfrac34 PR-3(R+S)\\
+ &\leq -S^3-3(R+S).
+\end{align*}
+If $R=S=0$ then both sites are $(1,1/2)$, contradicting the
+second relation in \eqref{eq:four-constraints}. Otherwise the
+negative bound has magnitude at least a positive multiple of
+$L^6$, since either both sites are bounded lattice positions or
+$r'/r\to1$ with both radii growing. This contradicts the expansion
+because $\kappa\ne0$, completing the proof.
+\end{proof}
+
+The harmonic completions, their exact increments, the integrality
+and the final finite obstruction are verified in \texttt{Four.lean}.
+The asymptotic estimates used to reach that obstruction are analytic
+arguments in this section.
+
+On the finite range $3\le n\le 1024$, \texttt{verify\_four.cpp}
+also certifies the four-pair conclusion independently by modular
+arithmetic. It checks the reflected Green equation and all four
+intact potential equations, squares the four edge drops, divides
+each vector by its first nonzero residue, and checks distinctness.
+Rational proportionality would force every two-by-two minor to vanish
+modulo the prime. The run recorded in \texttt{four.csv} covers
+$715{,}827{,}196$ edge locations in total. A finite range and an
+asymptotic proof with an unspecified threshold leave open a possible
+gap between the two.

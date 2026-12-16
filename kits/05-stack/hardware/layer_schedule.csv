@@ -1,0 +1,8 @@
+order,material,d_um,min_um,max_um,density_kg_m3,c_m_s,Z_nom_Rayl,impedance_pct,slowness_pct,where
+1,Cu,11.7,11.583,11.817,8940,4660,41660400,5,1,each
+2,negative,85.2,84.348,86.052,1579,1625,2565875,5,1,each
+3,separator,12,11.88,12.12,696,1605,1117080,5,1,each
+4,positive,75.6,74.844,76.356,2928,1447,4236816,5,1,each
+5,air,40,38.0,42.0,1.2,343,411.59999999999997,5,1,"selected leaves only, bulk model"
+6,Al,16.3,16.137,16.463,2700,6250,16875000,5,1,each
+7,interleaf,25,24.75,25.25,1400,2300,3220000,5,1,omit after last leaf

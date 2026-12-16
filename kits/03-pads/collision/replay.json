@@ -1,0 +1,62 @@
+{
+  "max_residual": 1.3769186989319744e-13,
+  "max_raw_replay_difference_V": 3.95516952522712e-16,
+  "max_passive_replay_difference_V": 4.371503159461554e-16,
+  "max_relative_center_change": 2.433893753206462e-09,
+  "pairs": [
+    {
+      "pair": 0,
+      "raw_radius": 3.787597576067068e-15,
+      "raw_peak_gap_V": 8.630249292984615e-16,
+      "raw_max_drive_radius": 8.111766256480425e-15,
+      "passive_radius": 7.899894838266554e-15,
+      "passive_peak_gap_V": 7.667477763817487e-16,
+      "passive_max_drive_radius": 2.2551202049277598e-14
+    },
+    {
+      "pair": 1,
+      "raw_radius": 2.6792241272435013e-15,
+      "raw_peak_gap_V": 4.796510411075872e-16,
+      "raw_max_drive_radius": 3.808270461279677e-15,
+      "passive_radius": 5.997536882378257e-15,
+      "passive_peak_gap_V": 5.93275428784068e-16,
+      "passive_max_drive_radius": 1.1866365511097694e-14
+    },
+    {
+      "pair": 2,
+      "raw_radius": 2.490690900195301e-15,
+      "raw_peak_gap_V": 5.160802341031001e-16,
+      "raw_max_drive_radius": 3.2492254708845905e-15,
+      "passive_radius": 5.416808595971087e-15,
+      "passive_peak_gap_V": 6.192962809237201e-16,
+      "passive_max_drive_radius": 9.589439599302685e-15
+    },
+    {
+      "pair": 3,
+      "raw_radius": 2.4959412312636485e-15,
+      "raw_peak_gap_V": 4.3021142204224816e-16,
+      "raw_max_drive_radius": 3.7608797168987935e-15,
+      "passive_radius": 5.480703532100716e-15,
+      "passive_peak_gap_V": 5.048045315092509e-16,
+      "passive_max_drive_radius": 1.2550991315848735e-14
+    },
+    {
+      "pair": 4,
+      "raw_radius": 2.8097044553776016e-15,
+      "raw_peak_gap_V": 4.59918561568351e-16,
+      "raw_max_drive_radius": 4.837003659730282e-15,
+      "passive_radius": 6.913972672425021e-15,
+      "passive_peak_gap_V": 6.938893903907228e-16,
+      "passive_max_drive_radius": 2.541697172079595e-14
+    },
+    {
+      "pair": 5,
+      "raw_radius": 3.296162370654329e-15,
+      "raw_peak_gap_V": 1.0547118733938987e-15,
+      "raw_max_drive_radius": 9.64499647010942e-15,
+      "passive_radius": 6.920200042694133e-15,
+      "passive_peak_gap_V": 7.840950111415168e-16,
+      "passive_max_drive_radius": 1.1882821617768266e-14
+    }
+  ]
+}

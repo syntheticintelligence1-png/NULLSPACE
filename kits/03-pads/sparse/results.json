@@ -1,0 +1,77 @@
+{
+  "minimality": {
+    "checked": 2324,
+    "largest_overlap_radius_ppb": {
+      "1": 0,
+      "2": 983108,
+      "3": 2907370
+    }
+  },
+  "protocols": [
+    {
+      "drives": [
+        2,
+        14,
+        18
+      ],
+      "source_sink": [
+        [
+          1,
+          2
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          10,
+          11
+        ]
+      ],
+      "outputs": 42,
+      "guaranteed_ppb": 2893940,
+      "db": 50.770209546848534,
+      "all_pairs": 4656,
+      "test_db": 60,
+      "unique": 291,
+      "median_ms": 0.242588,
+      "p95_ms": 0.293118,
+      "max_ms": 0.531314
+    },
+    {
+      "drives": [
+        5,
+        7,
+        17,
+        18
+      ],
+      "source_sink": [
+        [
+          2,
+          6
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          9,
+          13
+        ],
+        [
+          10,
+          11
+        ]
+      ],
+      "outputs": 56,
+      "guaranteed_ppb": 3555472,
+      "db": 48.9820547431933,
+      "all_pairs": 4656,
+      "test_db": 50,
+      "unique": 291,
+      "median_ms": 0.323307,
+      "p95_ms": 0.384668,
+      "max_ms": 0.470565
+    }
+  ]
+}

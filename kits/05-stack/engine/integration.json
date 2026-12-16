@@ -1,0 +1,20 @@
+{
+  "thermal": {
+    "total": 1760,
+    "slow": 220
+  },
+  "overlap3": [],
+  "overlap4": [
+    [
+      11,
+      13
+    ]
+  ],
+  "union": {
+    "planar NEED_MODE": 350,
+    "planar UNIQUE": 5250,
+    "patch AMBIGUOUS": 240,
+    "patch UNIQUE": 960,
+    "wrong family NEED_MODE": 12
+  }
+}

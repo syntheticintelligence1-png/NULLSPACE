@@ -1,0 +1,121 @@
+\section{What was checked}
+\label{sec:verification}
+
+\subsection{The proof boundary}
+The accompanying archive contains the Lean source, execution log,
+exact finite checks and manuscript source. The formal grid uses
+$m=n-1$ with coordinates $0,\ldots,m$. Its energy is the sum of
+products of forward increments over every horizontal and vertical
+edge. For a damaged edge $e$, a solution $w$ to the same drive as
+an intact potential $u$ satisfies, for every test potential $v$,
+\[
+ \mathcal E(w,v)-d\nabla_e w\nabla_e v=\mathcal E(u,v).
+\]
+For an ordinary pair $s,t$ the right side is $v(s)-v(t)$.
+Point tests recover Kirchhoff's node equations. Voltage differences
+are independent of the choice of additive constant. The predicate
+\code{Controlled} bounds the energy pairing against all test fields
+by a constant times the supremum norm of their boundary traces.
+This enforces zero interior current and the stated boundary
+$\ell^1$ budget by testing signs.
+
+\paragraph{All-size formal results.}
+Lean 4.19.0 checked all 44 modules and their joint import.
+The main finite inequalities imply the indicated orders. The
+analytic arguments sometimes give sharper constants.
+\begin{itemize}
+\item \code{Blind.complete_order} places full boundary separation
+between $a/(64n^3)$ and $2\cdot10^8a/n^3$ for every $0<a\le1$.
+Both arbitrary severities in $[a,1]$ are allowed in the lower bound.
+\item \code{Blind.universal_pairs} proves both sparse obstructions,
+$800/d_k^5$ and $610/d_k^6$, for any list of pairs even with
+interior terminals. \code{Blind.sparse_all_sizes} permits arbitrary
+drives collectively supported in at most $2k$ columns.
+\code{Blind.fraction_barrier} compares the rates explicitly.
+\code{Blind.ambiguous} and \code{Blind.rim_unique} state the
+corresponding noise conclusions. \code{Blind.sparse_scaled}
+proves the two scaled sparse inequalities.
+\item \code{Grid.Single.signed_scalar} and
+\code{Grid.Single.scalar_ceiling} give the exponential bounds.
+\code{Grid.twoStable}, \code{Grid.twoTransferOrder},
+\code{Grid.robust} and \code{Grid.transferCeiling} give the
+two- and three-output bounds. The latter upper bound applies
+simultaneously to all allowed drive and pickup choices.
+\item \code{Grid.Power.onePowerImpossible},
+\code{Grid.Power.twoPowers} and \code{Grid.Power.threePowers}
+cover the power constructions and the single-power obstruction.
+\code{Grid.Offset.robust_drift} and \code{Grid.Offset.fourth}
+cover the structured-offset model and extra readout.
+The optimal order for two raw transfers follows from
+\code{Grid.Offset.twoDrift} and \code{Grid.Offset.twoDriftCeiling}.
+\item \code{Contact.lean} checks cancellation under two drives.
+\code{Correct.lean} proves the compensation formula for a family
+of transfers with specified support and size bounds.
+\code{Carrier.lean} checks the harmonic fields and currents.
+Given the signal formulas, \code{Modes.lean} and
+\code{BarrierCode.lean} check the gap estimates.
+\code{Grid.Barrier.noisy_decode} verifies noisy rounding.
+\end{itemize}
+
+\clearpage
+\subsection{Analytic arguments and exact computations}
+
+The matching multiscale lower construction, the interpolation in
+the severity window, the synthesis of the independent-contact protocol (including the mode estimates and full budget), the ordinary-pair
+theorems, the elliptic-function expansion and the leading constants
+for the specified mirror pair are manuscript arguments. They have
+not been fully formalized. \code{PathOrder.lean} verifies the
+one-dimensional inverse and ordering lemma. \code{Four.lean}
+verifies polynomial identities and the arithmetic obstruction in
+Section~\ref{sec:four}. Those local checks do not validate the
+analytic reductions that precede them.
+
+The model has one altered link, linear conductances and exact
+current control. Uniform constants in the multiscale existence
+proof are not a practical recipe for the smallest grids. The
+tabulated optimal layouts address that issue for sizes 3 through 20.
+Independent recomputation on small networks used exact rational
+inversion for 1,140 faults, including direct solves of all 136
+damaged grids of sizes 3 through 6. This tests the implementation
+separately from the Lean results. The finite computations depend
+on ordinary software and arithmetic. They are outside Lean.
+
+\subsection{Relation to earlier work and open questions}
+
+Fiedorowicz and Basu formulate the fixed-pair, single-deletion
+optimization problem in Definition 1.2 of [1] and propose grids in
+Section 5. The specific $AB,DC,AE$ proposal and precision benchmark
+come from the supplied research guide. The question whether that
+triple always separates complete breaks on the unit square remains
+unresolved here. In particular, the ratio $1$ cannot be excluded from
+the exceptional set by the generic-parameter argument. Also unresolved
+are effective thresholds for the four-pair result and the best
+asymptotic precision at exactly three and four pairs.
+
+The rank-one update, planar embedding theorem, harmonic probes and
+finite-measurement questions all have established precedents.
+The candidates for further review are the specific exponents,
+the uniform severity transition, the exact layouts and the
+orientation and address constructions. No exhaustive priority check
+or independent peer review has been completed.
+
+\small
+\textbf{[1]} B. Fiedorowicz and A. Basu.
+\href{https://arxiv.org/abs/2512.23527}{Identifying faulty edges in
+resistive electrical networks}. arXiv:2512.23527v3.
+\href{https://doi.org/10.1016/j.dam.2026.08.008}{Discrete Applied
+Mathematics 395, 400--424 (2026).}
+
+\textbf{[2]} S. J. Gortler, C. Gotsman and D. Thurston.
+\href{https://www.cs.jhu.edu/~misha/Fall09/Gortler05.pdf}{Discrete
+one-forms on meshes and applications to 3D mesh parameterization}.
+The positive barycentric form of Tutte's theorem is used in
+Section~\ref{sec:ordinary}.
+
+\textbf{[3]} \href{https://doi.org/10.3934/era.2022026}{A harmonic
+function method for EEG source reconstruction}. Electronic Research
+Archive (2022). Related continuum dipole recovery by harmonic testing.
+
+\textbf{[4]} \href{https://arxiv.org/abs/1906.10028}{Alberti and
+Santacesaria, Infinite-dimensional inverse problems with finite measurements}. Related finite-measurement stability
+in inverse problems.

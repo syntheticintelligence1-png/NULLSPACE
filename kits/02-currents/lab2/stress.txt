@@ -1,0 +1,21 @@
+Assumption stress tests. Same 20 nominal disks, first 8 single-sphere cases, no added voltage noise.
+Drift = absolute fractional contact change between currents, random sign per pad.
+Geometry = actual position error per center, common to both drives, unit vector direction sampled per disk.
+Medians of fractional errors. Last three columns include all 8 cases.
+perturbation amount   drive      center/R   radius    kappa     side  success  maxit
+nominal      0.0e+00  disjoint   0.001147  0.001563  0.002595   8/8    8/8     0
+nominal      0.0e+00  dense      0.001313  0.002458   0.01006   8/8    8/8     0
+drift        1.0e-04  disjoint   0.001144  0.001524   0.00273   8/8    8/8     0
+drift        1.0e-04  dense        0.1329   0.08797    0.4964   8/8    2/8     0
+drift        1.0e-03  disjoint   0.001123  0.001178  0.003507   8/8    8/8     0
+drift        1.0e-03  dense         1.329    0.1287     0.654   7/8    0/8     0
+drift        1.0e-02  disjoint   0.002425  0.005535   0.02301   8/8    8/8     0
+drift        1.0e-02  dense         1.609    0.4407    0.7183   5/8    0/8     0
+drift        1.0e-01  disjoint    0.02028     0.045    0.2099   8/8    4/8     0
+drift        1.0e-01  dense         1.674    0.4407    0.9473   3/8    0/8     4
+geometry     1.0e-05  disjoint    0.01892   0.03353   0.07493   8/8    5/8     0
+geometry     1.0e-05  dense       0.01553   0.01205   0.04972   8/8    7/8     0
+geometry     1.0e-04  disjoint    0.06484    0.1464    0.5143   8/8    1/8     0
+geometry     1.0e-04  dense       0.09637    0.1163    0.2126   8/8    3/8     0
+geometry     1.0e-03  disjoint     0.8924    0.2212    0.5561   8/8    0/8     1
+geometry     1.0e-03  dense        0.6573    0.1555     0.654   7/8    0/8     0

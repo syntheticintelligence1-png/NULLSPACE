@@ -1,0 +1,194 @@
+\subsection{Reflected Green kernels at every scale}
+\label{sec:kernel}
+
+Use vertex coordinates $(i+1/2,j+1/2)$ in $[0,n]^2$. With the
+positive graph Laplacian, let $G_n(z,p)$ have mean zero in $z$ and
+right hand side $\delta_p-n^{-2}$. An oriented edge field is the
+forward increment of the potential, evaluated at the edge midpoint.
+Below, smooth convergence of potentials allows subtraction of
+constants independent of the observation point. These constants
+disappear from every edge field.
+
+\begin{lemma}[Green kernel estimates and limits]\label{lem:kernel}
+The following estimates hold with absolute constants at each fixed
+order of differentiation.
+\begin{enumerate}
+\item Away from a source, the lattice kernel has local smooth
+interpolants with derivatives of total order $m\geq 1$ in observation
+and source coordinates bounded by $C_m R^{-m}$ on patches separated
+by at least $R\geq1$. The same bounds hold for fixed finite
+differences whose whole stencil and intervening segments have this
+separation. The interpolants can be made even across a reflecting
+side in either variable, including across both sides at a corner.
+\item Rescale lengths by $s\to\infty$, so the scaled square has
+side $n/s$. Pass to a subsequence with convergent side positions in
+the extended real line and convergent scaled source positions.
+On compact sets away from the limiting sources, interpolants
+converge smoothly to the continuum Neumann kernels of the limiting
+square, quadrant, half-plane or plane. For a finite square the kernel
+has a uniform compensating background. On an unbounded limit it is
+the sum of $-(2\pi)^{-1}\log|Z-P|$ over the source and its images
+across the finite sides, counted with multiplicity. A source
+escaping to infinity contributes zero in the derivative limit.
+A source at the limiting corner therefore contributes
+$-(2/\pi)\log|Z-P|$ in a quadrant.
+\item In scaled coordinates $(X,Y)$, write $h=1/s$ and let $U_s$
+be such an interpolant, with limit $U$. The field multiplied by $s$
+on horizontal edges converges smoothly to $U_X$. Near a reflecting
+side $X=0$ this holds also after division by $X$, with the quotient
+extended to $X=0$ by $U_{XX}(0,Y)$ in the limit. In particular a
+horizontal field at distance $x$ from the side is $O(x/R^2)$ when
+the normal segment back to the side and the stencil remain at
+distance at least $R$ from the source. Even coordinates may be
+replaced by their squares with smooth convergence on closed
+one-sided patches. The vertical versions follow by exchanging axes.
+\item At fixed lattice positions near a corner, the field of a
+unit source at the corner vertex converges to that of four sources
+at $(\pm1/2,\pm1/2)$ on the infinite lattice, with the field
+computed by integrating the heat kernel difference. A return
+contact escaping to infinity makes no contribution in this limit.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\textbf{An exact one-dimensional expansion.}
+Put $N=2n$ and let $P_N$ denote the mean-zero Green function of the
+$N$-periodic square lattice with source at zero. Even reflection
+across the sides gives, at lattice vertices,
+\begin{equation}\label{eq:kernel-reflect}
+ G_n(z,p)=\sum_{\epsilon_1,\epsilon_2\in\{-1,1\}}
+ P_N(z_1-\epsilon_1p_1,z_2-\epsilon_2p_2).
+\end{equation}
+Indeed, a missing neighbour is replaced by a copy of the boundary
+vertex. Exactly one source lies in the original square and the
+four backgrounds total $-1/n^2$. Reflection also preserves the
+zero-mean normalization after restriction.
+
+For $1\leq k<N$ set
+$\theta_k=2\pi\min(k,N-k)/N$ and
+$\gamma_k=2\operatorname{arsinh}(\sin(\theta_k/2))$.
+For integer $0\leq a\leq N$ and $b$ taken modulo $N$, up to a
+single additive constant,
+\begin{align}
+ P_N(a,b)
+ &= \frac{a^2}{2N^2}-\frac{a}{2N} \notag\\
+ &\quad +\frac1N\sum_{k=1}^{N-1}
+ \cos(\theta_k b)\,
+ \frac{e^{-\gamma_k a}+e^{-\gamma_k(N-a)}}
+ {2\sinh(\gamma_k)(1-e^{-N\gamma_k})}.
+ \label{eq:kernel-torus}
+\end{align}
+To verify the formula, Fourier transform in $b$. The zero mode is
+the displayed quadratic, whose periodic second difference with
+the positive sign convention is $\delta_{a,0}/N-1/N^2$.
+The other modes have diagonal coefficient
+$4-2\cos\theta_k=2\cosh\gamma_k$ and two neighbours with
+coefficient $-1$. On the line the inverse at zero is
+$e^{-\gamma_k|a|}/(2\sinh\gamma_k)$ as a function of $a$.
+Periodizing it sums a geometric series and gives
+\eqref{eq:kernel-torus}.
+
+\textbf{Bounds and scaling.}
+Choose a separating axis $a$ with
+$\operatorname{dist}(a,N\mathbb Z)\geq cR$ for a fixed $c>0$,
+interchanging axes if necessary. This same choice works locally
+for all four images because for $z_i,p_i\in[0,n]$ the cyclic
+distance of $z_i+p_i$ from zero is at least $|z_i-p_i|$.
+Read \eqref{eq:kernel-torus} as a formula for real variables on
+this chart. It is even in both arguments modulo the periods.
+Here $\gamma_k\asymp\theta_k$, $N\gamma_k$ is bounded below
+away from zero, and an order $m\geq1$ derivative is bounded by
+\[
+ C_m N^{-m}+\frac{C_m}N\sum_{k=1}^{N-1}
+             \theta_k^{m-1}e^{-c'R\theta_k}
+ \leq C'_m R^{-m}.
+\]
+The final bound follows by summing a polynomial times a geometric
+progression. Integration along unit segments yields the difference
+bounds, with subdivision into separating charts for long paths.
+For fixed stencils one may equivalently use one chart throughout
+when $R$ exceeds a constant times the stencil diameter. For the
+remaining bounded $R$, a first difference is bounded by the same
+estimate at unit separation or by the Fourier integral bound
+below, and one can take the remaining differences directly.
+
+Now differentiate in $A=a/s,B=b/s$, taking $R$ comparable to $s$.
+If $N/s\to L<\infty$ with $L>0$, each positive frequency
+$j=\min(k,N-k)$ has $s\gamma_k,s\sinh\gamma_k\to2\pi j/L$.
+Exponential domination permits termwise limits at every positive
+derivative order. The limiting series is the continuum periodic
+Green expansion on a torus of side $L$. Indeed the zero mode is
+$A^2/(2L^2)-A/(2L)$ and each nonzero mode is the periodization
+of $e^{-\lambda |A|}/(2L\lambda)$ with
+$\lambda=2\pi j/L$, the inverse of
+$-\partial_A^2+\lambda^2$ with source $\delta_0/L$.
+Reflection gives the square kernel.
+
+If $N/s\to\infty$, use the nearest representative of $a$. For
+bounded scaled separations the quadratic and the distant periodic
+copies contribute $O_m((s/N)^m)$ to positive derivatives.
+The remaining sum is a Riemann sum with mesh $2\pi s/N$ for
+the differentiated expression
+\[
+ \frac1{2\pi}\int_0^\infty
+        \cos(uB)e^{-u|A|}\,\frac{du}{u}.
+\]
+Only derivatives of this expression are meant. The differentiated
+integrands and summands after division by the mesh are dominated
+by $C_m u^{m-1}e^{-c'u}$ on a separated chart. Convergence is
+uniform by cutting off both tails and using ordinary Riemann
+convergence on the middle interval. Evaluating the first derivatives
+by integrating $e^{-u(|A|-iB)}$ gives the derivatives of
+$-(2\pi)^{-1}\log\sqrt{A^2+B^2}$. Images whose scaled distance
+diverges contribute vanishing derivatives by the preceding bounds.
+These computations prove all the asserted derivative limits on
+each chart. At a common lattice point the two chart formulas agree.
+On overlaps their value difference thus tends uniformly to zero
+by the first derivative bound and the vanishing scaled mesh.
+A smooth partition of unity on slightly smaller overlapping charts
+therefore gives the same derivative limits and still interpolates
+the lattice values. The partition may be symmetrized across any
+finite reflecting axes. On each connected patch, subtracting a
+value at one base point gives convergence of values as well.
+In particular the corner-annulus limit is valid on an entire
+closed annulus avoiding the source.
+
+\textbf{Dividing out the vanishing normal field.}
+The scaled forward increment is
+\[
+ W_s(X,Y)=\frac{U_s(X+h/2,Y)-U_s(X-h/2,Y)}h
+          =\int_{-1/2}^{1/2}(U_s)_X(X+th,Y)\,dt.
+\]
+Evenness of $U_s$ makes $W_s$ odd in $X$, so
+$W_s/X=\int_0^1 (W_s)_X(vX,Y)\,dv$ near the axis.
+This proves smooth convergence including the quotient and, in
+unscaled coordinates, the additional normal factor in the bound.
+For any smooth even function $V(X)$, its derivative in $X^2$ is
+$\tfrac12\int_0^1 V''(vX)\,dv$. Iterating this identity in
+either even variable proves the squared-coordinate assertion.
+
+\textbf{Fixed lattice scale.}
+For a fixed displacement $w$ and unit coordinate vector $u$,
+the torus difference $P_N(w+u)-P_N(w)$ is the normalized Fourier
+sum on the $N$ by $N$ frequency grid, omitting zero, of
+\[
+ e^{i\xi\cdot w}
+ \frac{e^{i\xi\cdot u}-1}{4-2\cos\xi_1-2\cos\xi_2}.
+\]
+The singularity is bounded by $C/|\xi|$ on $[-\pi,\pi]^2$.
+Summing over successive lattice shells shows that a disk of
+radius $\varepsilon$ contributes $O(\varepsilon)$ uniformly in
+$N$. Hence the sums tend to the normalized integral. Writing the
+reciprocal denominator as the integral over $t>0$ of the exponential
+of its negative times $t$ is justified by the same integrable bound
+after taking absolute values. Fourier inversion now gives the
+integral of the forward difference of
+$p_t(w_1)p_t(w_2)$, with
+\[
+ p_t(j)=\frac1{2\pi}\int_{-\pi}^{\pi}
+             e^{ij\theta-2t(1-\cos\theta)}\,d\theta.
+\]
+Summing the four images in \eqref{eq:kernel-reflect} proves the last
+claim, since the far return term tends to zero by the first
+derivative bound.
+\end{proof}

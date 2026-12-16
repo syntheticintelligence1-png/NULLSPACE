@@ -1,0 +1,55 @@
+\subsection{Reading an address from a simulated circuit}
+\label{sec:simulation}
+The program \code{demo.py} changes one entry of the conductance
+vector, assembles the damaged network and solves its grounded linear
+system. The decoder receives only the side length and the pickup
+values. The optional parameter estimate uses the unit grid at the
+inferred location. The simulator adds an unknown constant voltage
+offset and the voltage drops across equal series contact resistances.
+
+\paragraph{A 20 by 20 example.}
+Take $n=20$ and $m=19$. A single current pattern and three raw
+weighted sums give the following values in microvolts under the
+stated normalization, with conductances in siemens.
+\[
+       (s_1,s_2,s_3)\simeq(-150.108991,-112.581743,22.516349).
+\]
+The two ratios give
+\[
+ A=20\,s_2/|s_1|\simeq-15,\qquad
+ B=(20\,s_3/|s_1|+19)/2\simeq11 .
+\]
+\boxnote{The negative sign means the edge runs down. The column is
+$11$ and the row is $(15-1)/2=7$. The damaged link therefore
+joins $(11,7)$ to $(11,8)$.}
+
+The packed pickup instead gives $s_J\simeq18.575988$ microvolts.
+The pair $s_1,s_J$ yields $K_e=99$ after rounding, which recovers
+the same edge. Using the extra raw difference $s_4\simeq22.375212$
+millivolts gives $c\simeq0.55836429$ and
+$\lambda\simeq0.42270385$, to the digits shown using the original
+unrounded readings.
+
+\paragraph{Independent circuit solves.}
+For every edge the simulation uses one complete opening and one
+loss drawn uniformly between 10 and 100 percent. Each trial uses
+a new common conductance in $[0.4,3]$, a common offset in $[-2,2]$
+volts and a contact resistance in $[0,5]$ ohms. The table counts
+correct locations with the two- and three-pickup sets separately.
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+$n$ & Trials & Two & Three & Max. absolute loss error with extra pickup\\
+\midrule
+4&48&48&48&$4.85\cdot10^{-14}$\\
+5&80&80&80&$6.42\cdot10^{-14}$\\
+10&360&360&360&$4.01\cdot10^{-13}$\\
+20&1,520&1,520&1,520&$5.02\cdot10^{-12}$\\
+31&3,720&3,720&3,720&$1.27\cdot10^{-11}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+These are floating-point checks on synthetic data without added
+meter noise. Errors here measure numerical roundoff. Laboratory
+validation would need to measure contact imbalance, current errors
+and noise after combining the voltages.

@@ -1,0 +1,154 @@
+\section{Two independent material coefficients from the exact transmission problem}
+\label{sec:ballkernel}
+
+Write $X^*=(X_1,X_2,-X_3)$, $\Phi(X)=1/(4\pi|X|)$, and
+\[
+ N(X,Y)=\Phi(X-Y)+\Phi(X-Y^*).
+\]
+For $X,Y$ on the boundary plane this is $1/(2\pi|X-Y|)$. The
+outward normal derivative of $N(\cdot,Y)$ for a pole $Y$ on the
+plane is the unit point flux, as follows from the half-space Poisson
+kernel. We fix the gauge by decay at infinity. Individual point
+sources are convenient for constructing the kernel. A physical
+pattern combines them with total current zero.
+
+Take at most $K$ balls centered at $x_j$ in a fixed compact subset
+of $\{X_3>0\}$, with mutual center distances bounded below by a
+fixed positive number. The radii are $\delta r_j$. Conductivity
+is $1/\alpha$ outside and $\kappa_j/\alpha$ in ball $j$.
+The parameters $\alpha,r_j,\kappa_j$ range in compact positive
+intervals and $|\kappa_j-1|\ge c>0$. Throughout this section $\delta$
+is a known common scale. Constants may depend on the preceding
+bounds, including $K$.
+
+\paragraph{Kernel expansion.}
+For all sufficiently small $\delta>0$ the exact boundary kernel has
+the form $\alpha N(X,Y)+H(X,Y)$. Its regular part has a lift even
+and harmonic separately in $X,Y$ on a fixed open slab about the
+boundary plane, including $X=Y$. On a slightly smaller slab,
+\begin{align}
+ H(X,Y)&=\alpha\sum_j\{\delta^3 A_jD_{x_j}(X,Y)+
+                 \delta^5 B_jQ_{x_j}(X,Y)\}+\mathcal R(X,Y),\label{eq:ballkernel}\\
+ A_j&=r_j^3\frac{1-\kappa_j}{\kappa_j+2},\qquad
+ B_j=r_j^5\frac{2(1-\kappa_j)}{2\kappa_j+3},\label{eq:ballcoeff}\\
+ D_x(X,Y)&=4\pi\,\nabla_xN(X,x)\cdot\nabla_xN(x,Y),\nonumber\\
+ Q_x(X,Y)&=\frac{2\pi}{3}\,\nabla_x^2N(X,x):\nabla_x^2N(x,Y).\nonumber
+\end{align}
+Here the colon contracts both matrix indices. The supremum norm
+of the lifted remainder and of its first derivatives in the labeled
+parameters $(\alpha,x_j,r_j,\kappa_j)_j$ is $O(\delta^6)$. This also
+holds after any fixed number of spatial derivatives on a smaller
+slab, by interior harmonic estimates. The parameter derivatives are
+taken at fixed $\delta$ on an open neighborhood of the allowed
+labeled configurations.
+
+\subsection{Scattering by one sphere}
+
+After dividing potentials by $\alpha$, the background conductivity
+is one. Let a ball with center $b$, radius $\rho$ and relative
+conductivity $\kappa$ have incident harmonic field
+$h(b+w)=\sum_{\ell\ge0}h_\ell(w)$, where $h_\ell$ is a homogeneous
+harmonic polynomial of degree $\ell$. Its scattered field for
+$|w|\ge\rho$ is
+\begin{equation}
+ (\mathcal S_b h)(b+w)=
+ \sum_{\ell\ge1}q_\ell(\kappa)\,\rho^{2\ell+1}
+          \frac{h_\ell(w)}{|w|^{2\ell+1}},\qquad
+ q_\ell(\kappa)=\frac{(1-\kappa)\ell}{(\kappa+1)\ell+1}.
+ \label{eq:spherescatter}
+\end{equation}
+Indeed the interior field has degree-$\ell$ component
+$(1+q_\ell)h_\ell$, with $q_0=0$. Continuity of flux is
+$\ell-(\ell+1)q_\ell=\kappa\ell(1+q_\ell)$ at the sphere.
+The exterior summands are harmonic by the Kelvin transform.
+
+\subsection{Controlling every repeated interaction}
+
+Reflect the balls across the plane and solve in full space with
+incident field $N(\cdot,Y)$. For $Y$ in the slab use the two
+reflected poles in its definition. The resulting scattered field
+is even, and its restriction for $Y$ on the boundary gives the
+desired half-space correction. Choose $R>0$ such that the closed
+balls of radius $4R$ around all real and reflected centers are
+mutually disjoint and miss the slab. Shrink $\delta$ so every
+physical radius is below $R/2$. Use local coordinates at each
+center on the fixed closed radius-$R$ ball, with the sup norm on
+continuous functions harmonic inside. This avoids differentiating
+a parameter-dependent function space.
+
+For $|\omega|=1$ the spherical harmonic projection formula gives
+\[
+ |h_\ell(\omega)|\le (2\ell+1)R^{-\ell}\|h\|_\infty.
+\]
+Indeed the degree-$\ell$ projection kernel on the unit sphere with
+probability area measure is $(2\ell+1)P_\ell(\omega\cdot\eta)$,
+where the Legendre polynomial has absolute value at most one on
+$[-1,1]$. Thus at $|w|\ge 2R$, the degree-$\ell$ summand of
+\eqref{eq:spherescatter} is at most
+\[
+  C(2\ell+1)\frac{\rho}{|w|}
+        \left(\frac{\rho^2}{R|w|}\right)^\ell\|h\|_\infty .
+\]
+Both $q_\ell$ and its contrast derivative are uniformly bounded.
+A derivative in the scaled radius $r_j$ adds at most a factor
+$(2\ell+1)/r_j$. Differentiating the relative evaluation point,
+as needed for derivatives in the centers, costs a fixed constant
+by the harmonic gradient estimate on a radius-$R$ neighborhood
+of each evaluation point with $|w|\ge 3R$. These bounds give
+$O(\delta^3)$ in operator norm for the transfer of a scattered
+field to any other local ball or the slab, including first parameter
+derivatives. The tail starting at degree three is $O(\delta^7)$
+in the same norms. The series and its radial derivative converge
+also at the physical sphere by $\rho<R/2$.
+
+Let $h^0$ collect the incident field on all local balls, and let
+$T$ map a tuple of incidents to the sum of all \emph{other} spheres'
+scattered fields at each ball. Then $\|T\|_{C^1}=O(\delta^3)$
+in the preceding operator norms. The system
+$h=h^0+Th$ has solution $h=(I-T)^{-1}h^0$ by a convergent
+Neumann series. Here $h^0$ is uniformly bounded with its parameter
+derivatives because the sources stay away from the balls. Hence
+$h-h^0=O_{C^1}(\delta^3)$. Superposition with the interior fields
+above gives the exact transmission solution. Uniqueness follows by
+the energy identity for the decaying difference, whose point
+singularities have canceled. Equivalently, one may integrate first
+against smooth boundary currents and use finite-energy uniqueness.
+The scattered field is harmonic in the observation variable and
+also in each source variable by uniform convergence of the linear
+expansion applied to $h^0$. Reflection symmetry gives evenness in
+both variables.
+
+The map sending $h$ to the sum of the scattered fields on the slab
+has norm $O_{C^1}(\delta^3)$. Replacing $h$ by $h^0$ therefore costs
+$O_{C^1}(\delta^6)$, including the interactions with mirror balls.
+For the degree-one term, use
+$\nabla_b\Phi(X-b)=(X-b)/(4\pi|X-b|^3)$ and add the mirror.
+For degree two,
+$h_2(w)=\tfrac12 w^\top\nabla^2h(b)w$, and contraction with
+$\nabla_b^2\Phi(X-b)$ kills the identity term since $\Delta h=0$.
+The coefficient converting the remaining contraction to
+$h_2(w)/|w|^5$ is $2\pi/3$. This proves \eqref{eq:ballkernel}
+with the displayed signs and constants.
+
+\subsection{The material map is one-to-one}
+
+For a single ball let $(A,B)$ be as in \eqref{eq:ballcoeff}. The
+sign of $A$ distinguishes the two ranges of contrast. Direct
+differentiation gives
+\[
+ \det\frac{\partial(A,B)}{\partial(r,\kappa)}
+   = \frac{30r^7(1-\kappa)(\kappa+1)}
+           {(\kappa+2)^2(2\kappa+3)^2}.
+\]
+Along a fixed admissible nonzero $A$, $r$ is uniquely determined by
+$\kappa$ on the corresponding side of one. On that entire side,
+the derivative of $B$ at fixed $A$ equals the displayed determinant
+divided by $\partial_r A$, and is positive. Thus $A,B$ determine
+both $r$ and $\kappa$. The map and its inverse are Lipschitz on
+the stated compact sets. For the inverse, a vanishing sequence of
+secant ratios would either have distinct limiting points, contradicting
+injectivity, or coalescing points, contradicting the invertible
+derivative by first-order expansion. In particular a fixed dipole
+coefficient still permits a range of radii and contrasts whenever
+the prior admits interior variation. The quadrupole supplies the
+second independent combination.

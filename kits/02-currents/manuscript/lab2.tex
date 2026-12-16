@@ -1,0 +1,446 @@
+\clearpage
+\section{Numerical experiments and proof status}
+\label{sec:lab}
+
+These tests use dimensionless synthetic voltages in a half-space.
+They probe the conditioning, the failure of idealized models and the
+predicted powers. The theoretical thresholds on disk size and
+placement have no numerical values here. The examples therefore
+provide separate empirical evidence at the listed parameter values.
+
+\subsection{Two currents and a hundredfold contact range}
+
+\includegraphics[width=.96\linewidth]{patterns.pdf}
+
+{\small\color{fade}\textbf{Figure 1.} The actual two disjoint patterns in
+the 20-disk simulation. Each column has unit $\ell^1$ norm. A positive
+or negative sign indicates current direction. Open circles carry no
+net current. All voltages are recorded in both experiments.}
+
+We used disks of radius $0.070$, nominal pitch $0.285$, and jittered
+centers. Contacts include both $0.005$ and $0.5$, with the other
+values sampled on a logarithmic scale between them. The 25-disk
+tests use two dense random balanced patterns on a separate array.
+A fit estimates all the contacts, the bulk scale, and five coordinates
+for each sphere. It is told the number of spheres. For the two-sphere
+tests one center is constrained to each of two disjoint boxes.
+No intact scan enters the inverse. All sign branches are tried.
+
+A case passes if \emph{each} sphere has center error at most $0.10$
+of its own radius, relative radius error at most $10\%$, relative
+conductivity-ratio error at most $20\%$ and the correct contrast
+sign. These are numerical thresholds only. The noise level is the
+standard deviation of independent Gaussian errors on raw pad
+voltages before removing each column mean.
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+ &\multicolumn{4}{c}{Noise standard deviation}\\
+\cmidrule(l){2-5}
+Experiment & $0$ & $2\cdot10^{-6}$ & $2\cdot10^{-5}$ & $2\cdot10^{-4}$\\
+\midrule
+One sphere, 20 disks &24/24&21/24&6/24&0/24\\
+Same cases, uniform-flux fit &0/24&0/24&0/24&0/24\\
+Two spheres, 20 disks &12/12&12/12&0/12&0/12\\
+Two spheres, 25 disks &12/12&6/12&1/12&0/12\\
+\bottomrule
+\end{tabular}
+\end{center}
+The uniform-flux comparison forces constant current density inside
+each disk, still allowing unknown contacts. Different layouts,
+signals and priors preclude attributing a change in success rate
+to electrode count alone.
+
+\clearpage
+\subsection{Checking what the solver actually resolves}
+
+For disk currents we used a Galerkin basis of real Zernike
+polynomials on each unit disk. Its constant coefficient fixes
+total current. The nonconstant part of $u+zj$ is set to zero
+by solving the coupled linear system. For volume scattering the
+solver uses spherical harmonics, reflected sources and multipole
+translations, including repeated scattering up to the retained
+orders. A bounded nonlinear least-squares fit uses derivatives
+of the stationary response form. It has no global convergence guarantee.
+
+The main synthetic truth calculations use disk degree 12 and
+multipole degree 13, with 10 radial and 32 azimuth nodes.
+The fits start at degrees $(4,7)$ and refine to $(6,9)$ with
+different quadrature. The same software and physics are used
+on both sides. For a two-sphere 25-disk check, raising the truth
+orders to $(14,16)$ changes the largest centered reading by
+$1.62\cdot10^{-6}$ and changes the largest entry after orthogonal
+projection away from the applied diagonal by $8.99\cdot10^{-9}$.
+These are checks at one input. Unresolved numerical error can matter
+at the smaller noise levels.
+
+\paragraph{A hidden motion.}
+In a separate fixed-discretization experiment a sphere of radius
+$0.18$ is translated by $0.01$ along the first coordinate. Starting
+from $z_i=0.04$, adjusting only the contacts by at most
+$2.87\cdot10^{-5}$ reduces the largest discrepancy in the first
+dense pattern to $3.33\cdot10^{-16}$. The held-out second pattern
+still sees $8.48\cdot10^{-5}$. With just two active pads in the
+first pattern, a shift of $0.001$ could be fitted to machine precision.
+The larger shift of $0.01$ did not fit within the contact box.
+Section~\ref{sec:one-drive} treats exact local ambiguity analytically.
+
+\paragraph{What shrinks first.}
+At one fixed center and contrast $0.37$, remove the 25 contact
+derivatives and the bulk derivative by orthogonal projection.
+The five singular values of the derivative with respect to
+$(x_1,x_2,x_3,\log R,\kappa)$ in decreasing order are as follows.
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+$R$ & 1 & 2 & 3 & 4 & 5\\
+\midrule
+$0.18$ & $1.02\,10^{-2}$ & $5.66\,10^{-3}$ & $3.63\,10^{-3}$ & $8.16\,10^{-4}$ & $3.81\,10^{-5}$\\
+$0.045$ & $1.34\,10^{-4}$ & $7.55\,10^{-5}$ & $4.50\,10^{-5}$ & $1.18\,10^{-5}$ & $3.08\,10^{-8}$\\
+$0.01125$ & $2.07\,10^{-6}$ & $1.17\,10^{-6}$ & $6.95\,10^{-7}$ & $1.82\,10^{-7}$ & $2.97\,10^{-11}$\\
+$0.0028125$ & $3.24\,10^{-8}$ & $1.82\,10^{-8}$ & $1.08\,10^{-8}$ & $2.86\,10^{-9}$ & $2.90\,10^{-14}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The final radius halving gives approximate powers $(3,3,3,3,5)$.
+The calculation uses model derivatives. It does not demonstrate a
+sensor capable of resolving the smallest singular value.
+At 25 disks with two spheres and no added noise the median relative
+contrast error was $0.36\%$. At noise $2\cdot10^{-5}$ it reached
+$23.58\%$ even though the median worst contact error across cases
+was only $0.34\%$. A good contact fit alone tells little about the
+accuracy of the interior estimates.
+
+\clearpage
+\subsection{Changing contacts and moving electrodes}
+
+We reused the first eight single-sphere cases. A static fit was
+given the nominal disk positions. On each pad the second contact
+changed by a randomly signed fraction, or the center moved in a
+random direction for both measurements. Each violation was tested
+separately with no additional voltage noise. The dense and disjoint
+patterns here use the same 20 sites.
+\begin{center}
+\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Change omitted from the inverse & Disjoint drives & Dense drives\\
+\midrule
+None &8/8&8/8\\
+$0.01\%$ contact drift &8/8&2/8\\
+$1\%$ contact drift &8/8&0/8\\
+$10\%$ contact drift &4/8&0/8\\
+Each center displaced by $0.0001$ &1/8&3/8\\
+Each center displaced by $0.001$ &0/8&0/8\\
+\bottomrule
+\end{tabular}
+\end{center}
+The loss from even a small position error motivates a separate
+experiment estimating the coordinates. Keep two sites fixed and
+translate each of the other 18 by $0.001$. Three currents now use
+one group of ten sites, and a fourth uses the other group.
+This uses a different design from the proof. The joint fit has
+62 unknowns including 36 electrode coordinates. Both fits below
+see the same four columns.
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Fit & Noise & Sphere passes & Median center error$/R$ & At cap\\
+\midrule
+Joint &0&8/8&0.000501&3/8\\
+Joint &$2\cdot10^{-6}$&7/8&0.01427&2/8\\
+Nominal positions &0&0/8&0.6774&1/8\\
+Nominal positions &$2\cdot10^{-6}$&0/8&0.6773&1/8\\
+\bottomrule
+\end{tabular}
+\end{center}
+The median across cases of the largest pad-position error fell to
+$6.49\cdot10^{-6}$ for the noiseless joint fit. Its 62-column
+Jacobian at truth had full numerical rank in all eight cases,
+with raw condition numbers from $3.67\cdot10^5$ to $2.72\cdot10^7$.
+The noisy failure had more than $35\%$ conductivity-ratio error.
+
+\paragraph{Testing the local minimum.}
+At 12 disks there are 38 unknowns and at most 38 independent
+readings. We tested the six-source construction of
+Section~\ref{sec:pos}, with six additional seeded receivers and
+$\tau=0.1$. The fit used an approximate sphere center obtained
+by rounding the truth to a $0.05$ lattice, then allowed deviations
+up to $0.035$ per coordinate. With no added noise the Jacobian
+had numerical rank 38 in eight cases. Six reconstructions passed.
+The other two had contrast errors of $31.3\%$ and $22.2\%$ despite
+residual norms below $10^{-6}$. Six fits reached the evaluation cap.
+A separate twelve-site checkerboard layout passed eight cases,
+seven at the evaluation cap. Both tests count all final estimates
+including those at the cap. This local prior and the large condition
+numbers matter when interpreting a dimension threshold.
+
+\clearpage
+\subsection{Measuring the effect of feedback}
+\includegraphics[width=\linewidth]{feedback.pdf}
+
+{\small\color{fade}\textbf{Figure 2.} Discrepancy of the difference
+between two passive pad voltages when their contacts change by
+$+10\%$ and $-10\%$. The horizontal axis counts halvings of the
+disk radius from $0.070$. The fixed current is balanced. The other
+two currents suppress low-order modes using either the homogeneous
+kernel or the estimated body kernel. The vertical scale is logarithmic.}
+
+The two disjoint patterns in Figure 1 gave an initial estimate of
+six parameters of a single ball and its background. A simple
+uniform-disk fit here uses only the passive groups. A third drive
+uses this estimate to suppress two linear modes, a radial quadratic
+mode and the iterated planar Laplacian at each of two passive pads.
+This is a numerical variant of \eqref{eq:passivefour}. The same
+seeded target current is projected onto the respective constraint
+spaces. Contact values are heterogeneous, with either a fixed
+scale of $0.08$ or a scale of $1.5h$. No voltage noise is added.
+
+For the last halving in panel A the exponent
+$\log_2(\text{previous discrepancy}/\text{new discrepancy})$ is
+about $3.06$ for the fixed pattern and $6.04$ with feedback.
+In panel B these values are $2.05$ and $3.95$. The simulated interior
+contrast signal in the corrected channel approaches
+$2.31\cdot10^{-4}$ in both cases, measured against a homogeneous
+simulation for diagnosis only. This experiment measures a specific
+voltage sensitivity. It does not establish the minimax rate for a
+full inverse.
+
+The smallest plotted differences would be lost by direct subtraction
+of raw voltages. Instead the finite-dimensional response change is
+evaluated by pairing the stationary fluxes at the two contact states
+against their contact change. This follows by testing each set of
+equations with the other solution. The resulting numbers test the
+equations of the discretization. They give no physical voltage floor.
+
+\clearpage
+\subsection{Full feedback reconstruction and noise sensitivity}
+The 20 disks here fall below the 26 sufficient in
+Section~\ref{sec:adaptive} for $d=6$. The experiment illustrates
+a numerical variant of the construction.
+For one sphere and a fixed array of 20 disks, the simulation draws
+a separate contact value for every pad on every drive. At the two
+contact scales each value is the nominal scale times
+$\exp(U)$, $U$ uniform on $[-1,1]$. After two disjoint pilot
+patterns, the pilot fit determines six new currents and their
+passive pairs. Each new pattern has 18 active pads. The final
+Newton fit uses one passive voltage difference and 18 active
+voltages relative to a passive reference per pattern. It solves
+114 equations for six body parameters and 108 active contact values.
+Passive contacts are set to the nominal scale during this fit.
+The six body coordinates are center, radius, conductivity ratio
+and bulk resistivity. Error denotes the Euclidean norm in those
+raw coordinates.
+
+\paragraph{A resolution check.}
+At $h=0.004375$ and fixed contact scale $0.08$, using identical
+discretizations without noise, the pilot error was
+$2.64\cdot10^{-5}$ and the corrected error $7.17\cdot10^{-10}$.
+Three consecutive corrected halving exponents ending at
+$h=0.0021875$ were $5.83,5.91,5.94$. At the smallest tested radius
+the error was near numerical precision. When the finer discretization
+generated the observations the error instead leveled off near
+$3.48\cdot10^{-6}$ at small $h$. With raw voltage noise of standard
+deviation $2\cdot10^{-6}$, one realization at $h=0.004375$ gave
+a pilot error of $0.00100$ and a corrected error of $0.02395$.
+An almost exact fit to these 114 readings can amplify noise.
+
+\paragraph{Changing the current selection.}
+An initial rule selects from 66 passive pairs by pivoted QR.
+The second rule considers 190 pairs, projects candidate currents
+toward sensitive body directions and exchanges rows to reduce
+the squared Frobenius norm of the inverse of a six-by-six
+sensitivity matrix. It keeps each nonzero current magnitude at
+least $0.0015$ after normalization. Both rules were applied to
+the same twelve Gaussian noise draws at the preceding noise level,
+including the first realization. The simulation reuses one sphere
+and one contact array, with a finer forward discretization.
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+ &\multicolumn{3}{c}{Root mean square parameter error}&New rule wins\\
+\cmidrule(lr){2-4}
+$h$ & Pilot only & Initial rule & New rule & versus pilot\\
+\midrule
+0.070000 &0.2633&0.03203&0.01186&12/12\\
+0.035000 &0.01225&0.02716&0.006651&10/12\\
+0.004375 &0.006498&0.03307&0.004825&4/12\\
+\bottomrule
+\end{tabular}
+\end{center}
+The new rule reduced root mean square error at every tested radius.
+At the smallest radius its median error $0.004137$ exceeded the
+pilot median $0.003792$. There is a real tradeoff between reducing
+contact sensitivity and increasing noise sensitivity. This trial
+compares two specific rules on one body and reuses the examples
+that motivated the second rule. It is exploratory.
+
+\clearpage
+\subsection{Testing the selection rule on fresh cases}
+
+We froze both feedback rules and drew 24 new one-sphere bodies.
+Each case has its own independent contact array for the eight
+drives, $z=0.08\exp(U)$ with $U$ uniform on $[-1,1]$, and Gaussian
+noise with standard deviation $2\cdot10^{-6}$ per raw voltage.
+We generated voltages at the finer resolution and fitted at the
+intermediate resolution. Each radius and method uses the same 24
+bodies, contact histories and noise draws. The pilot uses two
+drives. The other columns include six additional measurements.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+ &\multicolumn{3}{c}{Sphere passes out of 24}&\multicolumn{3}{c}{Median parameter error}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+$h$ & Pilot & Initial & New & Pilot & Initial & New\\
+\midrule
+0.070000 & 1 &19&22&0.3588&0.06069&0.03745\\
+0.035000 &14 &15&22&0.1529&0.11985&0.02014\\
+0.004375 &23 &13&22&0.0314&0.08781&0.01944\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+At $h=0.035$ the new rule reduced the six-coordinate error in
+23 of 24 cases relative to the initial rule and in 22 relative
+to the pilot. The corresponding root mean square errors were
+$0.0478$ for the new rule, $0.5876$ for the initial rule and
+$0.2422$ for the pilot. At $h=0.004375$ the two pilot patterns
+alone gave one more sphere pass than the new rule, despite its
+lower median error. A pass uses individual geometric and
+contrast thresholds. The unweighted norm includes the bulk
+parameter and can rank reconstructions differently.
+
+We retained every fit. The initial rule used all twelve Newton
+steps in four, two and three cases respectively, in table order.
+The new rule did so in three cases at the largest radius and
+none at the other two. The worst new-rule error at the largest
+radius was $0.5073$. These are paired simulations with one
+geometry model, one family of priors and one implementation of
+the forward equation. They test exposure to contact and noise
+changes within that model. This test uses two passive pads per adaptive drive.
+The script \texttt{holdout.py} reproduces the comparison and
+independently recomputes the summary from the stored coordinates.
+
+\clearpage
+\subsection{A test of the four passive voltages}
+A passive disk carries zero total current. Its local current
+density can still redistribute as its contact changes. For
+Section~\ref{sec:fourpass} the question is whether observing
+two additional voltages constrains this redistribution enough
+to reduce the discrepancy in $W=V_1-V_2$.
+
+\paragraph{An experiment with the body held fixed.}
+Place 48 disks on a jittered eight-by-six array. Use the
+known sphere with center $(0.072,-0.114,0.402)$, radius $0.216$,
+ratio $0.37$ and background resistivity $1.04$ for both the
+design and forward solve. At each radius solve the 27 constraints
+of \eqref{eq:fourjets}, including balance, on the other 44 sites.
+Take the minimum Euclidean norm solution, then normalize.
+The two-by-two matrix \eqref{eq:fourmatrix} has condition number
+$2.35$. Active contacts stay fixed.
+
+For the first comparison change just the primary contacts by
+$+10\%$ and $-10\%$. For the second change just the two helper
+contacts by those fractions, then adjust the two primary contacts
+to recover the original $V_3-V_1$ and $V_4-V_1$.
+These perturbations are different. We record the absolute change
+in $W$ in each comparison and the maximum relative adjustment
+of a primary contact in the second. All columns below report
+the exponent $\log_2(\text{previous value}/\text{new value})$
+under one halving of the disk radius.
+
+\begin{center}\small
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+Contact scale & $h$ & Primary only & Both voltages matched & Adjustment\\
+\midrule
+$0.08$ &$0.00013672$&5.989&7.135&0.999\\
+$0.08$ &$0.00006836$&5.995&7.070&1.000\\
+$1.5h$ &$0.00013672$&3.991&5.118&0.997\\
+$1.5h$ &$0.00006836$&3.996&5.059&0.999\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{The numerical limit.}
+Direct quadrature deteriorates near $h=0.00027$. For the table,
+the code evaluates the constrained low modes by Taylor expansion,
+factors the known powers of $h$ out of selected couplings, and
+extrapolates the smoother factors in $h^2$. It uses the stationary
+flux identity to evaluate tiny voltage changes. At the last
+tested radius, about $0.00001709$, even the stabilized matched
+powers fall to $6.20$ and $4.42$. Both quadratures and the
+alternative disk-mode constraints appear in \texttt{four.txt}.
+See \texttt{FOUR.md} for the exact construction. The test
+isolates one mechanism in the proof. It supplies no full
+four-passive inversion, independent resolution certificate or
+measurable physical voltage threshold.
+
+\clearpage
+\subsection{What was checked}
+
+\blurb{\textbf{The continuum proofs are analytical.} Lean verifies
+parts of the finite algebra and the logic of inversion. It takes
+the analytic estimates as hypotheses. Neither passing the formal
+checks nor reproducing the simulations validates the full PDE
+arguments.}
+
+\paragraph{Lean 4.19 and Mathlib.}
+The package contains fourteen new modules divided into four independent
+builds. The supplied scripts check imports and theorem dependencies
+on 79 declarations using only standard Lean axioms. The results are independent of the
+earlier resistor-network formalization.
+\begin{itemize}
+\item \texttt{formal2} covers stability inequalities, projection and
+diagonal extraction, clipping, convergence of the contact iteration,
+a finite search rule, and the material coefficient map, including
+its real derivative determinant and injectivity.
+\item \texttt{certcheck} computes the $225$ reduced entries for
+the nine-pad design in Section~\ref{sec:fit} from the grid,
+currents and radicals, and proves a left inverse modulo $191$.
+Transfer to real kernels and positive radii is analytical.
+\item \texttt{crowdcheck} proves the confluent moment cancellation
+for arbitrary $K\ge2$ and distinct real nodes, as well as the
+matching finite moment uniqueness and a residual bound.
+\item \texttt{adaptivecheck} covers the error elimination behind
+both adaptive upper bounds, the common-transcript implication for
+deterministic finite protocols, and the convergence bound for
+iterated leading-model fits. The common-output condition itself
+and the forward inequalities are mathematical inputs.
+\end{itemize}
+
+\paragraph{Other reproducible checks.}
+The integer scripts for the aperture tests, the nine-, fourteen- and nineteen-site
+experiments and for the six-source position determinant operate
+by reduction in finite fields. The script \texttt{nine.py} checks
+Jacobian conditioning at two finite spectral resolutions.
+The \texttt{lab2} directory includes the model, solver, random seeds,
+comparison methods and raw tables. Three bookkeeping checks recompute
+errors from 480 stored fits, 114 feedback records and 72 paired
+holdout records. These records
+reuse bodies and noise draws. The number of independent samples is much smaller.
+
+\paragraph{Priority checks for an independent review.}
+The strongest points to test are the uniform resolvent comparison
+at the shunt endpoint, the infinite-rank argument for moving
+interfaces, the dimension count with the unknown diagonal, and
+the powers of $h$ in the passive-disk comparisons. For the crowding
+bound, check the compactification of colliding multipoles and the
+separation of dipole-only interactions before estimating secants.
+The prior must stay finite dimensional and satisfy the stated
+clearance, regularity and identifiability assumptions.
+
+\paragraph{Scope.}
+The results do not provide a general aperture law for multiple balls,
+a sharp global minimum in electrode count, a phase diagram for
+unrestricted conductivities, or a general transition to exponential
+instability. No inference on a person's health follows from these
+simulations. Testing an anatomical model would require an independent
+forward solver, measured instrument noise, contact and geometry
+data, and appropriate validation.

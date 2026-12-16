@@ -1,0 +1,334 @@
+\section{The information in one accessible face}
+\label{sec:one-face-modes}
+
+Number the vertices of the unit-conductance cubic grid by $0\le x,y,z\le n-1$,
+with $n\ge6$. Current enters and leaves through $z=0$.
+All other vertices obey the ordinary graph equation, including the
+vertices on the five unused faces. Orient each edge in the increasing
+coordinate direction and take the drop from its first endpoint to its
+second. Define
+\[
+ \theta_p=\frac{\pi p}{n},\qquad
+ C_p(x)=\cos\bigl(\theta_p(x+1/2)\bigr),\qquad
+ t_p=2\sin(\theta_p/2).
+\]
+The face loads $b_{pq}(x,y)=n^{-2}C_p(x)C_q(y)$, extended by zero off
+the face, are balanced and have $\ell^1$ norm at most one for
+$0\le p,q<n$ with $(p,q)\ne(0,0)$. Let $d_e(p,q)$ be the intact drop
+on edge $e$ under this load. For each mode put
+\[
+ t=(t_p^2+t_q^2)^{1/2},\qquad
+ \mu=2\operatorname{arsinh}(t/2),\qquad \sigma_{pq}=n\mu .
+\]
+
+\paragraph{Exact finite-grid formulas.}
+On the path the functions $C_p$ have eigenvalues $t_p^2$.
+Cosine addition proves the interior equation, and even reflection
+across the two half-integer end planes proves the endpoint equations.
+Separation of variables therefore gives the potential
+$n^{-2}C_p(x)C_q(y)G(z)$ up to a constant, where
+\[
+ G(z)=\frac{\cosh((n-z-1/2)\mu)}{t\sinh(n\mu)}.
+\]
+Indeed $2\cosh\mu=2+t^2$, $G(n)=G(n-1)$, and
+$G(-1)-G(0)=1$ since $2\sinh(\mu/2)=t$. The last identity is exactly
+the unit source term in the reduced path equation at $z=0$.
+
+For an $x$-edge starting at $(x,y,z)$ put
+$i=x+1$, $j=y+1/2$, $k=n-z-1/2$. The drop is
+\begin{equation}
+ d_e(p,q)=\frac{1}{n^2}\frac{t_p}{t}\,
+ \sin(\theta_p i)\cos(\theta_q j)
+ \frac{\cosh(\mu k)}{\sinh(\sigma_{pq})}.
+ \label{eq:drop-tangential}
+\end{equation}
+Exchange $x,y$ and $p,q$ for a $y$-edge.
+For a $z$-edge put $i=x+1/2$, $j=y+1/2$, $k=n-z-1$. Then
+\begin{equation}
+ d_e(p,q)=\frac{1}{n^2}\cos(\theta_p i)\cos(\theta_q j)
+ \frac{\sinh(\mu k)}{\sinh(\sigma_{pq})}.
+ \label{eq:drop-normal}
+\end{equation}
+These follow by differencing the corresponding cosine or hyperbolic
+cosine. In particular the two definitions of $k$ refer to the distance
+of the edge midpoint from the reflecting plane at $z=n-1/2$.
+
+\subsection{A uniform bound on the angle between two drop vectors}
+
+Restrict $d_e$ to the twelve modes
+\[
+ \mathcal M=\{(p,0),(0,p):1\le p\le5\}\cup\{(1,1),(2,1)\}.
+\]
+Write
+\[
+ s_e=\begin{cases}
+ \sin(\pi i/n) & \text{on a tangential edge},\\
+ k/n & \text{on a normal edge},
+ \end{cases}
+ \qquad U_e=\frac{n^2}{s_e}d_e .
+\]
+For vectors indexed by $\mathcal M$ let
+$M(v,w)=\max_{r,s\in\mathcal M}|v_rw_s-v_sw_r|$.
+Here and below $\lesssim$ and $\gtrsim$ allow absolute constant factors.
+
+\paragraph{Modal separation.}
+Uniformly in $n$ and $e$, $\|U_e\|_\infty\asymp1$. For distinct edges,
+\begin{equation}
+ M(U_e,U_f)\gtrsim
+ \begin{cases}
+ 1 & \text{different orientations},\\
+ n^{-4} & \text{same orientation}.
+ \end{cases}
+ \label{eq:modal-minor}
+\end{equation}
+This also bounds the sine of the angle between $d_e,d_f$ from below
+up to a constant, by the two-vector Gram determinant formula.
+As $s_e\ge1/n$, the original drops satisfy
+$\|d_e\|_\infty\gtrsim n^{-3}$.
+
+\paragraph{Reduction to three coordinates.}
+Let
+\[
+ a=\cos(\pi i/n),\quad b=\cos(\pi j/n),\quad h=(k/n)^2,
+ \qquad H_u(h)=\cosh\sqrt{uh},\quad
+ W_u(h)=\frac{\sinh\sqrt{uh}}{\sqrt{uh}},
+\]
+using $W_u(0)=1$. Let $T_p$ and $S_{p-1}$ be the Chebyshev polynomials
+specified by $T_p(\cos v)=\cos(pv)$ and
+$S_{p-1}(\cos v)=\sin(pv)/\sin v$ for $p\ge1$.
+For an $x$-edge the entries of $U_e$ with $p\ge1$, up to
+positive mode factors independent of the location, are
+\[
+ S_{p-1}(a)T_q(b) H_{\sigma_{pq}^2}(h).
+\]
+For a $z$-edge they are
+\[
+ T_p(a)T_q(b) W_{\sigma_{pq}^2}(h).
+\]
+The omitted factors are respectively
+$(t_p/t)/\sinh\sigma_{pq}$ and $\sigma_{pq}/\sinh\sigma_{pq}$.
+They and their reciprocals are uniformly bounded on the indicated
+finite mode sets. In fact all these factors extend continuously to
+$1/n=0$ with $\sigma_{pq}\to\pi\sqrt{p^2+q^2}$. Thus they may be
+removed when proving a lower bound for a minor within one orientation.
+
+The formulas give the uniform upper norm bound. For an $x$-edge,
+the $(1,0)$ entry is bounded below and every $(0,q)$ entry is zero.
+A $y$-edge has the transposed property. For a $z$-edge at least one
+of $(1,0),(2,0)$ and at least one of $(0,1),(0,2)$ have magnitude
+bounded below since $\max(|a|,|2a^2-1|)\ge 1/2$, and likewise for $b$.
+These observations prove the lower norm bound and the
+different-orientation assertion by taking a minor with a zero entry.
+
+For parallel edges, distinct $a$ values are separated by
+$\gtrsim n^{-2}$ by the cosine difference formula, and the same
+holds for $b$. Distinct $h$ values have gaps at least $n^{-2}$.
+Whenever a chosen reference entry is bounded away from zero for
+both edges, any difference of ratios to that entry is bounded
+above by a constant times $M(U_e,U_f)$. This follows by multiplying
+the difference by the two reference entries. We use ratios of
+the rescaled entries above.
+
+\subsection{The axial modes separate position and depth}
+
+Here $u_p=\sigma_{p0}^2$ and $Z_p=H_{u_p}$ or $W_{u_p}$ as appropriate.
+Write $D_p=Z_p/Z_1$ and $B_p=(\log D_p)'$, with derivatives in $h$.
+For both choices we have
+\begin{equation}
+ B_2\gtrsim1,\qquad B_2\le B_3\le\tfrac83 B_2.
+ \label{eq:axial-concavity}
+\end{equation}
+The same argument gives $(\log(Z_4/Z_2))'\gtrsim 1$.
+To see this, both functions $u\mapsto \partial_h\log H_u(h)$
+and $u\mapsto \partial_h\log W_u(h)$ are increasing and concave.
+For $h>0$, writing $r=\sqrt{uh}$, these two functions are respectively
+\[
+ \frac{r\tanh r}{2h},\qquad
+ \frac{r\coth r-1}{2h}.
+\]
+At $h=0$ they are $u/2$ and $u/6$. For the first, the derivative in
+$u$ is $(\tanh r/r+1/\cosh^2r)/4$, positive and decreasing.
+For the second it is $(\coth r/r-1/\sinh^2 r)/4$, positive since
+$\sinh r\cosh r>r$. Differentiating shows that this derivative
+decreases exactly when $2r^2<r\tanh r+\sinh^2 r$. The latter follows
+from $\tanh r\ge r-r^3/3$ (differentiate and use $\tanh r\le r$)
+and $\sinh^2 r>r^2+r^4/3$. The derivatives in $u$ extend to
+positive continuous functions at $h=0$.
+
+Also $p^2\mapsto u_p$ is increasing and concave. Its derivative
+at $v=\pi p/(2n)$ equals
+\[
+ \pi^2\frac{\operatorname{arsinh}(\sin v)}{v}
+ \frac{\cos v}{\sqrt{1+\sin^2 v}},
+\]
+a product of positive decreasing factors on the range in use,
+by concavity of $\operatorname{arsinh}(\sin v)$ there.
+Composing the two functions and comparing the secant slopes on
+$[1,4]$ and $[1,9]$ proves the factor $8/3$.
+Strict positivity and compactness for $0\le h\le1$, $0\le1/n\le1/6$
+give the uniform lower bounds. All fixed-mode factors and their first
+$h$ derivatives used below are bounded on this compact set.
+
+\paragraph{Tangential edges.}
+For an $x$-edge divide the $(2,0)$ and $(3,0)$ entries by $(1,0)$.
+The resulting ratios are
+\[
+ F_2=2aD_2,\qquad F_3=(4a^2-1)D_3,\qquad Z_p=H_{u_p}.
+\]
+Along a curve of fixed $F_2$, increasing $h$ reduces $|a|$ and
+\[
+ \frac{1}{D_3}\frac{d F_3}{dh}
+ =(4a^2-1)B_3-8a^2 B_2
+ \le -(1-a^2) B_3.
+\]
+Start at the smaller $h$ and continue to the larger $h$ keeping
+$F_2$ fixed. Throughout, $|a|\le\cos(\pi/n)$, hence the decrease
+in $F_3$ is at least a constant times $n^{-2}|h-h'|$.
+At the final depth, changing $F_2$ to its actual second value changes
+$F_3$ by at most a constant times $|F_2-F_2'|$, since
+$\partial_a F_2=2D_2\gtrsim1$ and $\partial_a F_3$ is bounded.
+Consequently
+\[
+ |F_3-F_3'|+C|F_2-F_2'|\gtrsim n^{-2}|h-h'|
+\]
+for an absolute $C$. This gives the required $n^{-4}$ when the depths
+differ. At equal depth a change in $a$ is seen by $F_2$. At equal $a,h$
+the $(1,1)$ entry divided by $(1,0)$ is a positive bounded factor
+times $b$ with factor bounded away from zero. This proves the claim
+for $x$ and, by transposition, for $y$. The tangential argument uses
+only the first three modes along the edge axis and $(1,1)$.
+
+\paragraph{Normal edges away from $a=0$.}
+Use $Z_p=W_{u_p}$. Suppose first that $a,a'$ have the same sign and
+both absolute values are at least a fixed $\varepsilon>0$ with
+$\varepsilon<1/3$. Divide by the $(1,0)$ entry. Now
+\[
+ F_2=(2a-1/a)D_2,\qquad F_3=(4a^2-3)D_3 .
+\]
+Keeping $F_2$ fixed as $h$ increases moves $|a|$ toward $1/\sqrt2$.
+With $w=a^2$ the derivative satisfies
+\[
+ \frac{1}{D_3}\frac{d F_3}{dh}
+ =(4w-3)B_3-\frac{8w(2w-1)}{2w+1}B_2
+ \le -c(1-w)B_2
+\]
+for an absolute $c>0$. Indeed for $w\le3/4$, using $B_3\ge B_2$
+gives the upper coefficient $(-8w^2+6w-3)/(2w+1)$ of $B_2$.
+For $w\ge3/4$, using $B_3\le 8B_2/3$ gives the upper coefficient
+$8(w-1)(2w+3)/(3(2w+1))$.
+Along the curve $1-w\ge\sin^2(\pi/(2n))$. The same comparison as for
+tangential edges therefore applies, since
+$\partial_a F_2=(2+1/a^2)D_2\gtrsim1$ on each sign interval and
+$\partial_a F_3$ is bounded.
+
+\paragraph{Normal edges near $a=0$.}
+Use $(2,0)$ as reference, set $v=2a^2-1$, and take the ratios
+\[
+ F_1=\frac{a}{v}\frac{Z_1}{Z_2},\qquad
+ F_4=(2v-1/v)\frac{Z_4}{Z_2}.
+\]
+On $|a|\le1/3$ the reference is bounded away from zero and
+$\partial_a F_1=-(2a^2+1)Z_1/(v^2 Z_2)$ is uniformly negative.
+At $a=0$ the derivative of $F_4$ along fixed $F_1$ is
+$-(Z_4/Z_2)'$, uniformly negative. Since this derivative equals
+$\partial_h F_4-\partial_a F_4\,\partial_h F_1/\partial_a F_1$,
+continuity on the compact parameter set gives a fixed
+$0<\delta<1/3$ on which it remains bounded above by a negative
+constant for $|a|\le\delta$.
+If both locations satisfy this bound, start at the larger $h$ and
+decrease $h$ at fixed $F_1$. The magnitude of $a$ decreases because
+$Z_2/Z_1$ decreases in this direction and $|a|/(1-2a^2)$ increases
+in $|a|$. Comparison at the final depth gives
+$|F_4-F_4'|+C|F_1-F_1'|\gtrsim|h-h'|$. At common depth, $F_1$
+separates distinct $a$ values on this interval.
+
+\paragraph{Completing the normal-edge cases.}
+If one magnitude is below $\varepsilon$ and the other is above
+$\delta$, the minor on modes $(1,0),(2,0)$ is uniformly nonzero
+for sufficiently small fixed $0<\varepsilon<\delta$. At $a=0$
+one of the two products is zero and the other has magnitude
+bounded below by a constant times $\delta$, so this follows from
+uniform continuity. Choose that $\varepsilon$ in the preceding argument.
+
+If $a,a'$ have opposite signs and both magnitudes are at least
+$\varepsilon$, the first five axial entries cannot be proportional.
+Indeed write $u\ge v>0$ for their magnitudes. The positive factors
+$Z_p$ do not affect signs, and the first entries force a negative
+proportionality factor. Thus $T_2(u),T_2(v)$ have opposite signs
+or both vanish, giving $u\ge1/\sqrt2\ge v$. The third entries
+require $T_3(u),T_3(v)$ to have the same sign, giving $u<\sqrt3/2$
+since $T_3(v)<0$. Now $T_4(u)<0$ requires $T_4(v)>0$, hence
+$v<\cos(3\pi/8)$. But $T_5(u)<0$ and $T_5(v)>0$ by the cosine
+formula, contradicting the fifth entries. Compactness gives a
+uniform positive lower bound for the largest minor in this case.
+
+Finally, if $a,h$ are common, choose $p=1$ or $2$ with
+$|T_p(a)|\ge1/2$. The ratio of modes $(p,1)$ and $(p,0)$ is $b$
+times a positive uniformly bounded factor with bounded reciprocal.
+This handles the last coordinate and proves \eqref{eq:modal-minor}.
+
+\subsection{A matched pair at the far corner}
+\label{sec:corner-upper}
+
+The fourth-order loss in the angle estimate is attainable.
+Consider the two $x$-edges specified in the coordinates of
+\eqref{eq:drop-tangential} by
+\[
+ e:\ (i,j,k)=(2,3/2,3/2),\qquad
+ f:\ (i,j,k)=(4,5/2,5/2).
+\]
+Their squared-coordinate differences from $e$ to $f$ are $(12,4,4)$.
+We show that for \emph{every} balanced load $b$ on the accessible face
+with $\|b\|_1\le 1$, the intact drops $d_e(b),d_f(b)$ satisfy
+\begin{equation}
+ |d_e(b)|+|d_f(b)|\lesssim n^{-3},\qquad
+ |d_e(b)-d_f(b)/2|\lesssim n^{-7}.
+ \label{eq:far-corner-raw}
+\end{equation}
+
+Allow all modes $0\le p,q<n$ except $(0,0)$, and put
+$m=\sqrt{p^2+q^2}$. For $p=0$ both drops vanish. For $p>0$,
+Taylor expansion in \eqref{eq:drop-tangential} gives
+\begin{align*}
+ \frac{d_e(p,q)}{i}
+ &=\frac{1}{n^2}\frac{t_p}{t}
+ \frac{\pi p/n}{\sinh(\sigma_{pq})}
+ \left[1+\frac{\pi^2}{n^2}
+ \left(-\frac{p^2i^2}{6}-\frac{q^2j^2}{2}
+            +\frac{m^2 k^2}{2}\right)
+ +O\bigl((m/n)^4\bigr)\right] .
+\end{align*}
+The formula applies to $f$ with its own coordinates. The remainder
+is uniform because $i,j,k$ are bounded, $m/n\le\sqrt2$, and
+$\mu^2=\pi^2 m^2/n^2+O((m/n)^4)$ by the sine and inverse hyperbolic
+sine formulas. Also $\sigma_{pq}\gtrsim m$ by
+$\sin r\ge2r/\pi$ on $[0,\pi/2]$ and the positive lower bound for
+$\operatorname{arsinh}(r)/r$ on $[0,\sqrt2]$. Thus the prefactor
+is $O(n^{-3}m\exp(-c m))$.
+The quadratic coefficients agree exactly since
+$-12p^2/6-4q^2/2+4m^2/2=0$. The difference of the two drops
+after division by their respective $i$ values is therefore
+$O(n^{-7}m^5\exp(-c m))$.
+
+The cosine basis on the face is orthogonal with one-dimensional
+squared norms $n$ at zero frequency and $n/2$ otherwise, as follows
+by summing the cosine products. Consequently the coefficients of
+$b$ in the $b_{pq}$ basis are at most $4\|b\|_1$ in magnitude
+and the constant coefficient vanishes. Both exponential majorants
+are summable over the entire quadrant, proving \eqref{eq:far-corner-raw}.
+
+For unit common conductivity put $g=\lambda/(1-\lambda R)$ with $R$
+the intact effective resistance of the edge. Choose $g_e=1/2$ and
+$g_f=1/8$, which correspond to $\lambda=g/(1+gR)\in[1/10,1]$
+because $0\le R\le1$. Use identical contacts in the two scenarios.
+For every pair of balanced unit loads $b,p$ the absolute difference
+in their transfer readings is
+\[
+ \frac12\left|d_e(b)d_e(p)
+     -\frac{d_f(b)}2\frac{d_f(p)}2\right|\lesssim n^{-10}
+\]
+by adding and subtracting the mixed product and applying
+\eqref{eq:far-corner-raw}. The same bound survives any combined
+output with total absolute weight at most one.
+This construction uses two allowed loss fractions. Its conclusion
+does not prescribe the precision for two complete openings.

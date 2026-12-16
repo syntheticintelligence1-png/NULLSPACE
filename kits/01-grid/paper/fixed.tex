@@ -1,0 +1,134 @@
+\section{A parity penalty for the proposed three readings}
+\label{sec:fixed}
+Number vertices $(x,y)$ from zero, with $x$ rightward and $y$ downward.
+Take $A,B,C,D$ clockwise from the upper left, and $E=(1,n-1)$.
+In row $t=\lfloor(n-1)/2\rfloor$ compare the leftmost and rightmost
+horizontal edges $e,f$. Let $g_n$ be the maximum absolute difference
+of their single-break readings on $AB,DC,AE$. These two edges alone
+put a ceiling on the precision margin.
+
+\begin{theorem}\label{thm:triple}
+For every $n\geq3$ one has $g_n>0$. With $r=3-8/\pi$, define
+\[
+ U_j=\frac{j^3}{\sinh(\pi j/2)},\qquad
+ V_j=\frac{j^2}{\cosh(\pi j/2)}\qquad (j=1,2,\ldots).
+\]
+Then
+\begin{align*}
+ \lim_{\substack{n\to\infty\\n\ {\rm odd}}} n^8 g_n
+ &=\frac{4\pi^6}{r}
+   \Big(\sum_{j\ {\rm odd}}U_j\Big)\Big(\sum_{j\ {\rm even}}U_j\Big)
+ \approx 8471.04,\\
+ \lim_{\substack{n\to\infty\\n\ {\rm even}}} n^6 g_n
+ &=\frac{4\pi^4}{r}
+   \Big(\sum_{j\ {\rm odd}}V_j\Big)\Big(\sum_{j\ {\rm even}}V_j\Big)
+ \approx 205.35 .
+\end{align*}
+Thus the minimum gap for this triple is $O(n^{-8})$ on odd grids
+and $O(n^{-6})$ on even grids. Only the displayed pair has been
+assigned a matching lower bound.
+\end{theorem}
+
+\begin{proof}
+Orient horizontal edges rightward and use left potential minus right
+potential. Reflection gives $R_e=R_f$ and equal readings on $AB,DC$.
+For $AE$ split the unit current into $AD$ and $DE$. The first
+has zero horizontal drop in the middle row on odd grids. On that
+row the entire distinction must therefore come from moving a
+single contact by one lattice unit next to a reflecting corner.
+
+Write $\delta=(n-1)/2-t\in\{0,1/2\}$. For $1\leq j<n$ put
+$\theta=\pi j/n$, $h=\sin(\theta/2)$ and
+$\gamma=2\operatorname{arsinh}h$, all depending on $j$.
+The path Laplacian has normalized nonconstant modes
+$\phi_j(x)=\sqrt{2/n}\cos((x+1/2)\theta)$ with eigenvalue $4h^2$.
+The constant horizontal mode drops out of every horizontal difference.
+The vertical inverse in mode $j$, for $a\leq b$, is
+\[
+ G_j(a,b)=
+ \frac{\cosh((a+1/2)\gamma)\cosh((n-b-1/2)\gamma)}
+ {\sinh\gamma\,\sinh(n\gamma)}.
+\]
+Indeed $2\cosh\gamma=2+4h^2$ gives the interior recurrence,
+the half-site reflections give the endpoint equations, and the jump
+of the first difference at the pole gives unit mass. Extend by symmetry.
+
+The horizontal mode differences at $e$ and $f$ differ by the factor
+$(-1)^{j+1}$. At $e$ the contributions from $AD$ and $DE$ sum to
+\begin{align*}
+ w_j
+ &=\frac2n\sin^2\theta
+   \big[G_j(0,t)-G_j(t,n-1)+4h^2 G_j(t,n-1)\big]\\
+ &=\frac{\sin^2\theta}{n}
+   \left[\frac{\mathbf{1}_{\{n\ {\rm even}\}}}{\cosh(n\gamma/2)}
+       +4h\frac{\cosh((n/2-\delta)\gamma)}{\sinh(n\gamma)}\right].
+\end{align*}
+Here $(\phi_j(0)-\phi_j(1))\phi_j(0)=2\sin^2\theta/n$ and
+$\phi_j(0)-\phi_j(1)=4h^2\phi_j(0)$. In particular, $w_j>0$.
+Subtracting the squared drops gives the exact identity
+\begin{equation}\label{eq:fixed-pair}
+ g_n=\frac4{1-R_e}
+ \left(\sum_{\substack{1\leq j<n\\j\ {\rm odd}}}w_j\right)
+ \left(\sum_{\substack{1\leq j<n\\j\ {\rm even}}}w_j\right).
+\end{equation}
+For each fixed $j$, $n^4w_j\to\pi^3 U_j$ on odd grids and
+$n^3w_j\to\pi^2 V_j$ on even grids. Since
+$n\gamma/2\geq j\operatorname{arsinh}(1)$ by concavity twice,
+both scaled sums have a summable majorant
+$C(j^2+j^3)\exp(-j\operatorname{arsinh}(1))$.
+
+Finally,
+\[
+ R_e=\frac{2}{n}\sum_{j=1}^{n-1}4h^2\sin^2\theta\,G_j(t,t),\qquad
+ 2\sinh\gamma\,G_j(t,t)=\frac{\cosh(n\gamma)+\cosh(2\delta\gamma)}{\sinh(n\gamma)}.
+\]
+The last quotient differs from one by $O(\exp(-2j\operatorname{arsinh}(1)))$.
+Consequently the limiting Riemann integral is
+\[
+ \lim R_e=\frac{1}{\pi}\int_0^\pi
+  \frac{2\sin(\theta/2)\sin^2\theta}{\sqrt{1+\sin^2(\theta/2)}}\,d\theta
+ =\frac{16}{\pi}\int_0^1\frac{x^2(1-x^2)}{\sqrt{2-x^2}}\,dx
+ =\frac8\pi-2,
+\]
+using $x=\cos(\theta/2)$ and then $x=\sqrt{2}\sin u$.
+Combining the limits with \eqref{eq:fixed-pair} proves the result.
+\end{proof}
+
+For odd $n$ the very same two edges have zero $AD$ and $BC$
+response. Reflecting $AE$ to $BJ$ exchanges their readings. Thus
+the odd-grid limit for this pair also applies to the four fixed
+measurements in Theorem~\ref{thm:four} and the five in
+Theorem~\ref{thm:ordinary}. Their exact identifiability can coexist
+with a steep loss of precision.
+
+\begin{corollary}\label{cor:corner-cluster}
+If every contact lies within $d\leq n/4$ steps along the perimeter
+of a corner, then any number of such pair measurements has minimum gap
+at most
+\[
+ C\big(\mathbf{1}_{\{n\ {\rm even}\}}n^{-5}+d^2 n^{-6}\big)
+\]
+for an absolute $C$. In particular, even the complete corner data
+fail to distinguish these edges on every odd grid.
+\end{corollary}
+\begin{proof}
+At either test edge the contribution of one corner source in mode $j$
+is $O(jn^{-2}\exp(-(n/2-\delta)\gamma))$, by the formula for $G_j$.
+Changing the source position by $k\leq d$ steps horizontally multiplies
+that mode by $\cos((k+1/2)\theta)/\cos(\theta/2)$.
+For $k\geq1$ its difference from one is $O(k^2\theta^2)$. For $\theta\leq\pi/2$ use the cosine difference formula, and for larger
+$\theta$ the quotient has magnitude at most $2k+1$ by the sine
+multiple-angle inequality at $(\pi-\theta)/2$.
+A vertical change instead multiplies it by
+$\cosh((k+1/2)\gamma)/\cosh(\gamma/2)$, whose difference from one
+is $O(k^2\gamma^2\exp(k\gamma))$. For $n\geq4$ we have
+$n/2-\delta-d\geq n/8$, so summation bounds the change of drop
+by $O(d^2 n^{-4})$. The original drop is $O(n^{-2})$.
+
+After moving every contact back to its nearest corner, replace each
+bottom corner by the top corner on the same side. This costs zero
+on odd grids and $O(n^{-3})$ on even grids, by the $AD$ contribution
+above and reflection. The remaining pair is coincident or $AB$, with
+identical squared drops at the two edges. Undoing the replacements,
+squaring and using $1/(1-R_e)\leq4$ proves the claim.
+\end{proof}

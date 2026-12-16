@@ -1,0 +1,384 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm,top=24mm,bottom=23mm,headheight=15pt,headsep=9mm,footskip=12mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[scaled=.90]{helvet}
+\usepackage{amsmath,amssymb,booktabs,array,graphicx,xcolor,fancyhdr,microtype,hyperref}
+\definecolor{ink}{HTML}{15283B}\definecolor{sea}{HTML}{00796E}
+\definecolor{muted}{HTML}{445D70}\definecolor{tint}{HTML}{EAF4F1}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Depth limits and coded electrical monitors for layered conductors},pdfauthor={Research draft}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\small\color{sea}INDUSTRIAL METROLOGY\quad /\quad FOUR-TERMINAL ARRAYS}
+\fancyhead[R]{\sffamily\small\color{muted}RESEARCH DRAFT\quad 16 DEC 2026}
+\fancyfoot[L]{\sffamily\small\color{muted}Design study\quad /\quad No measured hardware data}
+\fancyfoot[R]{\sffamily\bfseries\small\color{ink}04\quad\textcolor{sea}{\thepage}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\renewcommand{\arraystretch}{1.14}
+\setlength{\emergencystretch}{2em}
+\newcommand{\topline}[2]{\noindent{\color{sea}\sffamily\bfseries\small #1\par}\vspace{3pt}{\color{ink}\sffamily\bfseries\fontsize{21}{24}\selectfont #2\par}\vspace{4pt}}
+\newcommand{\sub}[1]{\par\vspace{4pt}{\sffamily\bfseries\large\color{sea}#1\par}\nopagebreak}
+\newcommand{\call}[1]{\par\smallskip\noindent\begingroup\setlength\fboxsep{9pt}\colorbox{tint}{\parbox{\dimexpr\linewidth-18pt\relax}{\sffamily\color{ink}#1}}\endgroup\par\smallskip}
+\newcommand{\note}[1]{\par{\small\sffamily\color{muted}#1\par}}
+\newcommand{\eb}[1]{\textbf{\color{ink}#1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\texttt{#1}}}
+\newcommand{\abs}[1]{\left|#1\right|}\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}
+\newcommand{\Rea}{\operatorname{Re}}\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\half}{\tfrac12}
+\newcommand{\en}{\hfill$\square$}
+\raggedbottom
+\begin{document}\color{ink}
+
+\newcommand{\disk}{\mathcal D}
+\newcommand{\head}[2]{\newpage\topline{#1}{#2}}
+\topline{01\quad / \quad MAIN FINDING}{Depth limits and coded electrical\\monitors for layered conductors}
+{\large\itshape An uncoded tungsten via screen and an array of two-window standards}\par
+\call{\textbf{The strongest physical result.} On a square tungsten pillar in conducting silicon, enough buried loss of cross section forces an out-of-range response for the nominal model even at 40 dB. This holds without prescribing the excess resistance. Pages 20--21 give the construction and proof. Addressing locates the pillar. Depth within the pillar can remain hidden.}
+\sub{What the design recovers}
+An isolated array of $M$ instrumented conductors supports all $4^M$ combinations of nominal, A, B and both inserts. At 50 dB the finite-error proof allows a 5\% resistance envelope, arbitrary quarter-stripe or larger contact patches, passive complex contacts within the hardware limits and finite input resistance. We encode depth by prescribing the two excess resistances. The sharpest end calculation works even at equal cap and base resistivity. It requires a square prism and axial material profile.
+\par\medskip\includegraphics[width=\linewidth]{rail.pdf}
+\note{Left, nominal dimensions in mm. Right, admissible integer readings converted back to resistance for the proposed alloy build, including the low input resistance stress test. White ticks mark design targets.}
+\sub{What an unknown specimen can defeat}
+Two simultaneous unlisted changes can mimic a healthy conductor. Equation (1) bounds their full terminal difference below $3.10\cdot10^{-16}$ in an example. At 50 dB all 30 cancellation challenges passed the nominal band. A separate binary voltage test detects persistent bridges with a bounded dissipative path. No finite magnitude threshold can flag all possible defects. A matching code alone establishes compatibility.
+\sub{Scope}
+This changes the architecture of the supplied finite-pad study. It uses four terminals per rail, accessible at \emph{both} ends, and known resistance signatures for the coded experiment. The array is a process monitor. It lacks the sparse top-only access and unrestricted tomography sought for functional stacks. Pages 11--12 give a battery-laminate result. Pages 13--16 form the bench specification. All validation here is mathematical or simulated.
+\head{02\quad / \quad OBSERVABILITY}{How much depth survives at the ends?}
+Take $H\ge 2$, $0<d<H/2$ and $\Omega=(0,1)^2\times(0,H)$ with insulated sides and finitely many complete electrodes on its ends. A scalar conductivity $\sigma(z)>0$ is bounded above and away from zero. Denote the balanced, zero-mean terminal response by $T$, and let $I_p$ be the sum of the currents $p$ at the first end. Let $R=\int_0^H 1/\sigma(z)\,dz$. The contacts of the two candidate bodies coincide on a given query, with arbitrary changes allowed for the next.
+\sub{Theorem 1. Exponential loss of depth information}
+Suppose A and B agree outside $[d,H-d]$. For arbitrary balanced complex $p,q$,
+\[
+\begin{split}
+\big|q^T(T_A-T_B)p-I_pI_q(R_A-R_B)\big|
+ &\le C\,e^{-2\pi d}\sqrt{N_A(p)N_B(q)},\\[-2pt]
+ C&=\underset{z}{\operatorname{ess\,sup}}\,
+ \frac{|\sigma_A-\sigma_B|}{\sqrt{\sigma_A\sigma_B}} .
+\end{split}\tag{1}
+\]
+If the first and last unit have resistivity at most $\rho$, one explicit choice is
+\[
+ N(p)=\rho(1/3+1/\pi^2)
+ \sum_{\rm ends}\left(\sum_{e\ {\rm on\ end}}\frac{|p_e|^2}{|E_e|}
+               -\left|\sum_{e\ {\rm on\ end}}p_e\right|^2\right).
+\]
+\par\medskip\includegraphics[width=\linewidth]{depth.pdf}
+\note{Right, each row shows the resistivities on three equal interior sections. The paired profiles have the same sum. The curve bounds the absolute operator difference in normalized resistance units for $C\le1.5$ and the pad conditions below.}
+For $H=24$, the three sections occupy $[6,10],[10,14],[14,18]$. With end resistivity $\le1.05$ and all pad areas $\ge3/32$, $N(p)<4.869\|p\|^2$ for $p\ne0$. Thus the three balanced operator differences are below $3.10\times10^{-16}$. This is an analytic upper bound. Floating-point agreement near machine precision cannot demonstrate it.
+\head{03\quad / \quad PROOF OF THEOREM 1}{Separate the mean from the transverse field}
+The complete electrode model (CEM) has $V_e=m_eu+z_ep_e/|E_e|$, where $m_e$ is the pad mean, $z_e$ is constant on that pad and $\Rea z_e\ge0$. With gauge fixed, eliminating the electrode voltages gives
+\[
+ \int_\Omega\sigma\nabla u\cdot\nabla\bar v
+ +\sum_e z_e^{-1}\!\int_{E_e}(u-m_eu)\overline{(v-m_ev)}
+ =\sum_e p_e m_e\bar v .\tag{2}
+\]
+At a shunt constrain the trace to be constant and omit its term. Assume existence of these weak solutions. Set $u=m(z)+w$ with zero section mean for $w$. Conservation gives $\sigma m'=-I_p$. Test (2) by $w$. The mean cross term is zero. The real parts of all contact terms are nonnegative.
+ 
+On each end subtract the global face mean from the uniform per-pad flux to get $f$. In inward coordinate $t\in(0,1)$ take the flux correction
+\[
+ J=(\nabla_\perp\psi,-(1-t)f),\qquad -\Delta_\perp\psi=f,\quad \partial_n\psi=0.
+\]
+It has zero divergence and the required normal flux, and can be extended by zero. Poincar\'e gives $\|\nabla\psi\|\le\|f\|/\pi$. Its combined energy over the two ends is at most $N(p)$. Pairing this flux with $\nabla\bar w$ bounds
+$E(0)=\int\sigma|\nabla w|^2\le\sqrt{N(p)E(0)}$.
+ 
+Write $E(t)$ for the same energy restricted to $[t,H-t]$. Integration by parts gives the sum of face terms $\Rea\int\sigma\bar w\partial_n w$. On each face,
+\[
+ 2\pi\left|\int\sigma\bar w\partial_n w\right|
+ \le\int\sigma(|\nabla_\perp w|^2+|\partial_n w|^2).
+\]
+Here $\sigma$ is constant across the section. Axial cutoffs justify the calculation for almost every $t$. Thus $-E'(t)\ge2\pi E(t)$ and $E(d)\le e^{-2\pi d}N(p)$.
+ 
+Test the two bodies against one another bilinearly. The same contact terms cancel, leaving $\int(\sigma_B-\sigma_A)\nabla u_A\cdot\nabla u_B$. The mean product yields the term involving $R_A-R_B$, both mixed products vanish, and Cauchy--Schwarz on the remaining integral gives (1).\en
+\call{For the two-port measurement on page 6 with $r=10^5$ and $|z|\le100$ the loaded responses of the three pairs differ by less than $5.63\times10^{-16}$. Their midpoint takes less than $2.2\times10^{-17}$ relative error on either side. See \texttt{volume/obstruction.md} and its rational checker.}
+\head{04\quad / \quad THE POSITIVE CONSTRUCTION}{An enclosure that retains contact physics}
+Take side $a$, height $24a$ and reference resistivity $\rho_0$. Divide resistances by $R_*=\rho_0/a$ and specific impedances by $\rho_0 a$. Each end has a force patch within $x\in[0,3/8]$ and a sensor within $[5/8,1]$, with $y\in[0,1]$. Each occupies at least $3/32$ of the face. Unused surface is insulating. Let $i,q$ denote the two unit dipoles from the first to the last end. For a single instantaneous state set
+\[
+ B(q,i)=q^T\big(T-\operatorname{diag}(z_e/|E_e|)\big)i,\quad
+ d=(i+q)/2,\quad t=(i-q)/2 .
+\]
+The measured open transfer $V=q^TTi=B(d,d)-B(t,t)$ by disjoint support and bilinear reciprocity. Neither auxiliary drive has to be applied.
+\sub{A disk from two feasible fields}
+For real balanced $v$, choose a real potential $\phi$ constant on every pad, and a divergence-free flux $J$ with uniform outward trace $v_e/|E_e|$ on each pad and zero elsewhere. Define $\ell_v(u)=\sum v_e m_e u$ and
+\[
+ U=\int |J|^2/\sigma,\qquad L=2\ell_v(\phi)-\int\sigma|\nabla\phi|^2.
+\]
+Then $B(v,v)\in\disk[L,U]$, the closed complex disk with real diameter $[L,U]$. In the complex $L^2$ space put $h=J/\sqrt{\sigma}-\sqrt{\sigma}\nabla\phi$ and $g=J/\sqrt{\sigma}-\sqrt{\sigma}\nabla u$. Equilibrium gives $\|h\|^2=U-L$. Equation (2) tested by $\phi$ gives $\ip{h}{g}=U-B(v,v)$. Testing by $u$ gives $\|g\|^2\le\Rea\ip{h}{g}$. Expand $\|2g-h\|^2\le\|h\|^2$ and apply Cauchy--Schwarz against $h$. This proves the disk assertion.
+\sub{Theorem 2. A finite landing bound}
+Let $H_0,A_0$ be lower and upper trials for unit axial current between whole faces. For scalar layers they equal the integrated resistance $R$. For a heterogeneous core, an axial potential of slope magnitude $1/\int_{\rm section}\sigma$ gives a lower trial and uniform axial flux gives an upper trial. With homogeneous end caps of unit length and resistivity $\le1.05/k$,
+\[
+ \boxed{V\in\disk[H_0-3.584/k,\ A_0+2.912/k].}\tag{3}
+\]
+For an axially layered square prism with cap resistivity in $[0.95,1.05]/k$, the sharper result is $|V-R+0.703/k|\le1.943/k$. Both bounds include complex contact redistribution. They assume frozen conditions within one reading.
+
+\head{05\quad / \quad PROOF OF THEOREM 2}{The price of an unknown landing}
+Let $f,g$ be normalized patch indicators on one end, each integrating to one. The common and opposing flux corrections $h_d=(f+g)/2-1$ and $h_t=(f-g)/2$ have squared norms at most $13/3$ and $16/3$. Add to the axial flux the gradient of the harmonic potential with outward derivative $h$ on that end and zero elsewhere on the cap. Its cross term with the axial flux vanishes by zero section mean. In orthonormal cosine modes of radial index $s=\sqrt{p^2+q^2}>0$, the unweighted correction energy is
+\[
+ \sum_{s>0}\lambda_s|\widehat h_{pq}|^2,\qquad
+ \lambda_s=\coth(\pi s)/(\pi s)\le\lambda_1<0.32 .
+\]
+This follows by separation in depth with profile $\cosh(\pi s(1-z))/(\pi s\sinh(\pi s))$. Both ends together cost at most $2(1.05)(0.32)\|h\|^2/k$ using the worse end norm. The two lower trials are the axial potential and zero. Subtract the two diagonal disks to get (3). Individual dipole corrections use $29/3$, giving $6.496/k$.
+\sub{A tighter enclosure even for copper on copper}
+Keep the eight transverse modes $s<3$ and pay $\lambda_3$ for the Parseval tail. For each linear combination of retained cosine moments, bilinearly interpolate on a $64^2$ grid. The per-product error is at most $10s^2/(8\cdot64^2)$ plus $2\cdot10^{-6}$ numerical allowance. Since each density is bounded by $32/3$, each integrated nodal hat carries at most this density times its hat area. Repeating corner, edge and interior nodes with multiplicities 1, 2 and 4, the top quarter by score gives an upper support bound. On a moment interval $[l,u]$, replace $x^2$ by $(l+u)x-lu$ and bisect until the support test passes. Rational checks of 583 opposing and 369 common boxes give energy bounds $1.26$ and $0.88$ per cap before multiplication by resistivity.
+ 
+For the opposing lower trial take trace $+1$ on the left stripe, $-1$ on the right and interpolate across the gap. Extend harmonically to zero at unit depth. Its cosine coefficients are $a_n=16[\cos(3n\pi/8)-\cos(5n\pi/8)]/(n\pi)^2$. Its unit-conductivity energy $\sum a_n^2n\pi\coth(n\pi)/2$ is below $25/8$ by summing 23 terms and bounding the tail by $512(1.004)/(2\pi^3 23^2)$. Optimizing amplitude yields $0.32(0.95)/k$ per cap. The endpoints relative to $R$ are therefore $-2(1.26)(1.05)/k$ and $2(0.88\cdot1.05-0.32\cdot0.95)/k$.\en
+\note{Full derivation, arithmetic checks and interpolation constants are in the \texttt{endbound} directory.}
+\head{06\quad / \quad FINITE INSTRUMENT}{What the receiver must guarantee}
+The axial core has nominal resistivity one. End caps have $1/k$. Window A at $[6,10]$ can become $4$ and B at $[14,18]$ can become $7$. For bits $a_0,b_0$, let $j=a_0+2b_0$ and $s_j=22+2/k+12j$. Require $H_0\ge0.95s_j$, $A_0\le1.05s_j$. Use (3) for the main build and the sharper disk for $k=1$. Write the resulting endpoints $l,u$, midpoint $m$ and radius $b$. A substrate penalty, if used, is subtracted from $l$. Assume $k\ge1$.
+\sub{Two-port loading and compliance}
+Use a real differential load $r\ge10^5$ in resistance units. Including direct contacts, let $Z_{ss}, Z_{ff}$ denote the diagonal terminal impedances. Passivity gives $\Rea Z_{ss}\ge0$. With $|z_e|\le100$ normalized and pad area at least $3/32$,
+\[
+ |Z_{ss}|,\ |Z_{ff}|\le63+6.496/k+2(100)(32/3)<2250=M .
+\]
+This bound is also valid with the absolute area gate on page 14. For a unit force drive,
+\[
+ Y=hV,\quad h=\frac{r}{r+Z_{ss}},\qquad
+ Z_{\rm in}=Z_{ff}-VY/r .
+\]
+Here $|h|\le1$, and $\Rea h\ge r/(r+M)$ because, writing $Z=x+iy$, $|Z|^2\le M^2\le rM-(r-M)x$. Thus $\Rea Y\ge l-mM/(r+M)$ and $|Y|\le u$. Since $u<70$, $|Z_{\rm in}|<2251$.
+\sub{Propagate into the integer decoder}
+Allow a complex force ratio error $\alpha=0.001$, relative measurement error $\epsilon$ on the actual loaded signal, and a total fixed allowance $F=0.100$ including half of a $0.01$ tick. With $S=(1+\alpha)u$ the observed resistance belongs to
+\[
+ [a_j-\epsilon S_j,\ b_j+\epsilon S_j],\quad
+ a_j=l-mM/(r+M)-\alpha u-F,\quad b_j=u+\alpha u+F .\tag{4}
+\]
+Take the ceiling of 100 times the lower endpoint and floor of 100 times the upper. Measurements use a per-rail hard bound, $\epsilon=10^{-\mathrm{dB}/20}$. Statistical RMS alone cannot supply it.
+\call{Arbitrarily large passive contact impedances remain admissible in the unloaded disk theorem. With finite compliance any fixed nonzero drive eventually clips. With a finite receiver an arbitrarily large sense contact can erase the signal. Require an independent validity gate on each reading. Previous contact checks cannot bound unrestricted drift.}
+\head{07\quad / \quad SHARP THRESHOLDS}{When the decision first becomes ambiguous}
+A state survives if every integer coordinate lies inside its closed band. With a cap of $c$ affected rails, count how many coordinates lack code zero. If this exceeds $c$ or some coordinate has no survivor, reject. If it equals $c$, every coordinate permitting zero is forced to zero. Otherwise any coordinate with two choices gives two global candidates. An unresolved tie is ambiguous. A correct state inside (4) survives all these operations. To cap at one individual defect, also delete the double code.
+\sub{Theorem 3. Exact first common reading of the enclosures}
+For ordered bands $j<i$ the real threshold is $(a_i-b_j)_+/(S_i+S_j)$. For integer ticks of size $1/100$ minimize
+\[
+ \max\left(0,\ \max_{k\in\{i,j\}}
+ \left\{(a_k-y)/S_k,\ (y-b_k)/S_k\right\}\right).
+\]
+For disjoint bands this convex function decreases up to the crossing $y=(S_j a_i+S_i b_j)/(S_i+S_j)$ and increases thereafter. Check the two enclosing ticks, then minimize over pairs. These witnesses prove both separation below the threshold and common data at equality for the stated outer model.\en
+\par\smallskip\includegraphics[width=\linewidth]{margin.pdf}
+\note{The $k=1$ row uses the tighter cap calculation. At 40 dB the two integer bands overlap on ticks 5225--5230. The other rows use the elementary cap calculation.}
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule Family & $k$ & First contact, dB & Tick bands at 50 dB for B and AB\\\midrule
+Equal cap and core & 1 &40.5141 &4160--5195,\quad5269--6460\\
+W scale, isolated&3&31.5887&4181--5027,\quad5289--6293\\
+W with Si penalty&3.132&32.4648&4145--5020,\quad5254--6286\\
+Alloy bench&8.7&27.9176&4219--4917,\quad5327--6183\\\bottomrule
+\end{tabular*}
+\end{center}
+\note{Real outer thresholds at $r=10^5$, rounded. Larger dB gives separation. For $k=1$ the exact first shared tick is 5228 at relative radius $12209/1292291$. These are not physical optimality claims.}
+\head{08\quad / \quad SCALING LAW}{The cost of addressing more layers}
+\eb{Independent channels.} For $N^2$ columns with two encoded windows each, no restrictions on simultaneous window counts are needed. Each column has four independently wired pads. A test design for $L$ windows per planar address uses $M=N^2\lceil L/2\rceil$ electrically isolated rails, one per two-window group. An unused window stays nominal. This costs $4M$ contacts on two sides and separate physical access or fan-out to every group. Increasing $L$ this way replicates monitors. It does not reveal depth in a single unmodified column.
+ 
+With $P$ independent channels per slot, covering every rail takes exactly $\lceil M/P\rceil$ through-drive slots. An undriven isolated rail could have either state. The lower bound assumes no analog combining and no other observations of that rail. Binary guard tests on page 9 add $\lceil\log_2M\rceil$ global bias patterns. The bench protocol doubles the through slots for offset reversal. Parallelism costs one source and readout path per simultaneous channel.
+\sub{Can more windows share one pair of ends?}
+For an $L$-window extension keep width 4, front clearance 6, spacing 8 and rear clearance 6 in normalized units. Height is $8L+8$. Set resistivity multiplier $1+3\cdot2^j$ for active window $j=0,\ldots,L-1$. The $2^L$ ideal codes are $s_m=B+12m$, $B=8L+6+2/k$. For independent relative scale uncertainty $\delta$ on the total, the exact first interval overlap is at
+\[
+ \delta_*=\frac{12}{2B+12(2^{L+1}-3)} .
+\]
+The last two codes minimize the neighboring gap divided by the sum. With relative noise $\epsilon$ in addition, the first equality is $\delta_*=(\delta+\epsilon)/(1+\delta\epsilon)$ by multiplying the upper and lower factors. For a fixed total excess range $W$, no $2^L$ real means can have minimum spacing above $W/(2^L-1)$ by summing the gaps. Binary weights attain it for uniform absolute errors.
+\sub{An exact continuum failure at four windows}
+At $k=8.7$, the ideal scale thresholds for $L=1,2,3,4$ are $29.66,11.49,5.54,2.83\%$. For $L=4$ take codes 14 and 15 with full stripes, real $z=1$ and $r=10^5$. Vary all bulk resistivities continuously from 0.95 to 1.05 times their targets. For both codes the loaded scalar starts below 208 and ends above 215 by (3) and $Z_{ss}<250$. Continuity gives exactly 212 in both worlds. This collision uses no noise. It applies to the scalar protocol with compliance used only as a flag.\en
+\note{The exact endpoint calculations are in \texttt{engine/audit.py}. Stronger readouts change the limit.}
+
+\head{09\quad / \quad EXTRA BRIDGES}{Make hidden connections carry current}
+A single link between two separately floating circuits can carry zero net current. During the guard test connect one force terminal of each rail through a series resistance to either 0 or $\Delta$, leaving other terminals floating. Test the successive address bits. With $b$ binary tests there are at most $2^b$ histories. Equal addresses leave a link between those rails unexcited in otherwise isolated passive rails. Distinct addresses separate every pair at least once. Hence the exact minimum is $\lceil\log_2 M\rceil$ in this guard architecture.
+\sub{Theorem 4. A detection threshold in physical units}
+For a separated pair suppose there is a conservative unit trial current $J$ from the high source to the low source through the defect. Let $P$ be total measured-network dissipation before meter error. With local admittances $a$, including lumped and interface terms, set
+\[
+ R_{\rm path}=\sum\int |J|^2/\Rea a,\qquad
+ |\Delta|^2=\left|\sum\int J\,Du\right|^2\le R_{\rm path} P .
+\]
+This is equilibrium and weighted Cauchy--Schwarz. All traversed terms need positive dissipation. Other passive paths cannot invalidate the inequality. For a contact $z$, the required cost uses $|z|^2/\Rea z$, which can exceed $|z|$. Ideal shorts have zero drop. A measured normalized power $p=R_*P/|\Delta|^2$ with absolute error $\eta$ must trip a cut $\theta$ whenever $R_{\rm path}/R_*<1/(\theta+\eta)$. Equality can fail for one resistor and a negative meter error.\en
+\par\smallskip\includegraphics[width=\linewidth]{guard.pdf}
+\note{The two global bias levels are shown in green and gray. With $\eta=5\times10^{-6}$ and $\theta=3\times10^{-5}$, a normalized path of 16,500 trips with margin. A $10^8$ link can hide in leakage.}
+\eb{Scope.} The fault must persist through its separating test. A clean instrument needs $p\le2.5\times10^{-5}$ to guarantee passage. A passing guard alone cannot certify that all coupling is absent. The across-rail transfer budget must also hold during acquisition.
+\head{10\quad / \quad SCALING EXPERIMENT}{Fast decoding has a hardware price}
+For independent columns the separation condition is local, so error allowances in (4) need not shrink with array size. Each lane must meet its own error limit. A single array-wide Euclidean SNR has a different scaling law. For ideal code centers $B,B+12,B+24,C=B+36$, the first overlap relative radius for $M$ columns is exactly
+\[
+ \epsilon_*=\frac{12}{\sqrt{M}C+\sqrt{(M-1)C^2+(C-12)^2}} .\tag{5}
+\]
+Indeed, unlike vectors differ by at least 12 in norm. At least one has a coordinate no higher than $C-12$. The right side is attained with all entries maximal except that one decrement. The distance test follows by splitting the line segment in proportion to the two signal norms. At equality any uniformly safe decoder must abstain on their common observation.
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrrrrrr@{}}
+\toprule
+$N$ & Pads & Guard & Global dB$^{*}$ & Median ms & p95 ms & Max ms\\\midrule
+8 & 256 & 6&37.79&0.019&0.024&0.328\\
+16&1,024&8&43.82&0.028&0.059&0.316\\
+32&4,096&10&49.84&0.062&0.120&0.297\\
+64&16,384&12&55.86&0.194&0.289&1.157\\
+128&65,536&14&61.88&0.722&0.937&2.000\\\bottomrule
+\end{tabular*}
+\end{center}
+\note{$^*$Ideal global-noise threshold (5) for $k=8.7$, $M=N^2$. Timings instead use the per-rail 50 dB contract with finite loading. Maxima rounded upward.}
+\sub{What ran}
+For each size, 32 arrays were composed by sampling isolated subdomain solves with replacement. The Cartesian product is exact for disconnected rails. Timings cover 300 calls after 20 warmups, including the guard comparison and conversion to two bit planes. The kernel performs four interval tests per rail, takes $O(M)$ time and memory, and has no fit or search. It ran on an x86-64 AMD EPYC 9V74 under Python 3.12 and NumPy. No full coupled $128^2$ wafer was solved.
+ 
+With $P=16$ and $N=16$, the proposed protocol needs eight binary tests and 32 signed measurement slots. Even ignoring switching, a 1 ms frame would require an average below 25 $\mu$s per slot. All 256 rails still need guard bias access. With a single benchtop source the scan takes much longer. Timing here excludes analog settling, transport and hardware qualification. 
+\sub{From signed ADC counts to slot coordinates}
+The separate bench replay paired different contact and process draws of the same code for opposite polarities. All 2,560 pairs passed. Sixty injected telemetry or guard failures were flagged. At $16\times16$ and 50 dB, screening, reversal, decoding and nominal box lookup took 0.069 ms median and 0.176 ms at p95. This timing also excludes acquisition. The code requires external flags for unobserved assumptions.
+\head{11\quad / \quad BATTERY LAMINATE}{When a buried debond becomes observable}
+Use a separate $10\times10$ mm insulated laminate witness with two disjoint patches on each outer collector, each covering at least one quarter of its face. The in-phase transfer $T$ uses the same force and passive construction. The linearized, frozen two-potential model uses ionic and electronic conduction, volumetric exchange $g(u_s-u_e)$ in the porous layers and two resistive collector bonds. There is no prescribed healthy measurement.
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule Layer & $\mu$m & Solid S/m & Ionic S/m & $g$ S/m$^3$\\\midrule
+Cu & 11.7 & $6\cdot10^7$ & -- & --\\
+Negative &85.2&215&0.0168&$4.41\cdot10^6$\\
+Separator&12&--&0.1363&--\\
+Positive&75.6&0.18&0.0665&$4.167\cdot10^7$\\
+Al&16.3&$3\cdot10^7$&--&--\\\bottomrule
+\end{tabular*}
+\end{center}
+Bond resistivities are $2\cdot10^{-6}$ and $1.5\cdot10^{-4}\ \Omega\,\mathrm m^2$. Allow thickness and coefficient variation of 5\% and bond conductance variation of 20\% under the primal and dual conditions on page 12. These numbers combine published scales [4--6]. This is a model experiment, without a fitted battery chemistry.
+\par\smallskip\includegraphics[width=\linewidth]{battery.pdf}
+\note{Blocked area in red at the positive collector interface. The 5.5 mm square can be anywhere in the tile. Green shading ends at the intact upper envelope after measurement error.}
+\call{\textbf{Theorem 5.} If $|y-T|\le0.01|T|+0.050\,\Omega$, a reading above $58.60\,\Omega$ excludes the intact family. Either illustrated severe pattern forces such a reading. A reading below the cut cannot prove health.}
+For a 1 G$\Omega$ input, intact and any pattern of up to 8\% fully open positive bond area can each attain exactly $54.5\,\Omega$ under allowed variations. The next page gives the construction. With shared ideal tabs the sum $\sum_jY_j(\omega)$ is invariant under permutation of entire leaves. Even all frequencies then fail to identify layer order.
+\head{12\quad / \quad BATTERY PROOF}{Use lateral energy to price the missing bond}
+For each admittance $a$ with nominal $a_0$ require $\Rea a\ge0.95a_0$ and $|a|^2/\Rea a\le1.05a_0$ in the bulk. Use 0.8 and 1.2 for bonds. In the blocked region allow zero or dual coefficient $\le0.001$ times nominal. Thickness is uniform within each layer. Use (2) with gradients and potential jumps. A trial potential with unit collector drop has reciprocal dual energy as lower resistance bound, and a unit flow has its dissipation as upper bound, both by weighted Cauchy--Schwarz. Polarize as on page 4. The opposing mode costs $\le2S$, with $S<0.000427149\,\Omega$ by the page 3 flux construction across the two metal foils.
+ 
+For the common mode split a unit areal current in each porous layer into electronic fraction $p$, ionic fraction $1-p$ and exchange $-p'$. With coordinate from collector to separator require $p(0)=1,p(t)=0$. Minimize the trial cost
+\[
+ \int_0^t[p^2/s+(1-p)^2/k+(p')^2/g]\,dz
+\]
+on 24 linear intervals. Optimize the corresponding two-potential lower trial. Exact rational solves give nominal core bounds $[50.613381,50.628404]\,\Omega$ including the separator. For thickness factor $b$, the upper cost before coefficient uncertainty is $bO+X/b$ for transport $O$ and exchange $X$. Check both endpoints by convexity. Include the bonds, foil costs and tolerances to get $T\in[47.05887,57.85814]\,\Omega$.
+ 
+Normalize the concatenated lower trial to unit drop. Multiply all interior potentials by $1-\chi$ with $0\le\chi\le1$ supported on the defect $D$, leaving collectors fixed. The axial, lateral and blocked bond costs give
+\[
+ T\ge\left[\frac{\int(1-\chi)^2}{R_0}+B\int|\nabla\chi|^2+
+ \frac{0.001|D|}{r_+}\right]^{-1}-2S .
+\]
+Take the negative collector at zero. Use $R_0\ge0.00470597$ in $\Omega\,\mathrm m^2$, $B\le1.93411\cdot10^{-5}$ S and the unrounded values in the checker. A linear taper over 520 $\mu$m at the inner stripe edge, or a product of two plateaus with 530 $\mu$m tapers on the square, gives $59.3670$ and $60.4748\,\Omega$ respectively. This proves the cut.\en
+ 
+For a missing fraction $\le0.08$ route all common current through remaining columns. The core cost increases by at most $1/0.92$ and the foils redistribute it. At nominal material and suitable real contacts this gives $52.13252\le T_0\le56.68476$, sense resistance $D_0<58$. Multiply all admittances by $t\in[0.95,1.05]$, including contact admittances. The loaded response $T_0/(t+10^{-9}D_0)$ crosses 54.5. Full witnesses and checks are in \texttt{battery/README.md}.
+
+\head{13\quad / \quad BENCH DRAWING 1 OF 4}{Two-window rail and stack map}
+\call{\textbf{Revision A. For quotation and prototype qualification.} All dimensions are millimetres unless stated. Reference temperature $20^\circ$C. The dimensions below define interchangeable electrical standards. No first article has been fabricated.}
+\par\smallskip\includegraphics[width=\linewidth]{section.pdf}
+\note{Nominal allocations, enlarged transverse dimension. A and B denote replaceable build choices before bonding. The guides are nonconducting. The rail itself is continuous.}
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llllr@{}}
+\toprule Allocation $z$ & Material & Qty/rail & Before plating & Target $\mu\Omega$\\\midrule
+0--2, 46--48 & Soft Cu C11000 &2& 2.0000&8.621 each\\
+2--12, 36--46 & CuNi10 &2& 9.9535&375 each\\
+12--20 & CuNi10 or 430 &1&7.9690&300 or 1,200\\
+20--28 & CuNi10 &1&7.9690&300\\
+28--36 & CuNi10 or NiCr40 &1&7.9690&300 or 2,100\\
+Interfaces & Ni / SAC305 / Ni &6&0.003/0.025/0.003&see p. 14\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\eb{Datums and finish.} Measure axial $z$ from the first copper face. Cross section $2.000\pm0.005$ square throughout, with measured constant rectangular sides permitted. Hold each metal length to $\pm0.010$, each finished bond to $0.031\pm0.005$ and total length to $48.000\pm0.025$ simultaneously. All limits include measurement uncertainty. Cap lengths are post-lap. Select stock or finish to satisfy accumulated tolerances.
+ 
+\eb{Material values.} Nominal $\rho$ in $\Omega\,\mathrm{mm}^2/\mathrm m$ is $1/58$ for copper, 0.150 for Cuprothal 15 or selected CuNi10, 0.600 for AISI 430, and 1.040 for Nikrothal 40. The target B calculation uses 1.050. Include this mismatch in inspection. Require $\pm2\%$ about the grade value after processing. $R_*=75\,\mu\Omega$, $k=8.70$. Design totals in m$\Omega$ are 1.66724, 2.56724, 3.46724 and 4.36724.
+ 
+\eb{CAD.} \texttt{rail\_0.step} through \texttt{rail\_3.step} retain all 25 solids per rail. The cut list gives every axial endpoint. The rack uses one combined solid per joint. Actual depth means the measured slot extent. The nominal centers alone do not establish exact defect coordinates.
+\head{14\quad / \quad BENCH DRAWING 2 OF 4}{Guide, probe registration and joints}
+\includegraphics[width=\linewidth]{guide.pdf}
+\note{IDs start at the lower left. Both ends use the same world coordinates. Mirror the artwork when viewing the opposite mating face. Do not mirror the net assignments. Geometry files use 1:1 scale.}
+\eb{Guide.} Two unfilled insulating PEEK plates, $56\times56\times4$ at $z=3$ and 41. The upper-left chamfer is $2\times2$. Four $\varnothing3.40$ through holes at $\{3,53\}^2$ accept insulated M3 fasteners and 34 mm spacers. Square through apertures $2.060\pm0.010$, corner radius at most 0.020, centers $(7+6i,7+6j)$ for $0\le i,j<8$. Locate centers within 0.010 per axis to the lower-left datum. Inspect paired alignment with a gauge bar. Deburr and prevent conductive debris. Guides locate the rails. Opposed independent spring heads provide axial seating, with the force set by the footprint qualification.
+ 
+\eb{Probe.} Use isolated compliant gold-finished flat shoes with centers offset $\pm0.625$ from each rail center in $x$. Negative offset is force. Limit installed lateral error to 0.10 mm per axis. Actual contact must stay within the rectangles of $0.750\times2$ on the measured end face. Require at least 0.375 mm$^2$ effective area per contact, distinct footprints and no spanning conductive coating. The $0.50\times1.50$ shoes touch continuous copper. Verify the footprint and electrical model, including microscopic constriction, on representative tooling.
+ 
+\eb{Bonds.} Qualify selective nickel activation and a solder preform process before joining. Keep sidewalls free of conductive fillets. Require continuous through-columns over both outer joints and at least 92\% of each inner joint. On good columns bound the total specific resistance by $7.90\,\mu\Omega\,\mathrm{mm}^2$. Inspect finished sections, void maps and length-series witnesses. An average void volume is insufficient.
+\head{15\quad / \quad BENCH DRAWING 3 OF 4}{Instrument and switching specification}
+\eb{Connection.} The pin map is \texttt{layout/pins.csv}. On rail $j$ use IDs $4j$ and $4j+2$ for current, $4j+1$ and $4j+3$ for differential sense. Use isolated, low-thermal wiring and break-before-make switching. Keep all unused rails floating during each individual through test. Use dedicated probe heads or a mapped matrix with characterized leakage. No intact reference measurement enters the rule.
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lp{10.2cm}@{}}
+\toprule Item & Gate including uncertainty\\\midrule
+Source & Settled $\pm200$ mA, ratio error $\le0.001$ per sign. Compliance limit $0.250$ V. Require measured delivery and no range event.\\
+Contact & Specific $|z_e|\le3.0\cdot10^{-8}\ \Omega\,\mathrm m^2$ per pad for each reading. This gives $\le80$ m$\Omega$ per direct term at minimum area.\\
+Force path & Model bound $<33.81$ mV including current error. Allow up to 0.50 $\Omega$ combined external series resistance. The sum stays below 0.135 V.\\
+Receiver & Real differential input $\ge7.5\,\Omega$. Prefer a high-impedance receiver. The 7.5 $\Omega$ case stresses the bound. Keep reactive and common-mode errors in the residual budget.\\
+Digitization & Bipolar 10 mV range, effective voltage step $\le0.10\,\mu$V. Final resistance tick $0.75\,\mu\Omega$ equivalent to $0.15\,\mu$V.\\
+Fixed budget & ADC error $\le0.05\,\mu$V, calibrated gain/offset $\le0.45\,\mu$V, residual thermal drift $\le0.45\,\mu$V, switch settling, stray coupling and loading residual $\le0.475\,\mu$V. Final rounding adds $0.075\,\mu$V. Total $\le1.50\,\mu$V.\\
+Relative budget & Separately bound the remaining noise at the specified dB level on each loaded reading. Count each error once.\\\bottomrule
+\end{tabular*}
+\end{center}
+Candidate lab instruments are a Keithley 2450 source and 2182A nanovoltmeter [7,8]. Their catalogs do not certify the assembled error budget. Control offset through reversal, shield and characterize bias currents, and verify the actual shunt, gain, leakage, common-mode behavior and temperature under load.
+ 
+Start with a 1 s wait per signed slot and at least one line-cycle integration. Accept only after transients and self-heating have been bounded. Extend the wait if necessary. Convert $(V_+-V_-)/(2I_*)$ to ticks once. Independently valid opposite-sign transfers may differ. Their corrected average remains in the same convex band. This is a slow bench protocol.
+\head{16\quad / \quad BENCH DRAWING 4 OF 4}{Minimum patterns and blind controls}
+\eb{Phase G.} With through sources disconnected and sense leads open, connect the first-end force pins to a two-bus fixture through individually calibrated $75$ m$\Omega$ nominal series paths. Use 0 and 7.5 mV. Include paths, switching and source variation in the actual bound. In test $b=0,\ldots,5$, drive bus high iff bit $b$ of the zero-based rail ID is one. Lower all other inputs to the zero bus. The second end floats except for any challenge link. Measure real total source power at the buses.
+ 
+One normalized power unit is $\Delta^2/R_*=0.75$ W. Trip above 22.5 $\mu$W. Require total power error $\le3.75\,\mu$W and healthy leakage $\le18.75\,\mu$W. A guaranteed path budget of $16{,}500R_*=1.2375\,\Omega$ includes two series paths, both access arms and the link. The nominal link test uses $0.750\,\Omega$ including its leads. Verify the bound on the complete fixture. A failure of bias regulation, range, settling, or an eligibility gate invalidates the scan.
+ 
+\eb{Phase K.} After successful guards, use rail order 0 through 63, positive then negative. That is six guard patterns and 128 signed through slots for a sequential fixture. The mathematical minimum with prebounded offset is six guards and 64 through slots. At 50 dB, accept integer bands $[2002,2387]$, $[3111,3652]$, $[4219,4917]$, $[5327,6183]$ in order 0, A, B, AB. Output a code only under the closed family. In open screening report compatibility or rejection.
+\sub{Blind challenge plan}
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}p{6.4cm}p{8.1cm}@{}}
+\toprule Construct & Required or diagnostic behavior\\\midrule
+16 copies per code using the placement file & Recover all 64 codes under the qualified closed model. Conceal the placement file from the scorer until lock.\\
+AB on one rail, single-fault dictionary & Reject. Repeat with two distinct A rails and an affected-rail cap of one.\\
+Link second-end force pins 0 and 63 & Trip under the path gate. Repeat with the link removed. Measure fixture leakage separately.\\
+430 in the center slot instead of A & A compatibility is possible. No depth verdict is warranted on this specimen.\\
+430 in both A and B slots & B compatibility is possible. This challenges the prescribed severity-to-depth mapping.\\
+Outside-range, open probe, bad seating & Require invalid or guard indication whenever its corresponding gate fails.\\\bottomrule
+\end{tabular*}
+\end{center}
+\note{Run each modification separately against documented serial numbers. Two simultaneous physical changes can evade the scalar model. Passing a blind test cannot exclude future aliases.}
+\head{17\quad / \quad MATERIALS}{How a real joint enters the error bound}
+\eb{Joined alloy.} Use minimum metal resistivity for the lower axial trial and keep its potential constant across each joint. For the upper trial send unit current uniformly through the good columns of a joint of area $S$ and missing fraction $p$. Its cost is at most $7.90/[S(1-p)]\,\mu\Omega$ for $S$ in mm$^2$. Use page 3's flux construction on \emph{each} side in a $d=1$ mm collar. The squared norm of the excess density is $p/[S(1-p)]$. With maximum local metal resistivity and larger side $b$, each collar therefore costs at most an extra metal length
+\[
+ \ell=\frac p{1-p}\left(\frac d3+\frac{b^2}{\pi^2 d}\right).
+\]
+The collars are disjoint. Charging outer bonds to the spacers and splitting inner bonds equally gives trial limits from $-3.912\%$ to $+4.706\%$ across the pieces. For the measured copper caps replace $\lambda_1$ on page 5 by $(1.0025/\pi)\coth(\pi\,0.995/1.0025)<0.321$. With the $2\%$ grade allowance and absolute area floor, the basic constants in (3) still suffice. See \texttt{materials/budgets.py} for the rational bounds.
+\sub{One active pillar in conducting silicon}
+Use $a=2\,\mu$m, length $48\,\mu$m, pitch $20\,\mu$m, $\rho_W=54$ n$\Omega$ m, $R_*=27$ m$\Omega$, copper ends, $k=3.132$. Dimensions are motivated by [1], material scales by [2]. The square column and coded excess resistances are design assumptions. Require an exterior collar of conductivity at most 100 S/m free of terminals and metal interconnect. Other electrodes float independently.
+ 
+Extend the upper trial flux by zero. Center the lower axial trial $v$ at zero mean. Outside the square extend it by $(1-r/2)_+v$ where $r$ is maximum-norm distance in units of $a$. Integrating shells with area derivative $4+8r$ gives a lower-end penalty
+\[
+ P\le100\rho_W\left(\tfrac{16}3\int |v'|^2+6\int |v|^2\right)<0.387.
+\]
+Use slopes bounded by 1.05 times each target, including both inserts. Monotonicity bounds every pairwise difference, hence the variance. Subtract $0.387$ in (3). This excludes driven neighbors and nearby routing metal.
+\sub{Printed-film extension}
+Take width 1 mm, thickness $25\,\mu$m, length 24 mm. In units of base sheet resistance the smaller end area cancels the larger squared flux integral. The first transverse frequency stays $\pi$. Thus (3) applies with the same fractional footprints. Example sheet targets are 7, 21, 84 and 147 m$\Omega$ per square for cap, base, A and B. Only the first is tied to a catalog example [9]. The other formulations and narrow-edge fan-out require development.
+\head{18\quad / \quad REJECTION}{Where a physical threshold is possible}
+\sub{A persistent link between sidewalls}
+Consider two nominal-size square rails with real resistivity everywhere $\le7.35$ and no voids. A side attachment fits on one axial unit of wall beyond the first cap and occupies area at least $3/32$. Include attachment and spreading costs outside the rails in the bridge budget. Require the force contact to obey $|z|^2/\Rea z\le100$ or be a shunt. No active neighbor may supply hidden power.
+ 
+Run a uniform axial flow from the first cap and turn it in the attachment cube with $J=(x,0,1-z)$ in local coordinates. This field has zero divergence, unit inflow at $z=0$, unit outflow at $x=1$ and energy $2/3$. Correct the two nonuniform end densities by the construction on page 3, rotated on the wall. On each cube bound the energy of the sum by twice each energy. The extra cost for doubling the base flows is less than two units. This gives the following conservative access cost for either arm,
+\[
+ 7.35\left[24+4\left(\frac49\right)\frac{29}{3}+2\right]
+   +100\frac{32}{3}<1385<2250 .
+\]
+Thus two 1000-unit feed paths and a 10000-unit dissipative link give the 16500 limit on page 9. This path proof survives extra passive connections. With only a single series path of two complex arms of modulus at most 2250, an alternative proof follows from $\Rea(12000+w)^{-1}\ge1/16500$ for $|w|\le4500$.
+\sub{A defect outside the entire code range}
+For the alloy family consider any body with the same cap construction, $H_0\ge70$ and $A_0\le100$. The self bound still holds. Apply (4) using $l=70-3.584/k$ and $u=100+2.912/k$. At 40 dB the smallest permitted observation exceeds 66.51, while the largest legal tick represents 62.25. Every such event rejects or fails an instrument gate. To exclude just the nominal class at 50 dB, the weaker condition $H_0\ge26.3$ with $A_0\le100$ suffices. The smallest reading then exceeds 23.98 against a nominal maximum of 23.87. Such a defect may still mimic a different code. These tests apply without naming a cause.
+\sub{Why a universal magnitude threshold fails}
+Reflection $y\mapsto1-y$ fixes every electrode with a symmetric landing. Reflect an arbitrarily resistive half-width inclusion. The entire CEM response remains identical for \emph{all} drives while the affected side changes. A second example adds a conductor of arbitrary positive conductance between two interior nodes at equal potential throughout the protocol. Its current is zero, leaving the original solution unchanged. Symmetric duplicate paths supply such nodes. Even perfect external data cannot tell these worlds apart.
+\call{Use \texttt{COMPATIBLE\_ONLY} whenever model membership has no independent support. Rejecting a code family and certifying that every other possible failure is absent are different tasks.}
+\head{19\quad / \quad VALIDATION}{What the independent solvers found}
+The decoder uses inequalities alone. No training data, inverse mesh, fitted offsets or simulated response table enter its bands. The forward solvers use material fields and terminal circuits. The results below test the implementation. Mesh differences and repeated noise signs do not create independent physical specimens.
+\sub{Through readings}
+The rail solver uses cell-centered finite volumes with harmonic conductances and half-cell contact terms. Cosine elimination retains all transverse modes. With $n=16,32,64,128$ it represents $24n^3$ cells, up to 50,331,648 for 20 cases. A monolithic sparse check at 12,288 cells agreed within $6\cdot10^{-10}$ absolute. The largest paired model change from 64 to 128 was below $6.73\cdot10^{-5}$ relative.
+ 
+There are 1,280 model settings and 60 controls before refinements. Tests include mixed partial landings, process corners, 1000-fold contact spans, phases between $-60^\circ$ and zero, and $r=10^5$. Add a real-directed gain error of $0.001$ times signal magnitude, relative error on the result and 0.095 units, all aligned in either sign, then round. Across 40, 45, 50, 55 and 60 dB all $2820\times10$ modeled readings uniquely matched. All 7,050 AB trials rejected with AB removed. The observed $k=1$ success at 40 dB has no uniform guarantee.
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrl@{}}
+\toprule 50 dB control & Readings & Rejected & Remaining matches\\\midrule
+Cancel $(1.5,1,0.5)$ &30 &0 &30 nominal\\
+Move A to center $(1,4,1)$ &30&0&30 A\\
+Two equal losses $(4,1,4)$&30&0&30 B\\
+Partial central obstruction &30&3&27 nominal\\
+Off-grid A or severe center &60&60&None\\
+AB in single mode &30&30&None\\\bottomrule
+\end{tabular*}
+\end{center}
+Direct volume solves for explicit joints, silicon and thin films added 320 successful signed checks. A separate P1 solver used up to 589,824 tetrahedra, consistent triangle contact integrals and new asymmetric masks. All 160 signed checks matched. The largest loaded change on refinement was below $7.62\cdot10^{-5}$ relative. For the separate terminal bridge experiment, all 11,300 strong links tripped even with adverse meter error. Minimum normalized real conductance exceeded $6.0980\cdot10^{-5}$. A $10^8$ link fits the $10^{-7}$ leakage uncertainty.
+\sub{Laminate}
+A separate two-phase solver reached 8.192 million scalar volumes. A direct sparse check caught a modal sign error. After correction, two small cases agreed within $2.3\cdot10^{-15}$ relative. The 49 solutions gave 490 signed replays. All 120 intact readings and 120 small or paired defects were compatible. All 250 selected severe cases were outside. At $1\,\mu$A simulated incremental amplitude the replay includes a 2 mV compliance gate, finite input and 20-bit conversion. No live cells were tested.
+\input{neck.inc}
+\head{22\quad / \quad VERIFICATION}{What the machine checked}
+\eb{Lean 4.19.0.} The supplied log checks 74 named results in eleven modules, including seven examples. It reports dependencies drawn only from \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. There are no admitted proofs. The executable classifier and completeness arguments can also be checked without Mathlib.
+ 
+\eb{Verified implications.} Given the weak energy identities, real trial fields and defect bounds, the complex Hilbert-space calculation gives diagonal disks. Polarization supplies a transfer disk. The receiver lemmas cover finite loading, gain, additive error, nearest rounding and integer endpoints. The theorem \texttt{measured\_sound} connects the basic witnesses to the classifier. The sharpened lower trial is a separate algebraic argument. The theorem \texttt{complex\_bottleneck\_flag} proves the loading and threshold implication on page 21 given the field and receiver inequalities. The finite decoder proves consistency, uniqueness, ambiguity and rejection for an affected-rail cap. Further results give a guard inequality, equality witness, binary address count, common-record impossibility and continuous scalar first contact.
+ 
+\eb{Remaining obligations.} The continuum PDE identities, exponential depth proof, material data, numerical constants and battery-specific analysis are external. The development does not verify the Python implementation, finite-volume or finite-element equations, fabrication, actual contact state or instrument behavior. Some assumptions cannot be inferred from the four pins. The conditional conclusion has no force if a silently unmodeled mechanism is admitted.
+\call{\textbf{Reproduce.} In a copy of the extracted kit, run \texttt{python -B demo.py} for the array and alias controls. Run \texttt{python -B verify\_kit.py} for data and arithmetic checks. Follow \texttt{formal/README.md} for the separate Lean rebuild.}
+\sub{Sources and limits of attribution}
+{\small
+[1] \href{https://www.osti.gov/servlets/purl/1141369}{Sandia, SAND2009-1200C, \emph{Front End of Line Integration of High Spatial Density Electrically Isolated Metallized Through Silicon Vias}}. Process dimensions, Fig.~5.\par
+[2] Aurubis, Kanthal, Deutsche Nickel, Trinox, Indium Corporation, Goodfellow and UniversityWafer. Individual data sheets and process notes are linked in \texttt{materials/README.md}.\par
+[3] \href{https://www.nist.gov/publications/accelerated-stress-test-assessment-through-silicon-vias-using-rf-signals}{NIST, \emph{Accelerated Stress Test Assessment of Through Silicon Vias Using RF Signals}}. Prior work on dedicated via test structures. No priority or patent clearance is claimed.\par
+[4] Chen et al., \emph{J. Electrochem. Soc.} (2020), \doi{10.1149/1945-7111/ab9050}.\par
+[5] Tranter et al., \emph{J. Electrochem. Soc.} (2020), \doi{10.1149/1945-7111/aba44b}.\par
+[6] \href{https://www.battery-measurement-hioki.com/wp-content/uploads/2021/07/RM2610_technote_en.pdf}{Hioki RM2610 technical note}. Chemistry differences are listed in \texttt{battery/README.md}.\par
+[7,8] Keithley \href{https://www.tek.com/en/sitewide-content/datasheets/m/o/d/model-2450-touchscreen-source-measure-unit-smu-instrument}{2450} and \href{https://download.tek.com/document/SPEC-2182AE-July2015.pdf}{2182A} specifications. [9] Henkel \href{https://next.henkel-adhesives.com/in/en/products/industrial-coatings/central-pdp.html/loctite-eci-1010-e-c/SAP_IB-109970.html}{LOCTITE ECI 1010 E\&C}, ink data.\par}
+\end{document}

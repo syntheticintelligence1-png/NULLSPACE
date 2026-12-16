@@ -1,0 +1,39 @@
+\topline{17\quad / \quad UNKNOWN CONTACT AREA}{A quarter of the face is enough}
+\eb{Extension to Theorem 4.} The pad may occupy an unknown subset of its assigned top face of area at least $1/4$. It may change between drives. All other parts of that face are insulating. More generally the normalized surface density $w$ pulled back to the unit face may have $\int w=1$ and $\int(w-1)^2\le3$. For an area fraction $a$, $w=\mathbf1_E/a$ gives $\|w-1\|^2=1/a-1$. Keep the padwise constant contact law, the same current budgets and the same connector model.
+\sub{Spend the error only where the flux changes}
+Write $s=1.001/0.75$, $\kappa=12{,}000{,}000$, $E=R(i,i)$. The current vector is supported on the top nodes. With $P$ extracting those nodes,
+\[
+ \|i\|^2\le\|P\mathcal L P^T\|\, E\le 308s E.
+\]
+The first inequality applies the norm of $P\mathcal L^{1/2}$ to $\mathcal L^{1/2}\phi$. Each top row has vertical conductance at most $300s$ plus at most $4s$ horizontal conductance counted twice. This sharpens (9) to $454s E/\kappa$ before changing the pads.
+ 
+Apply the page 5 correction in the full depth of each top junction, with $f=i_e(w-1)$. Its total squared norm is at most $(1/3+1/\pi^2)3\|i\|^2$. The original vertical component is constant across each horizontal section, so its cross term vanishes. Only the horizontal part remains. Its original squared norm in these junctions is bounded by the sum of the squared currents on top horizontal edges, at most $sE$. The added horizontal field has squared norm at most $3\|i\|^2/\pi^2$. Cauchy--Schwarz and $\pi^2>9$ give
+\[
+ N(i,i)\le \frac{sE}{\kappa}
+ \left(454+\frac49\cdot3\cdot308+21\right)
+ < 9.851\cdot10^{-5} E,
+\]
+since $2\sqrt{308/3}<21$. The trial potential stays constant throughout each junction, so no term of $L$ changes. This fits (10) and leaves the decoder unchanged.\en
+\sub{Shifted-pad stress test}
+A further 291 volume solves used randomly placed quarter faces, three-quarter L shapes and mixtures with full faces. All states remained unique at 50 and 60 dB for both directions of noise. The maximum measured energy-normalized discrepancy was $3.664\cdot10^{-7}$. The result allows arbitrary position \emph{within} a junction. A pad bridging two junctions or contacting a connector violates the construction.
+\newpage
+\topline{18\quad / \quad MINIMUM DRIVE COUNT}{Four drives at 50 dB. Three at 60 dB.}
+\call{\textbf{Theorem 5.} In the specified continuous convex enclosure, three distinct drives are necessary and sufficient for uniform state identification at 60 dB, and four at 50 dB. The library is the 24 adjacent unit drives on the top grid. The sufficiency proofs also apply to the continuum stack, including the quarter-face extension.}
+Number the top pads from 0 to 15 by $x+4y$. Each ordered pair gives the source and sink. All other top pads remain passive. This reduces drive count while retaining all 16 pads. The noise contract is recomputed on just the recorded coordinates.
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrr@{}}
+\toprule
+Target & Pairs & Outputs & Sufficient SNR\\\midrule
+60 dB & $(1,2),\ (8,9),\ (10,11)$ &42&50.771 dB\\
+50 dB & $(2,6),\ (4,5),\ (9,13),\ (10,11)$ &56&48.983 dB\\\bottomrule
+\end{tabular*}
+\end{center}
+\sub{Exhaustive lower bound, constructive upper bound}
+Restrict the four center vectors and their error radii to the selected channels. Recompute $S_k$ after restriction. For each of the $24+276+2{,}024=2{,}324$ nonempty subsets of size at most three, the archive gives a rival pair and eight nonnegative integer mixture weights. The positive-part calculation on page 15 proves overlap at relative radii no larger than $0$, $0.000983108$ and $0.002907370$ for one, two and three drives respectively. Two drives therefore fail at $0.001$, and three fail at $1/\sqrt{100000}$.
+ 
+Conversely the two displayed schedules have strictly separating integer strips for all 4,656 pairs through $0.002893940$ and $0.003555472$, respectively. Exact primal and dual checks give first contact of the continuous enclosures at approximately $0.002893964702$ and $0.003555493786$. The first schedule maximizes this radius over all subsets of size at most three. The archive checks the other subsets by direct upper witnesses, including possible ties.\en
+ 
+The four-drive threshold can exceed the 24-drive threshold in relative error units. The total admissible error scales with the norm of the retained signal. Under a fixed absolute noise budget, retaining more readings and allowing them to be ignored cannot hurt.
+\sub{Online experiment}
+For each schedule, 291 full-face and 291 shifted-face simulations were tested with two error directions, giving 1,164 tests per schedule. Every test recovered the exact state. For the four-drive design at 50 dB, median filtering and verdict time was 0.23--0.26 ms and measured maximum below 2.38 ms. Lower bounds here concern the continuous enclosures, without ruling out more informative readouts or tighter physical models.
+\newpage

@@ -1,0 +1,6 @@
+All unordered pairs of unit template directions, same 21-drive design.
+Floating-point check, with direct subtraction for near ties.
+Symmetry can give multiple witnesses for a minimum.
+ n   edges   pairs tested    minimum chord      one witness (x,y,z,axis)
+15    9450     44646525      1.1808987625e-03     ( 2, 7,13,x)    ( 1, 7,14,x)
+16   11520     66349440      1.4575828285e-03     ( 2,14,14,x)    ( 1,15,15,x)

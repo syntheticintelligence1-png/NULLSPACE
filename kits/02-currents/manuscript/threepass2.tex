@@ -1,0 +1,181 @@
+\section{The same lower bound with three passive disks}
+\label{sec:threepass}
+
+The conclusion and hypotheses of Section~\ref{sec:dualfloor}
+remain valid if the adaptive drives can each leave up to
+\emph{three} electrodes passive. In particular the gain with
+four passive disks requires an increase in the number of passive
+sites over this class. We give the extra argument for exactly
+three. Write $s\ge h$, $b=h^3/s$, $\lambda=\alpha h/s$, as in
+Section~\ref{sec:dualfloor}. We retain its fixed lower bound
+$\nu$ for all nonzero normalized currents.
+
+\paragraph{A generic minor condition.}
+In addition to \eqref{eq:dualnonzero} choose the pilot proof's
+interior ball $\theta_0$ so that every minor of the matrix
+$H_{jk}$ in that equation with two rows $i,j$ and two columns
+$k,l$, all four indices distinct, is nonzero. To see that such
+a minor is a nontrivial analytic function, shrink the ball at
+fixed center $x$ and write $H^0_{ik}=9\alpha/(2\pi|c_i-c_k|^5)$
+for the free value. If the free minor vanishes, take the coefficient
+of radius cubed in the minor, using Section~\ref{sec:ballkernel}.
+With $v_i(x)=\nabla_x\Delta_{\parallel,X}N(c_i,x)$ in the notation
+of Section~\ref{sec:one-drive}, the singular part near $c_k$ is a
+nonzero common factor times
+\[
+        (H^0_{jl}v_i(x)-H^0_{il}v_j(x))\cdot v_k(x),
+\]
+with the other terms bounded there. The first factor in parentheses
+has nonzero limit. Otherwise the two horizontal vectors at $c_k$
+point the same way and the ratio of their norms is
+\[
+  (|c_j-c_k|/|c_i-c_k|)^4
+      =H^0_{il}/H^0_{jl}=H^0_{ik}/H^0_{jk}
+      =(|c_j-c_k|/|c_i-c_k|)^5 .
+\]
+This would imply $c_i=c_j$. Along a ray from $c_k$ almost parallel
+to the plane in the direction of this nonzero limit, the product
+diverges by homogeneity of $v_k$ of degree $-4$ and its nonzero
+horizontal value in that direction on the unit circle. Thus the
+minor cannot vanish identically. The same finite open dense
+selection as before applies.
+
+\paragraph{A two-dimensional Jacobian.}
+Relabel the passive sites $1,2,3$, let $A$ be the active set and
+let $C$ have rows $(e_1-e_3)^\top,(e_2-e_3)^\top$. Put
+$w_j=Ce_j$ for $j\le3$. Each two of these vectors are independent.
+For a unit drive $d$ write $Y(t)=C Z_{\theta_0}(st)d$.
+On $[1,2]^M$ its passive derivative columns have the form
+\begin{align}
+ \partial_{t_j}Y &= J_j+O_{C^1}(h b^2),\notag\\
+ J_j &= a_j(t_j)+b^2 x_\lambda'(t_j)w_j
+                \sum_{k\in A} d_k H_{jk} x_\lambda(t_k),
+ \qquad x_\lambda(t)=\frac\alpha2
+                    \int_D\xi_1^2(A_tu)(\xi)\,d\xi .
+ \label{eq:threecols}
+\end{align}
+Here $A_t,u$ are as in Section~\ref{sec:driftdown}.
+Indeed use the expansion of $L$ proving \eqref{eq:dualmixed}
+for each component. The single-block term gives
+\[
+  -s^{-1}\partial_{t_j}
+        \big[(B_j C^\top)^* A_{t_j} B_j d\big],
+\]
+with $B_j$ the block row in Section~\ref{sec:anydrive}.
+In the two-block term the only pairings of leading radial parts
+are between a passive and an active site, giving the displayed
+mixed term. Every other pairing costs $O(h^7/s^2)$ or less by
+the same moment cancellations. The resolvent remainder is
+$O(h^8/s^3)$. These estimates persist through two derivatives
+in $t$ by the resolvent identity and preservation of radial
+functions by derivatives of $A_t$.
+
+We take $a_j$ to be the single-block expression with the following
+truncations. For $h\le s\le1$ expand $B_j$ through degree six
+in $h$, costing $O(h^7/s)\le O(hb^2)$. For $s\ge1$ instead expand
+$A_t$ through degree three in $\lambda$ at zero. Its remainder
+and first two $t$ derivatives are $O(\lambda^4)$ and preserve
+parity. The pairing of the order-one radial term with the
+$h^2$ linear term vanishes, while $d_j=0$ excludes a radial
+term of order one from $B_j d$. Thus the cost is
+$O(h^3\lambda^4/s)\le O(hb^2)$.
+In either case the entries of $J$ and their two-column determinants
+are linear combinations, with arbitrary scalar coefficients, of
+fixed finite lists of functions of $t$ analytic in $\lambda$
+as $C^1$ functions. This follows from the finite Taylor polynomials,
+the analytic disk resolvent and taking products.
+
+\paragraph{Size of a minor.}
+Take suprema on $K=[5/4,7/4]^M$, and define
+\[
+   L_*=b^2+\max_j\|a_j\|_\infty,\qquad
+   D_*=\max_{i\ne j}\|\det(J_i,J_j)\|_\infty .
+\]
+Then $\|J\|_\infty\le C_0 L_*$ and
+\begin{equation}
+                       D_*\ge c_0 b^2 L_* .
+ \label{eq:threeminor}
+\end{equation}
+For fixed passive levels the determinant is a polynomial of
+degree at most two in the independent $x_\lambda(t_k)$, $k\in A$.
+Their common range on the interval is bounded and has length
+bounded below uniformly for $0\le\lambda\le\alpha$, as shown
+for \eqref{eq:dualmixed}. Hence each polynomial coefficient is
+bounded by a constant times $D_*$, by interpolation. We can
+likewise choose a passive level with $|x_\lambda'|$ uniformly
+bounded below. Use such levels at $i,j$. For any active $k$,
+the coefficient of $x_\lambda(t_k)^2$ then gives
+$D_*\ge c b^4$ by \eqref{eq:dualnonzero} and independence of
+$w_i,w_j$.
+
+Now leave $t_i$ arbitrary. The coefficient of $x_\lambda(t_k)$
+divided by $b^2 d_k$ is
+\[
+ H_{jk}x_\lambda'(t_j)\det(a_i,w_j)
+   + H_{ik}x_\lambda'(t_i)\det(w_i,a_j).
+\]
+There are at least two active sites by balance. Using any two
+and the nonzero minor condition bounds both unknown products
+by $C D_*/b^2$. Choose $t_j$ with derivative bounded below.
+Doing this for both $j\ne i$ controls $\|a_i(t_i)\|$ by
+$C D_*/b^2$ since the other two $w_j$ are independent. This
+proves \eqref{eq:threeminor}.
+
+\paragraph{Uniform neighborhood of invertibility.}
+For each of our finite lists, the $C^1(K)$ norm of a linear
+combination is bounded by a uniform constant times its supremum
+on $K$, even where the list loses rank. Here is the elementary
+one-parameter argument. Near any $\lambda_0$ discard identically
+zero germs, pick a remaining function and divide out its finite
+order of vanishing in $\lambda-\lambda_0$ in $C^1(K)$. Choose a
+point of $K$ at which the resulting function is nonzero at
+$\lambda_0$. Eliminate the values of all other functions at
+this point by analytic multiples of the chosen function.
+Repeat on the remaining list. Each new function vanishes at
+all earlier points. The resulting evaluation matrix is triangular
+with nonzero diagonal at $\lambda_0$, so the new coefficients are
+bounded by the supremum norm near $\lambda_0$. The original list
+is in the span even at $\lambda_0$, since division by a vanishing
+power only enlarged the span there. A finite cover proves the
+norm estimate.
+
+Consequently the minor attaining $D_*$ has derivative bounded by
+$C D_*$ on $K$. At a maximizing point and within a fixed distance
+inside $K$ its magnitude remains at least $D_*/2$. We can place a
+closed ball of uniform positive radius there, moving the center
+inward if necessary. By \eqref{eq:threecols} the actual minor
+differs by at most $C h b^2 L_*$. Thus, for small $h$, the actual
+two-column Jacobian has inverse norm at most $C/b^2$ throughout
+this ball. Freeze all other levels at its center $t^0$.
+
+There is a continuous choice of these two passive levels attaining
+each $y$ in the closed disk $|y-Y(t^0)|\le c b^2$. In fact lift
+the segment from $Y(t^0)$ to $y$ starting at $t^0$ by the ordinary
+differential equation with velocity equal to the inverse
+two-column Jacobian times $y-Y(t^0)$. Its speed is bounded by
+$C c$, so it stays in the ball for a unit of time for small $c$.
+Smoothness for fixed $h,s$ gives existence and continuous dependence.
+Write $t(y)$ for the resulting levels.
+
+\paragraph{Matching the full transcript.}
+Take as target all readings at $\theta_0,t^0$. For any translation
+$|\theta_1-\theta_0|\le c' b^2$, use the active adjustment in
+Section~\ref{sec:dualfloor}, relative to passive site 3, starting
+at $t(y)$ and matching the target active readings at $\theta_1$.
+The same contraction applies since any passive change costs
+$O(b)$ in the regular voltages and all active currents have
+magnitude at least $\nu$. It gives continuous adjusted active
+levels within $C(h^2/s)b$ of their initial values. The adjusted
+passive reading $Y_1(y)$ at $\theta_1$ therefore satisfies
+\[
+             |Y_1(y)-y|\le C(c'+h)b^2
+\]
+by \eqref{eq:dualcontact} and the bounded regular body derivative.
+Choose $c'$ and then $h$ small enough that this is at most $cb^2$.
+Brouwer's fixed point theorem applied to
+$y\mapsto Y(t^0)+y-Y_1(y)$ on the closed disk yields the exact
+target also on the passive sites. All constants are uniform by
+finiteness of the index choices. The pilot subsequence argument,
+induction and reduction of $s<h$ to $s=h$ in
+Section~\ref{sec:dualfloor} now apply without further change.
+\hfill$\square$

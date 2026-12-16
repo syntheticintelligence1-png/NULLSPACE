@@ -1,0 +1,284 @@
+{
+  "core_ohm": [
+    50.61338101761427,
+    50.628403260180036
+  ],
+  "bulk_ohm": [
+    45.79305901593672,
+    55.95770886651478
+  ],
+  "collector_shift_ohm": 0.0004271484511145028,
+  "collector_vertical_ohm": 8.160526315789474e-09,
+  "healthy": [
+    47.05887138570116,
+    57.85813602312642
+  ],
+  "n": 24,
+  "critical": [
+    {
+      "area": "1/5",
+      "damage_lower": 52.03810726609983,
+      "rho": -0.0538692550340068,
+      "dB": null
+    },
+    {
+      "area": "1/10",
+      "damage_lower": 58.215819276520016,
+      "rho": 0.0022199920105107755,
+      "dB": 53.07297177042261
+    },
+    {
+      "area": "1/12",
+      "damage_lower": 60.67262035349637,
+      "rho": 0.022901096840594496,
+      "dB": 32.80287433537676
+    },
+    {
+      "area": "1/16",
+      "damage_lower": 65.56195780545424,
+      "rho": 0.06160926917531636,
+      "dB": 24.207078857733443
+    },
+    {
+      "area": "1/20",
+      "damage_lower": 70.41920772696449,
+      "rho": 0.09714164122477194,
+      "dB": 20.251891266417413
+    },
+    {
+      "area": "1/32",
+      "damage_lower": 84.80156025653788,
+      "rho": 0.1881640360483363,
+      "dB": 14.50926760099044
+    }
+  ],
+  "threshold_40": [
+    58.48671738335768,
+    64.8563382273997
+  ],
+  "threshold_50": [
+    58.091141307367565,
+    65.3045853329156
+  ],
+  "threshold_60": [
+    57.965994159149545,
+    65.44639584764879
+  ],
+  "common_transfer": {
+    "damage_area_upper": 0.08,
+    "Tlo": 52.13252672071204,
+    "Thi": 56.68475563206033,
+    "unscaled_driving_bound": 57.486891390636956,
+    "common": 54.5
+  },
+  "patterns": {
+    "R0_ohm_m2": 0.004705972568260339,
+    "lateral_factor": 1.934100868603532e-05,
+    "patterns": [
+      {
+        "type": "stripe",
+        "width_mm": 2.0,
+        "taper_um": 520,
+        "lower": 55.948597259789864
+      },
+      {
+        "type": "stripe",
+        "width_mm": 2.2,
+        "taper_um": 520,
+        "lower": 57.26760840889191
+      },
+      {
+        "type": "stripe",
+        "width_mm": 2.4,
+        "taper_um": 520,
+        "lower": 58.650312634545244
+      },
+      {
+        "type": "stripe",
+        "width_mm": 2.5,
+        "taper_um": 520,
+        "lower": 59.36700897610154
+      },
+      {
+        "type": "stripe",
+        "width_mm": 2.6,
+        "taper_um": 520,
+        "lower": 60.10143754652849
+      },
+      {
+        "type": "stripe",
+        "width_mm": 2.7,
+        "taper_um": 520,
+        "lower": 60.85426467497257
+      },
+      {
+        "type": "stripe",
+        "width_mm": 2.8,
+        "taper_um": 520,
+        "lower": 61.62619049918561
+      },
+      {
+        "type": "stripe",
+        "width_mm": 3.0,
+        "taper_um": 520,
+        "lower": 63.23032102934635
+      },
+      {
+        "type": "stripe",
+        "width_mm": 3.3,
+        "taper_um": 520,
+        "lower": 65.79945995195783
+      },
+      {
+        "type": "stripe",
+        "width_mm": 3.5,
+        "taper_um": 520,
+        "lower": 67.63143330591532
+      },
+      {
+        "type": "stripe",
+        "width_mm": 4.0,
+        "taper_um": 520,
+        "lower": 72.69104527692144
+      },
+      {
+        "type": "stripe",
+        "width_mm": 4.5,
+        "taper_um": 520,
+        "lower": 78.56889533791373
+      },
+      {
+        "type": "stripe",
+        "width_mm": 5.0,
+        "taper_um": 520,
+        "lower": 85.48093271703502
+      },
+      {
+        "type": "stripe",
+        "width_mm": 5.5,
+        "taper_um": 520,
+        "lower": 93.72642770250273
+      },
+      {
+        "type": "stripe",
+        "width_mm": 6.0,
+        "taper_um": 520,
+        "lower": 103.73244706763158
+      },
+      {
+        "type": "stripe",
+        "width_mm": 6.5,
+        "taper_um": 520,
+        "lower": 116.13022260998615
+      },
+      {
+        "type": "stripe",
+        "width_mm": 7.0,
+        "taper_um": 520,
+        "lower": 131.89371673807156
+      },
+      {
+        "type": "square",
+        "width_mm": 2.0,
+        "taper_um": 550,
+        "lower": 47.8418613195904
+      },
+      {
+        "type": "square",
+        "width_mm": 2.2,
+        "taper_um": 550,
+        "lower": 48.10329985243689
+      },
+      {
+        "type": "square",
+        "width_mm": 2.4,
+        "taper_um": 540,
+        "lower": 48.40624375964366
+      },
+      {
+        "type": "square",
+        "width_mm": 2.5,
+        "taper_um": 540,
+        "lower": 48.573730654582974
+      },
+      {
+        "type": "square",
+        "width_mm": 2.6,
+        "taper_um": 540,
+        "lower": 48.752163141145815
+      },
+      {
+        "type": "square",
+        "width_mm": 2.7,
+        "taper_um": 540,
+        "lower": 48.9417701599622
+      },
+      {
+        "type": "square",
+        "width_mm": 2.8,
+        "taper_um": 540,
+        "lower": 49.14279769910022
+      },
+      {
+        "type": "square",
+        "width_mm": 3.0,
+        "taper_um": 540,
+        "lower": 49.58018860737117
+      },
+      {
+        "type": "square",
+        "width_mm": 3.3,
+        "taper_um": 540,
+        "lower": 50.3291577227042
+      },
+      {
+        "type": "square",
+        "width_mm": 3.5,
+        "taper_um": 540,
+        "lower": 50.894430122558354
+      },
+      {
+        "type": "square",
+        "width_mm": 4.0,
+        "taper_um": 530,
+        "lower": 52.563103552837994
+      },
+      {
+        "type": "square",
+        "width_mm": 4.5,
+        "taper_um": 530,
+        "lower": 54.65071840226131
+      },
+      {
+        "type": "square",
+        "width_mm": 5.0,
+        "taper_um": 530,
+        "lower": 57.24631389806777
+      },
+      {
+        "type": "square",
+        "width_mm": 5.5,
+        "taper_um": 530,
+        "lower": 60.47481282596111
+      },
+      {
+        "type": "square",
+        "width_mm": 6.0,
+        "taper_um": 530,
+        "lower": 64.5147554587741
+      },
+      {
+        "type": "square",
+        "width_mm": 6.5,
+        "taper_um": 530,
+        "lower": 69.62850097285275
+      },
+      {
+        "type": "square",
+        "width_mm": 7.0,
+        "taper_um": 530,
+        "lower": 76.2158808272952
+      }
+    ]
+  }
+}

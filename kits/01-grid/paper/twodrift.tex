@@ -1,0 +1,52 @@
+\subsection{Two raw channels reach the optimal order}
+\label{sec:twodrift}
+
+Under the assumptions of Theorem~\ref{thm:drift}, retain $LU/(4n)$
+and take just the two pickups
+\[
+ LP/(4n),\qquad LJ/(8n^3),\qquad J=V+2mQ .
+\]
+Both reject the allowed offsets. The second budget follows from
+$\|LJ\|_1\le (1+2m)4n^2\le8n^3$.
+
+\begin{corollary}\label{cor:twodrift}
+For $\lambda/c\ge t>0$ these two raw readings separate distinct
+locations by at least $t/(128n^4)$. For $n\ge32$, every pair of
+fixed transfers with unit $\ell^1$ budgets admits two distinct
+locations at distance less than $10^9t/n^4$, even if the two
+drives may differ. Thus the optimal order is $t/n^4$.
+\end{corollary}
+
+\begin{proof}
+Call the readings $s_1,s_J$. With the same $a$ as above,
+\[
+ 16n^2|s_1|=a,\qquad 32n^4s_J=aK_e,\qquad
+ K_e=A_e+4mB_e-2m^2 .
+\]
+This integer is injective since $|A_e|<2m$ and $B_e$ is integral.
+It satisfies $|K_e|\le 2n^2$, and $2n^2s_J/|s_1|$ recovers it.
+If both discrepancies are below the stated threshold then
+$|a-a'|<t/(8n^2)$ and $|aK_e-a'K_f|<t/4$. Therefore
+$a'|K_e-K_f|<t/2$, forcing equality.
+
+For the converse take zero offsets, $c=1/(10t)$ in both scenarios
+and losses in $[1/10,1]$. Then $\lambda/c\ge t$, and every
+voltage gap is exactly $10t$ times the unit-grid gap.
+The finite two-transfer upper bound $10^8/n^4$ for $n\ge32$
+therefore suffices. To see its constant, put $D=\lfloor n/4\rfloor$
+and use the $D^2$ vertical edges whose starting coordinates both
+belong to $[D,2D-1]$. Their drops for any unit functional have
+magnitude at most $300/n$ by the central block estimate
+(\code{Blind.block_bound}). The finite packing inequality
+(\code{Grid.packingUpper}) gives
+$(D^2-24)\delta\le20(300/n)^2$ for any positive separation
+$\delta$. Since $D\ge8$ and $n\le5D$, this implies
+$\delta<10^8/n^4$. The two finite bounds, including the common
+change in bulk conductance, are checked in \code{TwoDrift.lean}.
+\end{proof}
+
+A third channel can now serve either of two purposes. Keeping the
+three original pickups gives the stronger $n^{-3}$ precision order.
+Adding the equal-offset difference to the packed pair instead
+recovers $c$ and $\lambda$ by the previous corollary when its
+extra assumption holds.

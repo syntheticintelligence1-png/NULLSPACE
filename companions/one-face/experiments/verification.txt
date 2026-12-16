@@ -1,0 +1,28 @@
+Small graph checks, n = 8
+intact face map, max abs error              1.221e-15
+all 1344 oriented edge traces, max error     9.437e-16
+commutators tested, each case              2162
+unit anchor C_x(2X,3X)                      -1.443132072e-03
+core conductance 1.37, series contacts [0.08486, 11.12]
+edge (x,y,z,axis)  loss    raw C error    projected error    max projected signal
+(1, 1, 6, 0)       0.60      7.482e-18         7.232e-18              1.166e-07
+(1, 3, 0, 1)       1.00      9.360e-18         9.341e-18              7.881e-05
+(2, 5, 3, 2)       0.45      1.108e-17         7.291e-18              5.878e-07
+three hidden-corner cut maps, max difference 8.882e-16
+
+Horizontal resonant pair, accessible face z=0
+e_s=(1,1,n-2,x), e_l=(3,2,n-3,x), gains g_s=4/5 and g_l=1/5
+loss = g/(1+g R_e), where R_e is the unit-grid intact edge resistance.
+pair = max diagonal contrast, transfer = max arbitrary pair-pair contrast.
+   n     loss_s      loss_l        pair       transfer       n^10 pair    n^10 transfer
+   8  0.62615592  0.18739862   1.19614e-05   1.19614e-05    12843.46235     12843.46235
+  12  0.62621739  0.18741724   2.95362e-07   2.95758e-07    18288.03058     18312.55562
+  16  0.62622456  0.18741968   1.80622e-08   1.81098e-08    19859.65150     19911.92669
+  24  0.62622650  0.18742036   3.24734e-10   3.25882e-10    20589.20349     20662.02198
+  32  0.62622672  0.18742044   1.84254e-11   1.84966e-11    20745.15528     20825.34401
+  48  0.62622678  0.18742046   3.20719e-13   3.22037e-13    20822.67026     20908.29028
+  64  0.62622679  0.18742046   1.80784e-14   1.81557e-14    20843.02467     20932.10777
+  96  0.62622679  0.18742046   3.13694e-16   3.15052e-16    20855.37858     20945.66766
+ 128  0.62622679  0.18742046   1.76685e-17   1.77457e-17    20859.25506     20950.43658
+
+All numerical consistency checks passed.

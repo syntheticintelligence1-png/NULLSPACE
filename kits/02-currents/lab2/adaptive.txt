@@ -1,0 +1,23 @@
+Two disjoint pilot drives, one nominally corrected third drive with 18 active sites.
+Pilot inverse uses only passive-group differences with disk averaging and unknown sphere sign.
+Drift changes passive z6 and z13 only on drive 3. No voltage noise. Heterogeneity seed 511.
+Error = norm of raw six-coordinate pilot error. Drive gap = l1 distance from true oracle.
+Discrepancy = absolute U6-U13 change from passive contact drift, signal against homogeneous body.
+fixed contacts
+h            pilot_error    drive_gap    discrepancy   slopes (same ordering)      signal       nfev status
+0.07000000 2.64397e-01  2.17045e-02  1.24141e-08                                2.42923e-04    17  2
+0.03500000 3.56135e-02  1.71700e-03  1.14193e-10     2.8922   3.6600   6.7644   2.29448e-04    13  2
+0.01750000 2.94646e-03  1.16527e-04  1.59709e-12     3.5954   3.8811   6.1599   2.30524e-04    22  3
+0.00875000 2.81273e-04  7.81981e-06  2.19263e-14     3.3889   3.8974   6.1866   2.31108e-04    20  3
+0.00437500 2.96822e-05  7.97143e-07  3.11557e-16     3.2443   3.2942   6.1370   2.31278e-04    21  3
+0.00218750 3.36459e-06  1.15244e-07  4.59740e-18     3.1411   2.7901   6.0825   2.31322e-04    21  3
+0.00109375 3.98877e-07  1.56992e-08  6.96587e-20     3.0764   2.8759   6.0444   2.31333e-04    14  3
+contacts proportional to h
+h            pilot_error    drive_gap    discrepancy   slopes (same ordering)      signal       nfev status
+0.07000000 2.63674e-01  1.81792e-02  1.11618e-08                                2.39201e-04    17  2
+0.03500000 4.93815e-02  2.38715e-03  1.46542e-11     2.4167   2.9289   9.5730   2.30064e-04    17  2
+0.01750000 7.04690e-03  2.91576e-04  1.38383e-11     2.8089   3.0333   0.0827   2.30728e-04    25  3
+0.00875000 1.19964e-03  3.83132e-05  1.30189e-12     2.5544   2.9280   3.4100   2.31152e-04    26  3
+0.00437500 2.32869e-04  8.30884e-06  9.45740e-14     2.3650   2.2051   3.7830   2.31287e-04    22  3
+0.00218750 5.00098e-05  2.26677e-06  6.31651e-15     2.2192   1.8740   3.9042   2.31324e-04    20  3
+0.00109375 1.14877e-05  5.95139e-07  4.07343e-16     2.1221   1.9293   3.9548   2.31334e-04    17  3

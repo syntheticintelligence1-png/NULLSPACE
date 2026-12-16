@@ -1,0 +1,287 @@
+\headline{Two currents for three-dimensional\\impedance tomography}
+\textsf{\large\color{sea}Partial boundary data with unknown contact impedances}\par
+
+\blurb{\textbf{Main claim for review.} For a finite-dimensional family of
+moving, nested analytic interfaces in a half-space or a ball, two prescribed
+current patterns suffice for joint recovery of the body and all contact
+resistivities. The electrodes can lie in any fixed open boundary patch.
+They have sufficiently small positive area. Contacts can range independently
+from ideal shunts to arbitrarily large finite values, provided each stays
+fixed across the two patterns. No healthy reference scan is needed.}
+
+\subsection*{How many electrodes?}
+For $K$ separated spherical inclusions, each with unknown center, radius
+and conductivity ratio, also estimate the bulk resistivity. There are
+$5K+1$ body coordinates. Each electrode adds one more unknown contact.
+The counts below apply to the exact complete electrode model.
+\begin{center}
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Prior and unknowns & Drives & Local minimum & Global sufficient\\
+\midrule
+Known sites, radii bounded below & 2 & $5K+4$ & $10K+5$\\
+Known sites, small inclusions in a half-space & 2 & $5K+4$ & $8K+4$\\
+Small inclusions, all but two sites movable & 4 & $5K+7$ & $8K+7$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Local means a neighborhood of a fixed nominal configuration with $K$
+balls. Global allows any count from zero through $K$ on the stated
+compact priors. Movable sites stay in small neighborhoods of a specified
+layout. The global counts are upper bounds. The first row includes
+a spherical outer boundary with geodesic caps.
+
+\subsection*{Three ways the measurement can fail}
+\textbf{One current.} Even with a fixed bulk conductivity, contact
+changes can mask a whole neighborhood of single-ball motions exactly.
+
+\textbf{Drifting contacts.} If the contacts can change between drives,
+a positive uncertainty remains even without voltage noise. Disjoint
+drives attain the sharp order for prescribed patterns. Using the
+first readings to choose later currents can square that error scale.
+Four passive pads per adaptive drive permit a further gain.
+
+\textbf{Small or crowded inclusions.} The signal for center changes
+scales as the cube of the radius scale. Separating radius from contrast
+can cost two more powers. Crowding introduces a further sharp loss
+in a specified dilute regime. On a shrinking patch the five
+single-ball sensitivity powers on the axis are $2,3,3,4,4$
+(Section~\ref{sec:aperture}).
+
+\vfill
+{\small\color{fade}\textbf{Status.} AI-assisted mathematical research draft.
+Analytical proofs await independent review. The accompanying package
+checks selected algebra in Lean and includes reproducible synthetic
+experiments. No clinical validation, hardware tolerance or priority
+claim is implied.}
+\newpage
+
+\section{Experiment and main statements}
+\label{sec:main}
+Take $\Omega$ to be the upper half-space in $\mathbb R^3$ or the
+unit ball. The body has scalar conductivity $\sigma>0$, equal to
+$1/\alpha$ near the accessible boundary. Select any connected
+nonempty open patch there. Put $M$ disjoint circular electrodes of
+radius $h$ on the plane or geodesic caps of radius $h$ on the sphere,
+with centers in the patch. Use a sufficiently small $h$ that the
+entire electrode footprints are in the patch. For each balanced
+vector $I$ of applied totals the model is
+\[
+ \nabla\cdot(\sigma\nabla u)=0,\qquad
+ j=\sigma\partial_\nu u,\qquad
+ j=0\ \text{off the electrodes},\qquad
+ u+z_i j=U_i,\quad \int_{E_i} j=I_i\quad\text{on } E_i .
+\]
+Here $U_i$ is constant on its electrode and $z_i$ is area-specific
+contact resistivity. Electrode voltages are recorded up to one
+additive constant per pattern, including on the active electrodes.
+A zero contact imposes a constant potential on the electrode.
+Use decay at infinity in the half-space. The transfer map $Z$ from
+totals to voltages is symmetric on the balanced space by the energy
+identity. All inputs can be normalized to $\|I\|_1=1$.
+The noise metric is absolute voltage error with the reference fixed.
+An unbounded contact can require unbounded drive voltage. The model
+places no compliance ceiling on the current source.
+
+\paragraph{The prior.}
+The basic example consists of up to $K$ separated interior balls
+in a known domain. Each has center $x_j$, radius $R_j$ and
+conductivity $\kappa_j/\alpha$. The bulk and ratios are positive,
+unknown and bounded above and below, with $|\kappa_j-1|$ bounded
+away from zero. Assume a compact spatial envelope, positive lower
+bounds for radii and clearances, and identify permutations. The
+genuinely shrinking case is treated separately. More generally use
+the compact smooth $d$-parameter classes of
+Section~\ref{sec:layers}, including nested analytic layers, with
+nonzero jumps and nondegenerate parameter velocities. Distinct
+parameters must specify distinct bodies after any stated finite
+relabeling. Use a compatible distance $\rho$ locally comparable
+to chart distance, for example Euclidean matching distance
+for balls, giving different counts a fixed sufficiently large
+distance. The symbol $\mathbf d$ denotes isolated electrode self
+terms. The plain $d$ in parameter counts is the dimension of the body.
+
+\paragraph{Theorem 1. Two currents with fixed contacts.}
+Suppose $\alpha$ is an independent scale and at most $d-1$ coordinates
+describe the remaining geometry and relative conductivities. For
+$M\ge 2d+3$, almost every layout and pair of prescribed currents
+give, for some $h_0,c,C>0$ and every $0<h<h_0$,
+\begin{equation}
+ c\bigl(\rho(\theta,\theta')+\|\Delta\mathbf d\|\bigr)
+ \ \le\ \|\Delta Y\|\
+ \le C\bigl(\rho(\theta,\theta')+\|\Delta\mathbf d\|\bigr).
+ \label{eq:master}
+\end{equation}
+The two columns of $Y$ are the measured voltage differences from
+one reference. The comparison is between \emph{any} two states
+with independent choices of contact vectors in $[0,\infty)^M$.
+Within a state the vector is held fixed. The estimate also gives
+$\|\Delta z\|\le C h\|\Delta Y\|$. The constants depend on the prior,
+patch, layout and currents. The known-site result is uniform in
+the contacts and $h$. With no separate scale coordinate one can
+use $2d+4$ electrodes instead. Near a fixed nominal body, $d+3$
+electrodes suffice in either case.
+
+\paragraph{Why the local count is necessary.}
+Two independent patterns yield $2(M-1)$ reference values and obey
+one reciprocity relation $I_1^\top U_2=I_2^\top U_1$.
+Consequently at most $2M-3$ independent real values describe
+$d+M$ unknowns. On a full open chart of parameters with positive
+contacts the forward map is continuous. An injection into fewer
+dimensions contradicts invariance of domain, by padding the output
+with zeros. Thus $M\ge d+3$. Dependent currents only reduce the
+available information. For one drive even recovery of the body
+alone can fail, as shown in Section~\ref{sec:one-drive}.
+
+\paragraph{Proof of Theorem 1.}
+Sections~\ref{sec:disklift} and \ref{sec:curvelift} derive the finite
+electrode estimates, including a bound on differences of the error.
+Sections~\ref{sec:rankballs} and \ref{sec:layers} show that continuum
+differences and tangent directions have infinite rank, and establish
+the regular kernel bounds required in those estimates.
+Section~\ref{sec:sampling2} then gives the simultaneous lower bound
+modulo all diagonal shifts. Specifically, apply
+Section~\ref{sec:sampcompact} with the dimension bounds there.
+The argument uses countably many analytic surface charts and
+connectedness after deleting finitely many sites, valid on either
+boundary. This gives \eqref{eq:master} by \eqref{eq:sampexact} and
+its upper estimate. Equations~\eqref{eq:liftraw} and \eqref{eq:sphereraw}
+give the raw parameter bound. The strict increase of the isolated
+self terms in their own contacts completes identification.
+Section~\ref{sec:profile} gives the inverse procedure. \hfill$\square$
+
+\paragraph{Examples.}
+A single ball gives $d=6$ and the local minimum is nine electrodes.
+Two balls give $d=11$ and the local minimum is fourteen.
+In a unit ball with two concentric interior interfaces of unknown
+radii, three unknown regional conductivities and a movable spherical
+inclusion of unknown conductivity inside the core, $d=2+3+5=10$.
+Theorem 1 gives thirteen locally or twenty-three globally. This
+example assumes spherical layers and a positive clearance to the
+inclusion. It is a mathematical model for a layered body.
+
+\subsection{What changes when the assumptions change}
+
+\paragraph{Theorem 2. Static contacts and shrinking inclusions.}
+In the half-space, let $R_j=\delta r_j$ with $r_j$ bounded above and
+below and center separation fixed. Equation~\eqref{eq:master} holds
+with $M=8K+4$ and the weighted distance \eqref{eq:weight2}, uniformly
+for small $h,\delta$ independently. The same proof with only
+the span of $N,D_x,\partial_{x_i}D_x,Q_x$ at $K$ fixed nominal
+centers gives $5K+4$ locally, uniformly in both scales. Indeed the
+unit directions in this span have dimension $5K$ and every nonzero
+combination belongs to the class tested in
+Section~\ref{sec:sampfinite}. For the finite-rank case the lower
+dimensional strata there are still used. In shrinking neighborhoods
+of those centers the normalized limits of Section~\ref{sec:small}
+belong to the span, proving the local assertion by contradiction.
+See Sections~\ref{sec:small}, \ref{sec:algebraic} and
+\ref{sec:driftsmall} for rates, obstructions and global designs,
+and Section~\ref{sec:fit} for an algebraic fit with convergent
+corrections. For one ball on a shrinking patch of width $O(L)$,
+Section~\ref{sec:aperture} including \ref{sec:offset} give the five
+sensitivity scales. With nine disks and three currents the weakest
+is of order $\delta^5 L^3(L+|u|)$ for small lateral offset $u$.
+Two currents attain $\delta^5 L^4$ on the axis.
+
+\paragraph{Theorem 3. Drift in time.}
+In the half-space suppose $z_i^{(p)}\ge s\ge0$ and the difference
+between any two values at the same pad is at most $\omega$ times
+their maximum, $0\le\omega\le1$. Then the sharp worst-case
+noiseless ambiguity in the body coordinates is of order
+\[
+                     \omega\,\frac{h^3}{h+s}.
+\]
+The upper statement uses two disjointly supported drives and enough
+sites as in Section~\ref{sec:driftup}. The lower statement holds on
+any fixed finite layout for any fixed finite number of prescribed
+drives when the prior contains the open one-ball subfamily in
+Section~\ref{sec:driftdown}. Use that proof with contact scale
+$\max(s,h)$ to get the displayed order. For $\omega=0$ the upper
+bound gives exact recovery. The lower bound allows currents to
+depend on $h$ but excludes adaptation to incoming data.
+
+\paragraph{Theorem 4. Uncertain electrode positions.}
+In the shrinking model four prescribed currents identify all the
+unknowns when all but two electrode centers have independent small
+placement errors. Section~\ref{sec:pos} proves the sharp local
+count $5K+7$ using a six-site determinant and the singularities of
+the three-dimensional point kernel on the boundary plane.
+
+\paragraph{Theorem 5. Crowding.}
+With minimum center spacing $\eta$ and $K\ge2$, the worst weighted
+separation of the body signal loses a factor $\eta^{2K-1}$ in the
+dilute regime of Section~\ref{sec:crowded}. There the drives and disk
+size are chosen for the spacing, and inclusion radii are much smaller
+than $\eta$. The matching example concerns the joint weighted body
+distance. No sharp unweighted law for every coordinate or threshold
+for general conductivities follows.
+
+\paragraph{Theorem 6. Adaptive measurements.}
+In the half-space two pilot currents followed by $d$ currents
+chosen from their readings reduce the error bound to
+$C(\epsilon+\omega(h^3/(h+s))^2)$, for bounded $s$ and
+voltage error $\epsilon$. This uses enough known sites and the
+smooth body prior of Section~\ref{sec:adaptive}. For unrestricted
+drift the power is sharp for protocols with a fixed finite list of
+prescribed pilots followed by drives with at most three passive
+electrodes and nonzero normalized entries bounded away from zero
+(Sections~\ref{sec:dualfloor} and \ref{sec:threepass}).
+The lower bound requires a prior containing the movable one-ball family.
+The proof isolates how a contact change on a driven disk can
+alter the contact sensitivity of a passive disk.
+
+Using four passive disks on each of the $d$ adaptive drives,
+Section~\ref{sec:fourpass} improves the upper bound to
+$C(\epsilon+\omega h(h^3/(h+s))^2)$. The extra readings
+measure part of the contact error on the same drive.
+The best possible general adaptive rate remains open.
+Even without restrictions on the next current, exact identification can fail.
+Section~\ref{sec:anydrive} constructs a common reply rule compatible
+with a neighborhood of balls for all drive choices when contacts
+can be reset after the current is chosen.
+
+\subsection{Relation to existing results}
+The complete electrode model has a substantial mathematical and
+experimental literature. See
+\href{https://doi.org/10.1137/0152060}{Somersalo, Cheney and Isaacson
+(1992)} for the forward problem,
+\href{https://doi.org/10.1142/S0218202511005362}{Hanke, Harrach and
+Hyv\"onen (2011)} for a point-electrode limit for relative data, and
+\href{https://doi.org/10.3934/ipi.2012.6.399}{Dard\'e and coauthors
+(2012)} for estimating electrode information.
+\href{https://arxiv.org/abs/2412.15009}{J\"a\"askel\"ainen and
+coauthors} study projection away from contact and position
+Jacobians, including experiments. The method below isolates a
+nonlinear self term and controls the dependence of the remaining
+finite-area response on it, including at zero contact.
+
+Three recent preprints bear directly on the question.
+\href{https://arxiv.org/abs/2612.09272}{Harrach} uses infinite rank
+and localized potentials for a single continuum input.
+\href{https://arxiv.org/abs/2612.13517}{Alberti, Sanna and
+Santacesaria}, Section 1.4, identify rank bounds for differences
+of finite electrode maps as a route to current counts.
+Section~\ref{sec:sampknown} below gives one such bound for fixed
+contacts and collar, while the main proof counts exceptional
+currents together with the sites and all diagonal shifts.
+\href{https://arxiv.org/abs/2612.22476}{Alberti, Aroua, Felisi
+and Santacesaria} give quantitative counts tied to the full-data
+stability constant for a different electrode regime with known
+contacts and boundary coverage. Our bounds count sites on a fixed
+patch and leave the size of the inverse constant and admissible disk
+radius unevaluated.
+
+High-order expansions for small inclusions and the reconstruction
+of close inclusions are well established. See
+\href{https://doi.org/10.1137/S0036141001399234}{Ammari and Kang}
+and \href{https://doi.org/10.1137/S0036142903422752}{Ammari, Kang,
+Kim and Lim}. The exponent $2K-1$ also occurs in the recovery of
+near-colliding spikes from Fourier data, as in
+\href{https://arxiv.org/abs/1904.09186}{Batenkov, Goldman and Yomdin}.
+The question here is whether a finite set of electrode voltages
+retains that power after including a second material coefficient,
+nonlinear multiple scattering and unknown contacts.
+These comparisons provide context for review. They do not establish
+priority.

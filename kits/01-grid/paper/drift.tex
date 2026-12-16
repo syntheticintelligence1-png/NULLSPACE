@@ -1,0 +1,110 @@
+\section{Locating a fault without an intact voltage reading}
+\label{sec:drift}
+
+A printed grid can change its overall conductivity between fabrication
+and use. Three signed readings can remove that unknown scale and a
+class of boundary offsets simultaneously. They use a single distributed
+drive. This result concerns raw measurements, without subtracting a
+previous measurement on the intact grid.
+
+\begin{theorem}[Unknown common conductance and structured offsets]
+\label{thm:drift}
+Let $m=n-1$. All intact edges have the same unknown conductance $c>0$.
+One edge loses a fraction $\lambda\in(0,1]$ of that conductance.
+In integer coordinates define
+\[
+ U=x+y,\quad P=x-y,\quad V=x^2-y^2,\quad Q=2xy-m(x+y).
+\]
+Use the \emph{unit-grid} Laplacian $L$ to program the drive
+$LU/(4n)$ and three pickup vectors
+\[
+ LP/(4n),\qquad LV/(4n^2),\qquad LQ/(4n^2).
+\]
+All four vectors have boundary support, zero sum and $\ell^1$ norm
+at most one. Let $o$ be an unknown additive voltage offset on the
+boundary. For every $0\le i\le m$ assume
+\begin{equation}\label{eq:drift-offset}
+ o(m,i)=o(i,m),\qquad o(0,i)=o(i,0),\qquad
+ o(m,m-i)-o(0,m-i)=o(m,i)-o(0,i).
+\end{equation}
+Then the three pickup readings determine the edge exactly. For
+two distinct locations with independent $c,\lambda,o$ satisfying
+these conditions and $\lambda/c\ge t>0$, the raw vectors differ
+by at least $t/(64n^3)$ in maximum norm.
+\end{theorem}
+
+\begin{proof}
+Write $\mathcal E(F,z)=(LF)^\top z$. For a voltage trace $z$ put
+$X_i=z(m,i)-z(0,i)$ and $Y_i=z(i,m)-z(i,0)$. Direct differences give
+\begin{align*}
+ \mathcal E(U,z)&=\sum_i(X_i+Y_i),&
+ \mathcal E(P,z)&=\sum_i(X_i-Y_i),\\
+ \mathcal E(Q,z)&=\sum_i(2i-m)(X_i+Y_i),&
+ \mathcal E(V,z)&=\sum_i\big[(2m+1)(z(m,i)-z(i,m))
+                          + z(0,i)-z(i,0)\big].
+\end{align*}
+All sums run from zero to $m$. These formulas prove the stated
+budgets by summing absolute weights. In particular each of $P,V,Q$
+annihilates every trace satisfying \eqref{eq:drift-offset}, including
+$U$ itself. For $Q$ the terms indexed by $i$ and $m-i$ cancel.
+
+Let $R_e$ be the unit-grid resistance across edge $e$ and put
+$a=\lambda/[c(1-\lambda R_e)]$. Orient edges rightward or downward
+and take forward increments. The intact contribution to each pickup
+vanishes. The rank-one formula and $\nabla_e U=1$ give the three raw
+readings $s_1,s_2,s_3$ as
+\[
+ (16n^2|s_1|,\ 16n^3s_2,\ 16n^3s_3)
+    =a\,(1,A_e,2B_e-m).
+\]
+Here $(A_e,B_e)=(2x+1,y)$ on a horizontal edge starting at $(x,y)$
+and $(-(2y+1),x)$ on a vertical edge. Thus $ns_2/|s_1|$ and
+$ns_3/|s_1|$ give the two integer coordinates $A_e,2B_e-m$.
+The sign of the former determines orientation.
+
+If all three raw readings in two scenarios differ by less than
+$t/(64n^3)$, then $|a-a'|<t/(4n)$ and for each integer digit
+$k$ of the two locations, $|ak-a'k'|<t/4$. Since $|k|\le2n$,
+\[
+ a'|k-k'|\le |ak-a'k'|+|a-a'||k|<3t/4 .
+\]
+Now $a'\ge t$, so both digits agree.
+\end{proof}
+
+The result includes a common voltage offset and equal series contact
+resistances under prescribed currents. Indeed the latter contribute a
+multiple of the drive vector, which is invariant under swapping axes
+and changes sign under a half-turn. Unknown overall conductivity and
+loss enter the readings through one scalar $a$. They cannot be
+separately inferred from these three values. A positive lower bound on
+$\lambda/c$ is needed for a uniform absolute noise margin. Arbitrary
+contact imbalance, spatially varying conductance, and current-delivery
+errors are outside this guarantee.
+
+\begin{corollary}[A fourth pickup separates conductivity from loss]
+For $n\ge4$ additionally assume $o(2,0)=o(1,0)$. This holds for the
+equal-contact-resistance model because both vertices carry the same
+current. Let $s_4$ be the voltage at $(2,0)$ minus that at $(1,0)$
+under the same drive. Let $p_e$ solve
+$\mathcal E(p_e,v)=\nabla_e v$ for every $v$ on the unit grid,
+so $R_e=\nabla_e p_e$. Then, with $a=16n^2|s_1|$,
+\[
+ \frac1c=4n s_4-a\big[p_e(2,0)-p_e(1,0)\big],
+ \qquad
+ \lambda=\frac{ac}{1+acR_e}.
+\]
+\end{corollary}
+\begin{proof}
+Up to a constant the post-fault voltage before offsets equals
+$(U/c+a p_e)/(4n)$ by the rank-one identity. Taking the indicated
+difference gives the first formula, since the two offsets cancel
+and $U(2,0)-U(1,0)=1$. Solving the definition of $a$ gives the
+second. This is an exact recovery claim. The preceding separation
+bound concerns location only.
+\end{proof}
+
+The file \texttt{Drift.lean} proves the budget bounds, offset
+cancellation, existence of the scaled Kirchhoff state, signal identity
+and separation, as well as the fourth-pickup identity. It uses drive $LU$ internally and divides the readings
+by $4n$ as well as by the pickup normalization. Scaling an allowed
+offset by $4n$ preserves \eqref{eq:drift-offset}.

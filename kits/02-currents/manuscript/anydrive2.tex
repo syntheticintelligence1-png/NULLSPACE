@@ -1,0 +1,275 @@
+\section{A single ambiguity for all adaptive drives}
+\label{sec:anydrive}
+
+Suppose the contacts can change independently after each current
+is selected. Keep the fixed layout and the freely movable ball of
+Section~\ref{sec:one-drive}. There is an interior ball parameter
+$\theta_0$ with the following property. For every sufficiently small
+$h>0$ and every nonempty open contact box
+$\mathcal B\subset(0,\infty)^M$, there is a neighborhood $U$ of
+$\theta_0$ such that
+\begin{equation}
+ \forall d\in\mathbf1^\perp\quad
+ \exists z^0(d)\in\mathcal B\quad
+ \forall\theta\in U\quad \exists z^\theta(d)\in\mathcal B,
+ \qquad Z_{\theta_0}(z^0(d))d=Z_\theta(z^\theta(d))d .
+ \label{eq:alladaptive}
+\end{equation}
+Thus a single rule for replying to current queries is consistent
+with every body in $U$. This holds for any number of queries, even
+if later queries depend on the replies. The rule need not use the
+same contacts for two different currents. This freedom matters for
+the conclusion.
+
+\subsection{A contact derivative of full rank for every drive}
+
+Use the operators of Section~\ref{sec:one-drive}. Choose $\theta_0$
+such that for every $j\ne k$,
+\[
+ W_{jk}=\Delta_{\parallel,X}\Delta_{\parallel,Y}
+                   G_{\theta_0}(c_j,c_k)\ne0.
+\]
+Indeed each quantity is analytic in the ball parameters, and as
+the radius tends to zero at fixed center it tends to
+$9\alpha/(2\pi|c_j-c_k|^5)$ by the harmonic collar expansion.
+Analytic continuation on $0<R<x_3$ and finiteness of the list
+give the required choice in the prescribed open family.
+
+Write $\widetilde Z$ for the matrix inside the two projections
+in the formula for $Z$ in Section~\ref{sec:one-drive}. Its
+voltages use the decaying half-space normalization. We prove that
+for each $d\in\mathbf1^\perp$ with $\|d\|_2=1$, there is some
+$z\in\mathcal B$ where
+$\partial_z(\widetilde Z_{\theta_0}(z)d)$ has rank $M$.
+We suppress the body parameter in the proof. The Jacobian entries are
+\[
+    \frac{\delta_{pj}d_j}{\pi h^2}
+       +\langle (LB e_p)_j,(LBd)_j\rangle ,
+       \qquad 1\le p,j\le M .
+\]
+As $T$ is nonnegative by the energy identity, these are real
+analytic on the whole positive orthant. If the determinant vanished
+on the box it would vanish throughout that orthant.
+
+\paragraph{Reduction to one variable.}
+Fix $k$ with $|d_k|\ge M^{-1/2}$ and put $z_k=q$.
+Send all other $z_j$ to $+\infty$ at the same rate, first with
+$q>0$. Write $B_j$ for the $j$th block row of $B$, and put
+\[
+ A(q)=(qI+T_{kk})^{-1},\qquad
+ F_j(q)=B_j-T_{jk}A(q)B_k\qquad(j\ne k).
+\]
+The block equations for $LB$ give
+$(LB)_k\to A(q)B_k$ and $z_j(LB)_j\to F_j(q)$ for $j\ne k$.
+In fact the inverse on the other blocks is $O(1/z_j)$,
+so the Schur complement on block $k$ tends to $qI+T_{kk}$.
+Rescale each column with $d_j=0$ by $z_j^2$ before taking the
+limit. The limiting columns are
+\begin{align*}
+ C_k &= \frac{d_k e_k}{\pi h^2}
+        +\big(\langle A(q)B_ke_p,A(q)B_kd\rangle\big)_{p=1}^M,\\
+ C_j &= \frac{d_j e_j}{\pi h^2}
+                     &&(j\ne k,\ d_j\ne0),\\
+ C_j &= \big(\langle F_j(q)e_p,F_j(q)d\rangle\big)_{p=1}^M
+                     &&(d_j=0).
+\end{align*}
+Consequently their determinant would be zero for every $q>0$.
+
+The operator $T_{kk}$ is compact self-adjoint. Indeed its singular
+part is $\alpha h S$, where truncating the disk kernel at distance
+$\varepsilon$ gives a Hilbert--Schmidt operator with norm error
+$O(\varepsilon)$ by the kernel integral test. The regular part
+has smooth kernel. Thus $A(q)$ is meromorphic away from zero
+with possible poles at negatives of the nonzero eigenvalues.
+Extend every real inner product in the columns by complex
+\emph{bilinearity}, using transposes throughout. The determinant is
+holomorphic on $\mathbb C\setminus(-\operatorname{spec}T_{kk})$,
+a connected open set since the excluded set is compact and real.
+It would therefore vanish at every regular negative $q$ as well.
+We will contradict this using a point near a pole of the isolated
+disk. All physical contacts in \eqref{eq:alladaptive} are positive.
+
+\paragraph{Choice of a radial spectral component.}
+The compact operator $S$ on the zero-mean disk space is strictly
+positive in quadratic form on each nonzero vector. For instance,
+extend a vector by zero to the plane and use
+\[
+ |x-y|^{-1}=\pi^{-1/2}\int_0^\infty
+               a^{-1/2}\exp(-a|x-y|^2)\,da.
+\]
+Absolute integration follows from the kernel integral test applied
+to the absolute value of the vector, and the Gaussian form is
+strictly positive by its positive Fourier transform.
+For $v$ on the disk set $m_v=\int_D\xi_1^2 v(\xi)\,d\xi$.
+As $m_u\ne0$, the spectral theorem gives an eigenvalue $\sigma>0$
+of $S$ with spectral projection $P_\sigma$ such that
+\[
+             w=P_\sigma u,\qquad m_w\ne0 .
+\]
+The vector $w$ is radial since rotations commute with $P_\sigma$.
+The eigenvalue may have arbitrary multiplicity.
+
+Put $\epsilon=h^{7/2}$ and $q=-\alpha h\sigma+\epsilon$.
+The operator $A_0=(qI+\alpha h S)^{-1}$ equals
+$\epsilon^{-1}P_\sigma+O(h^{-1})$ by the spectral gap.
+In $T_{kk}=\alpha h S+J_{kk}$ we have
+$\|J_{kk}\|=O(h^4)$, with $J_{kk}v=O(h^5)\|v\|$ for radial $v$.
+This follows from the mixed bilinear kernel of the term of order
+$h^4$ in Section~\ref{sec:driftdown}. Since
+$\|A_0J_{kk}\|=O(h^{1/2})$, our $q$ is regular and
+$\|A(q)\|=O(\epsilon^{-1})$. More precisely,
+\begin{equation}
+ \epsilon A(q)B_kd=\alpha d_k w+O(h^{3/2}),\qquad
+ \epsilon A(q) B_k e_p=O(h^2)\quad(p\ne k).
+ \label{eq:radialpole}
+\end{equation}
+For the first estimate use $B_kd=\alpha d_k u+O(h^2)$ and
+$\epsilon A_0u=w+O(\epsilon/h)$. The latter vector is radial, so
+applying $A(q)J_{kk}$ to it costs $O(h^5/\epsilon)$.
+For the second use $B_k e_p=O(h^2)$ directly. The first estimate
+also holds for $d=e_k$.
+
+\paragraph{The passive columns.}
+For $j\ne k$, Taylor expansion of the smooth two-disk kernel gives
+\[
+ \|T_{jk}\|=O(h^4),\quad
+ \|T_{jk}w\|+\|T_{jk}^*u\|=O(h^5),\quad
+ \langle u,T_{jk}w\rangle
+     =\tfrac14 h^6 m_u m_w W_{jk}+O(h^7).
+\]
+In the last pairing both functions are radial of mean zero.
+Thus the first surviving Taylor term has degree two in each
+variable, with second moment matrices $m_u I$ and $m_w I$.
+The kernel itself carries the factor $h^2$.
+
+For $d_j=0$ it follows from \eqref{eq:radialpole} that
+\[
+ F_j(q)e_p=\alpha\delta_{jp}u+O(h^{3/2}),\qquad
+ F_j(q)d=O(h^{3/2}).
+\]
+Here the correction in the first formula is $O(h^2)$ when
+$p\ne k$. In the radial pairing one has the stronger expansion
+\begin{align*}
+ \langle u,F_j(q)d\rangle
+  &=\langle u,B_jd\rangle
+     -\frac{\alpha d_k}{\epsilon}\langle u,T_{jk}w\rangle
+                 +O(h^{5+3/2}/\epsilon)\\
+  &=-\tfrac14\alpha d_k h^{5/2}m_u m_w W_{jk}+O(h^3).
+\end{align*}
+Indeed the $h^2$ term of $B_jd$ is odd. We obtain
+\[
+ h^{-5/2}C_j=-\tfrac14\alpha^2d_k m_u m_w W_{jk}e_j
+                       +O(h^{1/2})\quad (d_j=0),\qquad
+ \epsilon^2 C_k=\alpha^2 d_k\|w\|^2e_k+o(1).
+\]
+All errors are uniform over unit drives with $|d_k|\ge M^{-1/2}$.
+Rescaling the other nonzero-current columns by $\pi h^2/d_j$
+gives exactly the corresponding coordinate vectors. The resulting
+matrix is a uniformly invertible diagonal matrix plus $o(1)$,
+for any choice of the passive set. This contradicts vanishing of
+the determinant and proves the full rank claim for all sufficiently
+small $h$.
+
+\paragraph{One neighborhood for all drives.}
+For fixed $h$ and box, choose a regular contact vector $z^0$ for
+each unit drive. The implicit function theorem applied to
+\[
+ \widetilde Z_{\theta}(z)d-
+              \widetilde Z_{\theta_0}(z^0)d=0
+\]
+gives a solution $z$ inside the box for all nearby bodies and
+nearby drives, using that same $z^0$. A finite cover of the unit
+drive sphere and the intersection of the corresponding body
+neighborhoods give $U$. Projection onto $\mathbf1^\perp$ and
+linearity in the drive prove \eqref{eq:alladaptive}, including
+the zero drive. One may fix the first applicable member of the
+finite cover to specify the reply rule.
+
+\subsection{A polynomial lower bound for arbitrary adaptive protocols}
+
+\paragraph{Corollary.}
+There are $c>0$ and a finite integer $N>0$ depending on the layout
+and body family such that, for $s\ge h$ and $0<\omega\le1$, the
+neighborhood in \eqref{eq:alladaptive} can include the ball
+\[
+       |\theta-\theta_0|\le c\min\{h,h/s,\omega\}^N
+\]
+with every contact in the interval
+$s(3/2-\omega/2,3/2+\omega/2)$. In particular the ambiguity
+in center position is at least $c' h^N$ at bounded $s$ and
+fixed positive $\omega$. This argument gives no sharp exponent.
+
+\paragraph{Proof.}
+Put $\lambda=\alpha h/s$, $t=\tfrac32\mathbf1+\omega v$ and
+$D_t=\operatorname{diag}(t)$, acting blockwise on the disk spaces
+when needed. The scaled unprojected voltages satisfy
+\begin{align*}
+ f_\theta(h,\lambda,\omega,d,v)
+  &=\frac{h^2}{s}\widetilde Z_\theta(st)d\\
+  &=\left[\frac{D_t}{\pi}
+        +\frac{\lambda}{\alpha}\, h Q^*\mathcal G Q
+        -\frac{\lambda^2}{\alpha^2}
+        B^*\left(D_t+\frac{\lambda}{\alpha}\frac{T}{h}\right)^{-1}
+             B\right]d.
+\end{align*}
+At $\theta_0$, the right side is real analytic on an open
+neighborhood of the compact range
+\[
+ 0\le h\le h_0,\quad 0\le\lambda\le\alpha,\quad
+ 0\le\omega\le1,\quad \|d\|=1,\quad \|v\|_\infty\le1/2 .
+\]
+Indeed, on the fixed unit disks the singular terms of
+$hQ^*\mathcal G Q,B,T/h$ are independent of $h$. Their smooth
+kernel terms contain the factor $h$ and the regular Green kernels
+at $c_i+h\xi,c_j+h\zeta$. The latter have locally convergent
+power series by the harmonic lifts, with uniform convergence on
+these disks after shrinking $h_0$. The resulting series converge
+also in operator norm. Inversion is analytic near each indicated
+point since $D_t\ge I$ and $T/h$ extends at zero to the
+nonnegative isolated disk operator. The formula and smooth kernel
+bounds also give uniform bounds on the first two derivatives in
+$(v,\theta)$ near $\theta_0$.
+
+Let $V=[-1/4,1/4]^M$ and form
+\[
+ D(\tau,\xi,\gamma,d)
+   =\int_V\big[\det\partial_v
+          f_{\theta_0}(\tau^2,\xi^2,\gamma^2,d,v)\big]^2\,dv .
+\]
+This is real analytic, by locally uniform complexification over
+the compact integration cube. Use coordinates for $d$ in
+$\mathbf1^\perp$. On a neighborhood of the compact parameter
+range $0\le\tau\le\sqrt{h_0}$, $0\le\xi\le\sqrt\alpha$,
+$0\le\gamma\le1$, $\|d\|=1$, every real zero of $D$ lies in
+$\{\tau\xi\gamma=0\}$. In fact for a nonzero product the
+integral is positive by the full rank claim in the open box
+obtained from the interior of $V$. Here we take $h_0$ strictly
+below the threshold of the claim, keep $d$ away from zero, and
+allow $\gamma^2$ slightly above one, still with positive contacts.
+
+Apply the classical \L{}ojasiewicz distance inequality for a
+real analytic function on a compact subset of its open domain
+(see T.~H.~Colding and W.~P.~Minicozzi II,
+\emph{Ann. of Math.}~182 (2015), p.~225, (0.3)).
+Distance to the real zero set is at least
+$\min\{\tau,\xi,\gamma\}$ on the compact range. Thus for some
+integer $n>0$, with $r=\min\{h,h/s,\omega\}$,
+\[
+       D\ge c_1 r^{2n}.
+\]
+For each unit drive some $v_0\in V$ therefore gives a Jacobian
+$J=\partial_v f_{\theta_0}(v_0)$ with
+$\|J^{-1}\|\le C r^{-n}$, since all entries are bounded.
+We suppress the other fixed arguments of $f$.
+
+On $\|v-v_0\|\le a r^n$, $|\theta-\theta_0|\le b r^{2n}$
+consider
+\[
+ v\longmapsto v-J^{-1}\big(f_\theta(v)-f_{\theta_0}(v_0)\big).
+\]
+Its derivative norm is at most $C'(a+b)$, and the displacement
+of $v_0$ is at most $C'b r^n$. Choose $a<1/4$ and then $b>0$
+small enough that the map is a contraction of this closed ball
+into itself. Its fixed point supplies the contact vector in
+\eqref{eq:alladaptive} with $N=2n$.
+\hfill$\square$

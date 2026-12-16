@@ -1,0 +1,16 @@
+320 loaded extension tests passed
+160 tetrahedral signed tests passed
+four windows 14 196.25310344827585 < 212 < 215.5904491644452
+four windows 15 207.65310344827586 < 212 < 228.15902771806117
+ideal series threshold 1 261/880 0.29659090909090907
+ideal series threshold 2 261/2272 0.11487676056338028
+ideal series threshold 3 261/4708 0.0554375531011045
+ideal series threshold 4 261/9232 0.028271230502599654
+loose guard arm bound 1384.0777777777778
+physical outside test 40 66.51379498690947 > 62.25
+outside nominal if H>= 27.2 at 40 dB 24.184699632386252 > 24.03
+physical outside test 50 67.20054191978885 > 61.83
+outside nominal if H>= 26.3 at 50 dB 23.981348765754614 > 23.87
+physical outside test 60 67.41771041311638 > 61.69
+outside nominal if H>= 26.3 at 60 dB 24.198517259082145 > 23.82
+checked 1364 logical patterns against enumeration

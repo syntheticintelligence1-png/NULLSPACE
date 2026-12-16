@@ -1,0 +1,287 @@
+\section{Two disjoint drives with changing contacts}
+\label{sec:driftup}
+
+Return to disks on the boundary plane of the half-space. Allow the
+contact vector $z^{(1)}$ in the first experiment to change to $z^{(2)}$
+in the second experiment, with the body fixed. Write
+\[
+  z_i^{(\ell)}\ge s\ge0,\qquad
+  |z_i^{(1)}-z_i^{(2)}|\le
+           \omega\max\{z_i^{(1)},z_i^{(2)}\},\qquad 0\le\omega\le1 .
+\]
+The choice $\omega=1$ imposes no relation between the contacts.
+The same convention applies separately to each candidate explanation
+of the data. This includes the absolute drift condition
+$|z_i^{(1)}-z_i^{(2)}|\le\omega s$.
+
+Partition the electrodes into groups $A,B$. Use one balanced drive
+on $A$ and another on $B$, each nonzero at every electrode of its
+own group and zero on the other group. Let $\mathbf d^{\rm act}$
+consist of the isolated self terms \eqref{eq:liftdef} at each
+electrode in the experiment in which it is driven. Let $\mathcal E$
+be the largest discrepancy between two candidate data sets in
+any voltage difference in either experiment. For the designs below,
+with the body distance $\rho$ of Section~\ref{sec:sampcompact},
+\begin{equation}
+ \rho+\|\Delta\mathbf d^{\rm act}\|_\infty
+       \le C\left(\mathcal E+\omega\,\frac{h^3}{h+s}\right).
+ \label{eq:driftup}
+\end{equation}
+Here $C$ and the upper threshold on $h$ are independent of the
+contacts, $s$ and $\omega$. If both candidates fit the same data
+to error $\eta$ in voltage differences, take $\mathcal E\le2\eta$.
+The estimate concerns the body and the contacts while driven.
+There is no estimate here for each contact while passive.
+
+\subsection{A rectangular sampling argument}
+
+Use $m+1$ centers $a_0,\ldots,a_m$ in $A$ and $n+1$ centers
+$b_0,\ldots,b_n$ in $B$. Let $P_A$ have columns $e_{a_i}-e_{a_0}$
+and $P_B$ have columns $e_{b_j}-e_{b_0}$ in the full electrode
+space. For a kernel $\mathcal K$ from
+Section~\ref{sec:sampling2}, the $m$-by-$n$ matrix
+$T=P_A^\top F_{\mathcal K}P_B$ samples
+\[
+ T(x,y)=\mathcal K(x,y)-\mathcal K(a_0,y)
+                  -\mathcal K(x,b_0)+\mathcal K(a_0,b_0)
+\]
+at $x=a_i$, $y=b_j$. The readings on the passive groups for drives
+$P_Au,P_Bv$ give $T^\top u,Tv$ in the point model. No diagonal
+values occur.
+
+If $\min(m,n)>D$, almost every layout and pair of these drives
+satisfy $(T^\top u,Tv)\ne(0,0)$ simultaneously for every kernel
+in the families of Section~\ref{sec:sampling2}. To prove this,
+suppose $T$ has rank $q$ and permute each group to put an invertible
+minor $C$ on the first $q$ rows $X$ and first $q$ columns $Y$.
+Then the residual
+\[
+       R(x,y)=T(x,y)-T(x,Y)C^{-1}T(X,y)
+\]
+vanishes at each of the $(m-q)(n-q)$ pairs of remaining sites.
+The second term is zero for $q=0$. If $R$ is nontrivial, either
+some remaining row gives a nonzero analytic section, imposing
+$n-q$ constraints on the remaining columns, or every remaining
+row is an identically zero section. In the latter case fix a point
+$y_*$ from a countable dense set, away from all selected sites,
+such that $R(\cdot,y_*)$ is nontrivial. This gives $m-q$
+constraints on the remaining rows. These counts use the regular
+hypersurface argument in Section~\ref{sec:sampling2}. When there is
+no remaining row or column use the trivial bound of zero.
+The two annihilation equations cost another $2q$ current coordinates
+by invertibility of the minor. Thus the dimension loss is at least
+$\min(m,n)+q>D$.
+
+If $R$ vanishes identically, then $\mathcal K$ has finite rank
+modulo additive terms. In \eqref{eq:finitefeature} the two sets of
+features centered at $a_0$ and $b_0$ each span $\mathbb R^r$ upon
+evaluation, by independence modulo constants. Hence $T(x,y)$ has
+rank $r$ as a kernel, even with finitely many sites excluded, by
+continuity across the diagonal. Therefore $q\ge r$ and the $2q$
+current constraints alone suffice since $2r>D_r$. This proves the
+assertion. The additional requirement of nonzero drive entries on
+each support excludes only finitely many hyperplanes.
+
+In particular $M=2D+4$ electrodes suffice, equally split. For a
+homogeneous $d$-parameter model of Section~\ref{sec:sampcompact}
+this gives $M=4d+2$ globally, and $M=2d+2$ near a fixed nominal
+body by the tangent sphere argument. These are sufficient counts.
+For the limiting fields \eqref{eq:samplingclass} the rank check
+in Section~\ref{sec:sampfinite} applies also here. We give a smaller
+design for them below.
+
+\paragraph{From passive readings to joint recovery.}
+For any design with the stated separation property and compact
+normalized differences as in Section~\ref{sec:sampcompact}, the
+passive point readings of the differences have norm at least $c\rho$.
+For arbitrary real shifts $t_i$, consider all voltage differences
+of $(\Delta F+\operatorname{diag}(t))I$ in each of the two drives
+$I$. Their maximum magnitude $V$ still satisfies $V\ge c\rho$.
+For each driven electrode subtract the voltage of one passive
+electrode in that experiment. The bounded normalized matrices give
+$|t_i I_i|\le V+C\rho$, so $\|t\|_\infty\le C'V$.
+The same argument works for compact limiting families at sufficiently
+small scales. With common contacts across the two experiments, the
+absorption of \eqref{eq:liftdiff} in Section~\ref{sec:sampcompact}
+now gives \eqref{eq:driftup} with no drift term. In this step the
+common vector can be entirely different between the two candidates.
+
+\subsection{The cost of changing a passive contact}
+
+In each candidate form a single virtual contact vector by keeping
+each contact at its value in the experiment in which that electrode
+is driven. For either current the diagonal term in \eqref{eq:liftabs}
+is unchanged by this replacement. We bound the effect on the
+remainder using a refinement of \eqref{eq:liftprofiles}. Put
+$c(\lambda)=1/e(\lambda)$ for the isolated unit disk. Uniformly
+for $0\le\lambda,\mu<\infty$,
+\begin{equation}
+ \|\rho_\lambda-\rho_\mu\|_{X^*}
+ +\|K_\lambda-K_\mu\|_{X\to X^*}
+       \le C|c(\lambda)-c(\mu)|.
+ \label{eq:driftprofiles}
+\end{equation}
+For $\lambda,\mu\le1$ this follows from \eqref{eq:liftprofiles}
+since $c$ is bounded below there. For $\lambda\ge1$ set
+$\xi=1/\lambda$ and $R_\xi=(1+\xi S)^{-1}$ on $L^2(D)$ with
+$S$ as in Section~\ref{sec:disklift}. Then
+\[
+ Q_\lambda=\xi R_\xi,\quad
+ \rho_\lambda=\frac{R_\xi1}{\langle 1,R_\xi1\rangle},\quad
+ K_\lambda=\xi\big(R_\xi-
+                 \langle1,R_\xi1\rangle\rho_\lambda\otimes\rho_\lambda\big).
+\]
+The resolvent identity, positivity and boundedness of $S$ give
+uniform Lipschitz bounds in $\xi\in[0,1]$ in the $L^2$ norms,
+hence in the indicated test norms. The denominator is at least
+$\pi/(1+\|S\|)$. Moreover
+\[
+  \frac{d}{d\xi}\big(\xi\langle1,R_\xi1\rangle\big)
+     =\langle1,R_\xi^2 1\rangle\ge \frac{\pi}{(1+\|S\|)^2}.
+\]
+Thus the bounds hold in $c$ as well. For a pair straddling one,
+split at one and use monotonicity of $c$.
+
+For a fixed body and varying contacts the proof of
+\eqref{eq:liftdiff} therefore gives
+\[
+    \|\Delta E\|\le C h^2\max_i
+       |c(\lambda_i)-c(\lambda_i')| .
+\]
+Indeed the interaction kernel is fixed. Its product with the
+difference of the zero-mass operators costs $O(h\max_i|\Delta c_i|)$
+after subtracting the center value. In the inverse this has the
+additional factor $h/\alpha$. In the profile averages the constants
+and linear terms have identical moments and the remaining
+$O(h^2)$ term pairs with the profile difference. This proves the
+bound, including shunts.
+
+For $\lambda\ge\mu$ and $\mu\ge(1-\omega)\lambda$, concavity and
+positivity of $e$ give $e(\mu)\ge(1-\omega)e(\lambda)$. Concavity
+follows from the infimum of affine functions in \eqref{eq:liftdef},
+using density at zero. Hence
+\[
+  0\le c(\mu)-c(\lambda)\le\omega c(\mu)
+               \le C\omega\,\frac{h}{h+s}
+       \quad\text{if }\mu\ge s/(\alpha h).
+\]
+The virtual replacement thus changes each voltage difference by
+at most $C\omega h^3/(h+s)$. Applying the common-contact estimate
+to the two virtual candidates proves \eqref{eq:driftup}. More
+precisely the drift term can be replaced by $h^2$ times the largest
+change of $c$ between the two experiments within either candidate.
+
+For reconstruction one may apply Section~\ref{sec:profile} directly
+to the observed columns as if the contacts were common. Indeed the
+virtual state above has exactly the driven self terms and differs
+from the observed data by at most
+$\eta+C\omega h^3/(h+s)$ including measurement noise.
+The common-contact inverse therefore applies with this enlarged
+error. Its diagonal map is injective for these drives since the
+voltage of each driven electrode can be differenced against a
+passive one.
+
+\subsection{A smaller disjoint design for the small-ball limits}
+\label{sec:driftsmall}
+
+For the limiting class \eqref{eq:samplingclass} with $K\ge1$,
+$M=8K+4$ suffices. The following choice uses four rational
+source sites and $8K$ additional sites, and works with
+\eqref{eq:driftup} when the normalized differences and lifts satisfy
+the small-scale hypotheses of Section~\ref{sec:sampcompact}.
+
+Choose distinct rational sites $a,b,c,d$ in the plane patch in
+that order on a line, equally spaced by $\ell>0$. Start with
+currents $e_a-e_b$ and $e_c-e_d$. Give group $A$ the first pair
+and group $B$ the second pair. Add $4K$ sites to each group with
+all $16K$ planar coordinate entries algebraically independent together
+over $\mathbb Q$, using the interval construction of
+Section~\ref{sec:algebraic} with $16K$ entries. Use disjoint open
+rectangles away from the four source points. Initially the new
+sites have zero current. We will use only those passive readings
+that remain passive when their own group's current is turned on.
+
+For a nonzero kernel $W$ in \eqref{eq:samplingclass} put
+\[
+ U(X)=W(X,a)-W(X,b),\qquad V(X)=W(X,c)-W(X,d).
+\]
+We prove that the tests below cannot all vanish simultaneously.
+\begin{align*}
+ &U(c)-U(d),\\
+ &U(X)-U(c) &&\text{at the new sites of } B,\\
+ &V(X)-V(a) &&\text{at the new sites of } A.
+\end{align*}
+Assume all vanish. The first test determines $\gamma$ from the
+remaining coefficients because the same test on $N$ is
+$-1/(6\pi\ell)$. Thus some other coefficient is nonzero. Divide by
+one such coefficient, allowing also a component of a translation
+vector. After multiplication of $W$ by $2\pi$ all kernel formulas
+on the plane are algebraic in coordinates and coefficients. The
+field of parameters, with $\gamma$ determined algebraically, has
+transcendence degree at most
+\[
+       3(m+p)+(m+5p)-1\le8K-1 .
+\]
+If neither $U$ nor $V$ vanishes identically, both are nonconstant
+by decay. Each of the $8K$ tests at new sites then forces a
+nontrivial polynomial relation on that site's two coordinates
+over the parameter field, by the minimal polynomial argument of
+Section~\ref{sec:algebraic}. The total transcendence degree is at
+most $8K-1+8K<16K$, which is impossible.
+
+\paragraph{When one source pair gives the zero field.}
+Suppose $U$ vanishes identically. The case of $V$ follows by
+interchanging pairs. The boundary poles force $\gamma=0$.
+Combine coincident centers as in Section~\ref{sec:sampfinite}.
+For a center $x$ let
+\[
+  g=\nabla_x\big(N(x,a)-N(x,b)\big),\qquad
+  H=\nabla_x^2\big(N(x,a)-N(x,b)\big).
+\]
+The vector $g$ is nonzero since $x-a,x-b$ are independent for
+$x$ off the plane. By the feature independence of
+Section~\ref{sec:sampfinite}, no pure dipole site can occur, and
+at every remaining site
+\begin{equation}
+    \mu g+Hv=0,\qquad
+    \operatorname{tf}\left(\tfrac12(vg^\top+gv^\top)\right)
+                        +(\nu/6)H=0,
+    \label{eq:driftmixed}
+\end{equation}
+where $\operatorname{tf}$ removes the scalar trace part.
+The map of $v$ in the second equation is injective, as can be
+seen in coordinates with $g$ on the third axis. Consequently
+$\nu\ne0$ at each site, and $v,\mu$ are determined algebraically
+by the center and $\nu$. The common factors $1/(2\pi)$ in $g,H$
+cancel in both equations.
+
+Let $P$ project orthogonally onto $g^\perp$. The second equation
+requires $PHP$ to be a scalar multiple of $P$. Put $r=|x-a|$,
+$t=|x-b|$. The vector
+$w=P(x-a)/r^3=P(x-b)/t^3$ is nonzero by independence of the two
+rays. Differentiating the point potentials gives
+\[
+       2\pi PHP=3(r-t)ww^\top-(r^{-3}-t^{-3})P .
+\]
+As $P$ has rank two, necessarily $r=t$. All centers therefore lie
+on the perpendicular bisector plane of $a,b$. The corresponding
+plane for $c,d$ is parallel and disjoint, so $V$ cannot vanish
+identically. There are at most $K$ sites, each specified by two
+coordinates on a rational plane and one coefficient $\nu$.
+After division by one such coefficient the parameter field has
+transcendence degree at most $3K-1$. The $4K$ new sites testing $V$
+alone give the contradiction $8K\le 3K-1+4K$. This proves the test
+assertion in all cases.
+
+\paragraph{Activating the other sites.}
+For a compact collection of nonzero normalized limits, the maximum
+absolute test has a positive minimum. Add to the first drive
+$\tau\sum_{X\in A\setminus\{a,b\}}(e_X-e_a)$ and to the second
+$\tau\sum_{X\in B\setminus\{c,d\}}(e_X-e_c)$. For any sufficiently
+small fixed $\tau>0$ the same passive readings retain a positive
+minimum by continuity, and every site now carries nonzero current
+in exactly one experiment. The compact limit argument and the
+virtual contact replacement prove \eqref{eq:driftup} for this
+design for all sufficiently small scales. The constant can depend
+on the chosen $\tau$. The proof does not provide a numerical
+threshold for it.

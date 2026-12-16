@@ -1,0 +1,18 @@
+.lake/
+_checked/
+*.olean
+*.ilean
+__pycache__/
+*.py[cod]
+.venv/
+.DS_Store
+Thumbs.db
+*.zip
+*.bundle
+*.aux
+*.synctex.gz
+.env
+
+# Hydrated by scripts/restore.py in a compact source checkout.
+/kits/03-pads/collision/dyadic.npz
+/kits/04-monitors/layout/rack_8x8.step

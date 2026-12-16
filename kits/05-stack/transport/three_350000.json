@@ -1,0 +1,21 @@
+{
+  "rows": 136,
+  "settings": 64,
+  "max_error": 8.964583748798384e-16,
+  "max_gmres": 0,
+  "max_power_ratio": 0.9999951338614844,
+  "max_qualified_rms": 0.1459863007271573,
+  "max_cells": 12845056,
+  "changes": {
+    "facial 64 to 128": {
+      "paired": 64,
+      "max": 0.0009004344332402968,
+      "median": 2.0368330310199987e-05
+    },
+    "facial 128 to 256": {
+      "paired": 8,
+      "max": 5.080679605775777e-06,
+      "median": 4.794097018543514e-06
+    }
+  }
+}

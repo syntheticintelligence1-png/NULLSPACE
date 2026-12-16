@@ -1,0 +1,9 @@
+Python syntax checked. CSV bookkeeping audit, no refitting.
+trials.csv  192 distinct fits  51 pass  141 fail
+pair_trials.csv  48 distinct fits  24 pass  24 fail
+generic.csv  48 distinct fits  19 pass  29 fail
+stress.csv  128 distinct fits  62 pass  66 fail
+mobile.csv  32 distinct fits  15 pass  17 fail
+twelve.csv  32 distinct fits  28 pass  4 fail
+All 480 rows agree with the recorded sphere estimates and thresholds.
+Position errors and condition-number ratios agree where reported.

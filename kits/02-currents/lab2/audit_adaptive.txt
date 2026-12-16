@@ -1,0 +1,6 @@
+Static adaptive CSV checks, no refitting.
+correction.csv  14 distinct rows. Max residual active 1.569e-11, passive 6.002e-16.
+mismatch.csv  28 distinct rows. Max residual active 1.57e-11, passive 6.696e-16.
+optimized.csv  72 distinct rows. Max residual active 3.411e-13, passive 2.914e-15.
+All 114 pilot and corrected error pairs agree with reported estimates.
+All rows list six distinct passive pairs and positive minimum active current.

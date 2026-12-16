@@ -1,0 +1,17 @@
+Numerical contact-circuit checks. Seed 29165519
+c log-uniform on [10^(-1/2),10^(1/2)], independent contact
+resistances log-uniform on [0.01,100], offsets uniform on [-0.25,0.25].
+Loss is 1 with probability 1/4, uniform on [0.1,1) otherwise.
+Each edge is tested once. All nuisance values are redrawn per edge.
+Errors are maxima. Scaled error is max output error / |nominal first output|.
+The location decoder never uses c. Loss uses measured c for n>=4, supplied c for n=3.
+ n edges  full min|first|  coord_err  rev_err    KCL_err    abs_err    scaled     c_rel_err  loss_err
+ 3    12     3 1.614e-03  3.195e-13  2.220e-16  7.105e-15  1.735e-15  4.251e-13   supplied  2.548e-14
+ 4    24     8 3.743e-04  1.537e-12  2.220e-16  1.421e-14  1.309e-15  4.321e-13  7.772e-15  7.305e-14
+ 7    84    19 7.057e-05  4.995e-12  2.220e-16  1.421e-14  1.214e-15  1.586e-12  4.019e-14  2.064e-13
+12   264    58 1.396e-05  5.208e-10  4.441e-16  2.842e-14  2.139e-15  1.477e-11  6.484e-14  2.372e-12
+20   760   205 2.871e-06  5.435e-09  2.220e-16  2.132e-14  2.671e-15  7.700e-11  2.607e-13  8.252e-12
+31  1860   461 3.787e-07  4.716e-08  2.220e-16  2.842e-14  3.141e-15  2.894e-10  4.619e-13  4.001e-11
+PASS: 3004 of 3004 locations, 754 full breaks.
+Independent c and loss recovery for n>=4: 2992 cases.
+Max continuous coordinate error in lattice steps: 4.71636e-08

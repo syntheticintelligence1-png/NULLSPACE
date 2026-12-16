@@ -1,0 +1,5 @@
+Weakest right singular direction per layout, chosen by smallest s_min across 8 earlier truths.
+Complex-step check acts on stationary flux bilinear form at MID. Extra resolution uses FINE.
+layout     case   MID s_min    complex rel err   FINE s_min   FINE cond
+certificate  2    5.22334e-07   2.16080e-07        5.24010e-07   1.12908e+08
+checker      0    1.55446e-08   4.87284e-06        1.60455e-08   2.99152e+09

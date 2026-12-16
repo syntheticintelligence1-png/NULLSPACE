@@ -1,0 +1,729 @@
+\section{A sharp weighted bound as centers approach}
+\label{sec:crowded}
+
+This extension gives a sufficient regime for shrinking center
+separation. The power $2K-1$ of the separation in the weighted inverse
+estimate has a matching obstruction for $K\ge2$ under the interior
+assumptions given below. The required rates at which the inclusion
+scale, weak currents and electrode radii decrease are sufficient
+conditions whose optimality is open. The argument uses the
+single-sphere expansion of Section~\ref{sec:ballkernel}, the algebraic
+independence construction of Section~\ref{sec:algebraic}, and the
+disk estimate of Section~\ref{sec:disklift}. We give the dependence
+on the shrinking separation separately.
+
+\subsection{Statement and choice of measurements}
+
+Keep the center region in a fixed compact subset of the upper
+half-space and keep the positive bounds on $\alpha,r_j,\kappa_j$
+and $|\kappa_j-1|$ from Section~\ref{sec:ballkernel}. The number of
+balls is at most a fixed $K\ge2$. For a prior allowing only one
+ball the fixed-separation result already applies. Within each body the distance
+between distinct centers is at least $\eta$, with $0<\eta\le1$.
+Across the two bodies there is no separation requirement. The true
+radii are $\delta r_j$.
+
+Use the three rational source sites $a,b,c$ and the rule of
+Section~\ref{sec:algebraic}, this time with $L=10K+1$ receivers
+$X_i$ and $1<t_i<2$. These $10K+4$ sites are chosen once,
+independently of $\eta$. With $e_v$ denoting the unit vector at a
+site, use the balanced currents
+\begin{align*}
+ I_1&=e_b-e_a+\tau\sum_{i=1}^L(e_{X_i}-e_a),\\
+ I_2&=e_c-e_a+\tau\sum_{i=1}^L t_i(e_{X_i}-e_a).
+\end{align*}
+The currents have bounded norm for $0<\tau\le1$. Measure all
+electrode voltage differences for each. Write $E_{\rm obs}$ for
+the largest absolute discrepancy of these readings between two
+configurations. Write $d$ for the isolated disk impedances in
+\eqref{eq:liftdef}. The electrodes have common radius $h$.
+
+For configurations with the same number of balls define
+\[
+ D_*=\max\left\{|\Delta\alpha|,
+ \min_\pi\max_j\left\{
+ \delta^3|x_j-x'_{\pi(j)}|,\quad
+ \delta^3|A_j-A'_{\pi(j)}|,\quad
+ \delta^5|B_j-B'_{\pi(j)}|\right\}\right\},
+\]
+using the coefficients of \eqref{eq:ballcoeff} and permutations $\pi$.
+An empty maximum inside the matching term is zero. For unequal
+counts set $D_*=\max\{|\Delta\alpha|,\delta^3\}$.
+
+\paragraph{Claim.}
+Let $q=2K-1$. There are constants $c_*,C>0$, independent of
+$\eta,\delta,\tau,h$ and all finite nonnegative contact resistivities,
+such that
+\begin{equation}
+  D_*+\tau\|\Delta d\|_\infty
+       \le C\eta^{-q} E_{\rm obs}
+  \label{eq:crowdedclaim}
+\end{equation}
+whenever
+\begin{equation}
+  0<\delta\le c_* \eta^q,\qquad
+  0<\tau\le c_* \eta^q,\qquad
+  0<h^3\le c_*\tau\eta^q .
+  \label{eq:crowdedregime}
+\end{equation}
+These constants can depend on the fixed prior, $K$, and the
+chosen sites and weights. In particular $\delta$ and $\tau$ may
+both be chosen proportional to $\eta^{2K-1}$, with $h$ proportional
+to $\eta^{2(2K-1)/3}$, using suitably small prefactors.
+The bound is for the exact model under ideal current control.
+The prior on depths and the number of inclusions remain fixed.
+
+\subsection{Finite moments of a pair of fields}
+
+Begin with any kernel of the following form, allowing coincident centers.
+\[
+ W=\gamma N+\sum_{j=1}^{n}
+       \left(a_jD_{p_j}+b_jQ_{p_j}\right),\qquad 0\le n\le2K .
+\]
+Here $p_j$ belongs to the fixed center region. The coefficients $a_j,b_j$
+are unrelated to the site names $a,b$. Put $s_1=b,s_2=c$ and
+$u_d(p)=|p-s_d|^{-1}-|p-a|^{-1}$ for $d=1,2$.
+For $X$ in the plane, $2\pi(W(X,s_d)-W(X,a))$ equals
+\begin{equation}
+ \gamma u_d(X)+\sum_j
+   \left(P_{dj}\cdot\nabla_{p_j}
+       +T_{dj}:\nabla_{p_j}^2\right)|X-p_j|^{-1},
+ \quad
+ P_{dj}=2a_j\nabla u_d(p_j),\qquad
+ T_{dj}=\tfrac13 b_j\nabla^2 u_d(p_j).
+ \label{eq:crowdedtrace}
+\end{equation}
+The second-order tensors are symmetric and trace-free. This identity
+uses the reflected kernel on the plane. Its right side also defines an
+auxiliary free-space field for $X$ off the plane.
+
+Use complex vectors $\zeta$ satisfying
+$\zeta\cdot\zeta=0$ with bilinear dot product. For each drive and
+$m\ge0$ form the polynomial
+\begin{equation}
+ J_{d,m}(\zeta)=
+ \sum_j\left\{(P_{dj}\cdot\zeta)(\zeta\cdot p_j)^m
+       +m(\zeta^\top T_{dj}\zeta)(\zeta\cdot p_j)^{m-1}\right\}.
+ \label{eq:crowdedmoment}
+\end{equation}
+Always omit the second summand at $m=0$. Reduce by the substitution
+$\zeta_3^2=-\zeta_1^2-\zeta_2^2$, so only the first power of
+$\zeta_3$ is needed. Let $\|J\|_{\rm co}$ be the largest absolute
+coefficient in this reduced representative. Define
+\[
+ \mathcal M(W)=\max\big\{|\gamma|,
+          \ \|J_{d,m}\|_{\rm co}:d=1,2,\ 0\le m<4K\big\}.
+\]
+It is enough to control a fixed-degree reduced polynomial on any open
+set of frames $\zeta=e+\mathrm i f$, with $e,f$ orthonormal in
+$\mathbb R^3$. Indeed vanishing there extends to all frames by real
+analyticity on the connected rotation group. Their positive multiples
+cover every nonzero complex null vector. Evaluation at both possible
+values of $\zeta_3$ then forces both reduced coefficients as
+polynomials in $\zeta_1,\zeta_2$ to vanish. Finite dimensionality
+gives norm equivalence on any such fixed open set.
+
+\paragraph{Uniform sampling estimate.}
+With the scalar test $P_W$ of \eqref{eq:samplingtest} there is a
+constant $C$ such that
+\begin{equation}
+ \mathcal M(W)\le C\max_i |P_W(X_i,t_i)|.
+ \label{eq:crowdednorming}
+\end{equation}
+The main issue is that $a_j,b_j$ can diverge after normalizing
+$\mathcal M(W)$ when centers approach. We give the limit argument
+in detail.
+
+\subsection{Compactifying colliding multipoles}
+
+Suppose \eqref{eq:crowdednorming} fails. Take a sequence with
+$\mathcal M(W)=1$ and tests tending to zero, passing to a fixed
+$n$ and to limits of all labeled centers. Group the indices into
+clusters $C$ with the same limiting location $y_C$. In each cluster
+of size $l$ take one moving representative center $y$ among its
+members. Let $J^C_{d,m}$ be \eqref{eq:crowdedmoment} restricted to
+$C$ with $p_j$ in the powers replaced by $p_j-y$. The coefficients
+$P_{dj},T_{dj}$ are unchanged.
+
+\paragraph{Bounded low moments of each cluster.}
+Choose an open set of frames whose closure separates the projections
+$\zeta\cdot y_C$ for different clusters. This is possible since
+a projection of a given nonzero real difference vanishes only
+when the frame normal is parallel to it. For a fixed drive and
+frame define a functional on one-variable polynomials by
+\[
+ \mathcal J(F)=\sum_j\big\{(P_{dj}\cdot\zeta) F(w_j)
+                 +(\zeta^\top T_{dj}\zeta)F'(w_j)\big\},
+ \qquad w_j=\zeta\cdot p_j .
+\]
+It is uniformly bounded on polynomials of degree below $2n$
+with bounded coefficients, by the global moment bound.
+For $m<2l$ choose $F$ of degree below $2n$ that is congruent
+to $(w-\zeta\cdot y)^m$ modulo
+$\prod_{j\in C}(w-w_j)^2$ and to zero modulo the product of
+the other factors. The two monic moduli remain coprime at the limit,
+even though roots within either factor may coalesce.
+Polynomial remainder maps in fixed monomial coordinates have
+entries continuous in the coefficients of their monic moduli.
+The simultaneous remainder map is invertible by coprimality,
+so the inverse is uniformly bounded on the chosen closed set of
+frames for all sufficiently large sequence indices. If the cluster
+is the whole set, only the first congruence is needed. Thus $F$
+has bounded coefficients and
+$\mathcal J(F)=J^C_{d,m}(\zeta)$. The preceding norm equivalence
+bounds all the reduced coefficients. We can take limits of these
+finitely many coefficients and $\gamma$ along a subsequence.
+
+\paragraph{The higher moments vanish with a geometric bound.}
+Write $r_C=\max_{j\in C}|p_j-y|$, tending to zero.
+For fixed frame the sequence of centered moments is killed by
+the polynomial in the forward shift
+\[
+     \prod_{j\in C}\big(\mathsf E-\zeta\cdot(p_j-y)\big)^2 .
+\]
+This follows by applying the shift to $w^m$ and its derivative with
+respect to $w$, including at $w=0$. The recurrence coefficient
+at lag $j$ is at most $\binom{2l}{j}r_C^j$ in magnitude since
+$|\zeta\cdot v|\le |v|$ for real $v$ and an orthonormal frame.
+Choose $H$ depending only on $K$ so that
+$(1+1/H)^{4K}-1<1$. For $Hr_C\le1$, induction gives
+\[
+ |J^C_{d,m}(\zeta)|\le C_0(Hr_C)^{m-2l+1}
+          \qquad(m\ge2l)
+\]
+uniformly in all frames. To start, bound the earlier terms by
+$C_0$, which also bounds them by the same formula with nonpositive
+exponent when $r_C>0$. At $r_C=0$ the higher terms are identically
+zero. In particular all fixed higher coefficients tend to zero.
+
+\paragraph{From moments to actual exterior fields.}
+For $R=|X-y|$ and $e=(X-y)/R$ let $f$ range over the unit
+circle orthogonal to $e$ with uniform probability measure. Write
+$\langle\cdot\rangle_e$ for that average and $\zeta=e+\mathrm i f$.
+For $|v|<R$ one has
+\[
+ |X-y-v|^{-1}
+   =\sum_{j\ge0}R^{-j-1}\langle(\zeta\cdot v)^j\rangle_e .
+\]
+Indeed summing the geometric series gives the average of
+$(R-e\cdot v-\mathrm i f\cdot v)^{-1}$. Integrating the real
+part by the tangent substitution and canceling the odd imaginary
+part gives $((R-e\cdot v)^2+|v|^2-(e\cdot v)^2)^{-1/2}$.
+Differentiate the normally convergent series in $v$, holding the
+expansion center fixed. The cluster contribution in
+\eqref{eq:crowdedtrace} is then
+\[
+    \sum_{m\ge0}(m+1)R^{-m-2}
+                   \langle J^C_{d,m}(\zeta)\rangle_e .
+\]
+The geometric bound gives uniform convergence to the finite
+limiting sum with $m<2l$ on compact sets away from the limiting
+center. This includes all receiver evaluations and the two
+regular reference evaluations. Each limiting term is harmonic
+off its center. For example it is a linear combination of
+derivatives of the fundamental solution by the displayed
+generating formula.
+
+The angular average in this finite sum is injective on reduced
+homogeneous polynomials of each degree $j$. To see this, test
+first the spanning powers $(\zeta\cdot v)^j$. The average is
+\[
+ \sum_{k=0}^{\lfloor j/2\rfloor}
+ \binom{j}{2k}(-1)^k\frac{\binom{2k}{k}}{4^k}
+  (e\cdot v)^{j-2k}\big(|v|^2-(e\cdot v)^2\big)^k.
+\]
+Homogenize in $e$ by replacing $|v|^2$ with
+$(e\cdot e)|v|^2$. On complex null $e$ the expression becomes
+a strictly positive constant depending only on $j$ times
+$(e\cdot v)^j$. By linearity this holds for every homogeneous
+polynomial, since pure powers span by polarization. A homogeneous
+average vanishing on the real unit sphere has zero homogenized
+polynomial. Restricting to complex null $e$ proves the assertion.
+The same formula shows that the limiting traces are algebraic
+functions of the plane coordinates over the field of the limiting
+coefficients and centers, with rational numerical constants.
+
+\paragraph{Nonvanishing of the limiting pair.}
+If both plane traces vanished identically off the source sites,
+the singularity at $b$ would force the limiting $\gamma$ to vanish.
+The remaining free-space fields are harmonic in the lower half-space,
+continuous up to the plane and decaying at infinity. Zero trace
+implies they vanish there by the maximum principle on expanding
+half-balls. By analytic continuation they vanish on the complement
+of the finite set of limiting centers in all of space. At each
+center distinct negative homogeneities cannot cancel the bounded
+contributions from the other centers. The angular injectivity just
+proved forces all limiting centered moments to vanish. But the
+global moments are sums of translated cluster moments. Explicitly
+the cluster's contribution at index $m$ is
+$\sum_{k=0}^m\binom{m}{k}(\zeta\cdot y)^{m-k}J^C_{d,k}(\zeta)$
+by the binomial formula and differentiation. All the normalized
+global coefficients would therefore tend to zero, contradicting
+$\mathcal M(W)=1$.
+
+\paragraph{Why the limit still obeys a finite parameter count.}
+The field generated over $\mathbb Q$ by the limiting center
+coordinates, centered moment coefficients of orders $m<2l$ in
+each cluster, and $\gamma$ has transcendence degree at most $5n$.
+Here is a direct justification of this assertion under limits.
+Pass to a subsequence with the same signed coefficient attaining
+$\mathcal M(W)=1$. Before normalization, the center coordinates
+and all the listed moment coefficients are algebraic functions
+of the $3n$ coordinates and $2n+1$ real coefficients, using only
+square roots of positive squared source distances and field
+operations. All the moments and $\gamma$ are homogeneous linear
+in those real coefficients. Normalize by dividing by the chosen
+signed coefficient. After fixing one nonzero raw coefficient as
+the projective chart, the normalized list is algebraic in at most
+$3n+2n$ variables, namely the coordinates and coefficient ratios.
+A single chart suffices along a subsequence.
+
+For any $5n+1$ entries of this list there is consequently a nonzero
+polynomial over $\mathbb Q$ in those entries which vanishes
+identically as a function of the chart variables. For clarity,
+one may work in the field of fractions of real analytic functions
+on the connected domain of positive-depth centers and arbitrary
+real ratios. The entries lie in an algebraic extension of the
+rational function field of $5n$ variables. Clearing the chosen
+normalization denominator in the identity makes it valid on
+that entire domain, hence on every selected tuple with nonzero
+denominator. The same polynomial relation holds after taking
+limits. This proves the transcendence-degree bound without
+assuming that individual unbounded coefficients converge.
+
+Now apply the zero-set argument of Section~\ref{sec:algebraic} to
+the limiting pair. Its two fields decay, are algebraic on the
+punctured plane and are not both zero. All $L$ scalar tests
+vanish by assumption. This would imply $3L\le 5n+2L$, impossible
+since $L=10K+1$ and $n\le2K$. This proves
+\eqref{eq:crowdednorming}.
+
+\subsection{Extracting a power of the separation}
+
+Take $W$ to be the difference of the two leading kernels, including
+the homogeneous parts. Thus $\gamma=\Delta\alpha$ and the coefficients
+for each body before taking the signed difference are
+\[
+       a_j=\alpha\delta^3 A_j,\qquad
+       b_j=\alpha\delta^5 B_j .
+\]
+We have $|a_j|\asymp\delta^3$ and $|b_j|\le C\delta^5$.
+We prove
+\begin{equation}
+              D_*\le C\eta^{-(2K-1)}\mathcal M(W).
+ \label{eq:hermitepower}
+\end{equation}
+In this subsection constants are independent of $\eta$ and
+sufficiently small $\delta$.
+
+\paragraph{Grouping and projection.}
+Pair centers from opposite bodies when they are at distance less
+than $\beta\eta$, with a small fixed $\beta<1/4$. This prescription
+is unambiguous by separation in each body. The remaining centers
+are singletons. For a chosen group of size $l=1$ or $2$, choose a
+representative $p$ in it. Every outsider $p_j$ is at distance
+at least $\beta\eta$ from $p$. For a pair this improves to
+$(1-\beta)\eta$. There is a whole ball of orthonormal frames of
+radius bounded below in terms of $K$ such that
+\[
+          |\zeta\cdot(p_j-p)|\ge \xi |p_j-p|
+                  \quad\text{for all outsiders},
+\]
+with $\xi>0$ depending only on $K$. Indeed the bad normals for
+each unit direction are two spherical caps of angular radius
+$\arcsin\xi$. First exclude the larger caps with $2\xi$ in place
+of $\xi$, choosing their total area smaller than the sphere.
+Continuity gives the asserted uniform neighborhood. Choose
+$\beta$ smaller than $\xi/8$. Then every point of the complex
+segment between projected group nodes is at least $c\eta$ from
+every projected outsider, both for a pair and for a singleton.
+Here and below a singleton's segment is its one projected point.
+
+\paragraph{First pass. Ordinary interpolation on both supports.}
+Write $M=\mathcal M(W)$. Omit the quadrupoles for this pass.
+The resulting moments differ by at most $C\delta^5$, since there
+are at most $2K$ of them with bounded centers and incident derivatives,
+and moment orders are bounded in terms of $K$.
+
+For either target $f(w)=1$ or $f(w)=w-\zeta\cdot p$, construct an
+ordinary polynomial $F$ of degree at most $n-1$ agreeing with $f$
+at the chosen group and zero at every outsider. Put
+$V(w)=\prod_{\rm outside}(w-w_j)$. Take $F$ to be $V$ times the
+constant or linear interpolant of $f/V$ at the group nodes. For two
+coincident nodes use the value and first derivative there. On the
+group segment $f/V$ and its first derivative are bounded by
+$C\eta^{-(n-l)}$ and $C\eta^{-(n-l+1)}$, respectively. The divided
+difference is an average of this derivative along the segment.
+For a singleton no derivative is needed. Thus all monomial
+coefficients are bounded by $C\eta^{-(n-1)}\le C\eta^{-q}$,
+regardless of the distance within a pair.
+
+Evaluate the dipole part of $\mathcal J$ at these two polynomials.
+The resulting bounds are
+\begin{align}
+ \left|\sum_{j\ {\rm in\ group}} P_{dj}\right|
+ &\le C\eta^{-q}(M+\delta^5),\notag\\
+ \left|\sum_{j\ {\rm in\ group}}
+       \operatorname{tf}\operatorname{sym}
+                 (P_{dj}\otimes (p_j-p))\right|
+ &\le C\eta^{-q}(M+\delta^5). \label{eq:twogroup}
+\end{align}
+Here $\operatorname{sym} A=(A+A^\top)/2$ and
+$\operatorname{tf}$ removes the trace from a symmetric matrix.
+In fact the tests first give the contractions with $\zeta$ and
+$\zeta\otimes\zeta$. Trace terms vanish, and a symmetric trace-free
+matrix with null quadratic form on the null cone must be zero by
+the degree-two reduction. The frame-ball norm equivalence therefore
+gives both inequalities. Its constant is uniform in the ball center
+by rotation invariance of the vector and tensor norms.
+
+For each drive, $g_d=\nabla u_d$ does not vanish in the center
+region, since the unit directions from $a,s_d$ to an interior
+point are independent. Also the map
+$v\mapsto\operatorname{tf}\operatorname{sym}(g_d\otimes v)$
+is injective, as is immediate in coordinates aligned with $g_d$.
+It has a uniform lower bound on unit vectors by compactness.
+Thus any singleton gives $\delta^3\le C\eta^{-q}(M+\delta^5)$.
+Since $\delta^2\eta^{-q}$ is small by \eqref{eq:crowdedregime},
+this implies $\delta^3\le C'\eta^{-q}M$, and hence
+\eqref{eq:hermitepower} even with arbitrary matching.
+
+Otherwise every center is paired. If there are no centers the
+claim is immediate. For each pair write $p,p'$ for its two centers,
+$a,b$ and $a',b'$ temporarily for their multipole coefficients
+before taking the difference, and let $v=p'-p$. The second
+inequality of \eqref{eq:twogroup} concerns only
+$-2a'\operatorname{tf}\operatorname{sym}(g_d(p')\otimes v)$.
+Using $|a'|\gtrsim\delta^3$, then the first inequality and
+smoothness of $g_d$, gives
+\[
+ |a-a'|+\delta^3|v|\le C\eta^{-q}(M+\delta^5).
+\]
+If $M\ge\delta^5$, this also controls $|b-b'|\le C\delta^5$
+at the desired scale. The lower bound on $\alpha$ and
+$|\Delta\alpha|\le M$ convert the coefficient bounds to
+\eqref{eq:hermitepower}. It remains to treat $M<\delta^5$.
+In this case we have the improved spatial estimate
+\begin{equation}
+       d_{\max}:=\max_{\rm pairs}|v|
+              \le C\delta^2\eta^{-q}. \label{eq:veryclose}
+\end{equation}
+
+\paragraph{Second pass. Two conditions per matched center.}
+Put
+\[
+ D_0=\max\left\{|\gamma|,\max_{\rm pairs}
+            \{|a-a'|,\ |b-b'|,\ \delta^3|v|\}\right\}.
+\]
+We have $D_*\le CD_0$ using this particular matching. For each
+drive replace the two terms of each pair in $\mathcal J$ by
+a single term supported at $p$ with coefficients
+\begin{align*}
+ \widehat P_d&=2\big(a g_d(p)-a'g_d(p')\big),\\
+ \widehat T_d&=\tfrac13\big(b H_d(p)-b'H_d(p')\big)
+       -2a'\operatorname{tf}\operatorname{sym}(g_d(p')\otimes v),
+          \qquad H_d=\nabla^2u_d .
+\end{align*}
+Indeed Taylor expansion of $F(\zeta\cdot p')$ through degree one
+and $F'(\zeta\cdot p')$ through degree zero incurs an error at most
+$C(\delta^3|v|^2+\delta^5|v|)$ per pair for any of the monomials
+of degree below $4K$. Thus all modified moments are bounded by
+\[
+               C\big(M+(d_{\max}+\delta^2)D_0\big).
+\]
+
+The remaining support consists of $k\le K$ first-body centers
+separated by $\eta$. To isolate a chosen center at projection $w_0$,
+use the preceding frame choice for these centers and set
+$V(w)=\prod_{j\ne0}(w-w_j)^2$. Multiply $V$ by the affine Taylor
+polynomial of $f/V$ at $w_0$ for $f=1$ and $f=w-w_0$.
+These two Hermite tests have degree at most $2k-1\le q$, match
+$f,f'$ at the selected point and vanish with first derivative at
+every other point. Their coefficients are bounded by
+$C\eta^{-(2k-1)}$ by differentiation at $w_0$. Applying the tests
+to the modified moments gives, by the same frame argument,
+\begin{equation}
+ |\widehat P_d|+|\widehat T_d|
+       \le C\eta^{-q}\big(M+(d_{\max}+\delta^2)D_0\big).
+ \label{eq:crowdedmodified}
+\end{equation}
+
+\paragraph{Separating a translation from a change of material.}
+Set $g_d=\nabla u_d$ and $H_d=\nabla^2u_d$.
+Each $g_d$ is nonzero on the compact center region since the
+directions from $a,s_d$ to an interior point are linearly
+independent. At every such point at least one of the two drives
+satisfies
+\[
+ H_d\notin
+ \{\operatorname{tf}\operatorname{sym}(g_d\otimes v):v\in\mathbb R^3\}.
+\]
+To see this, write $r_1,r_2$ for distances from $s_d,a$ and
+$e_1,e_2$ for the unit directions from those sites. Then
+$g_d=-e_1/r_1^2+e_2/r_2^2$. Let $w$ be a unit vector in their span
+orthogonal to $g_d$, and $w'$ a unit normal to the span. The two
+quadratic values of every matrix in the displayed subspace are
+equal at $w,w'$. For $H_d$ their difference equals
+\[
+       3(r_1-r_2)
+       \left(\frac{w\cdot e_1}{r_1^2}\right)^2.
+\]
+The factor being squared is nonzero because it equals
+$(w\cdot e_2)/r_2^2$. The two perpendicular bisector planes for
+the two drives are parallel and distinct, so at least one
+distance difference is nonzero. Also
+$\operatorname{tf}\operatorname{sym}(g_d\otimes v)=0$
+forces $v=0$ for nonzero $g_d$, as is immediate in coordinates
+aligned with $g_d$. Compactness thus gives the uniform bound
+\[
+ |s|+|v|\le C\max_d
+       |s H_d+\operatorname{tf}\operatorname{sym}(g_d\otimes v)|
+\]
+for all real $s$ and $v\in\mathbb R^3$.
+
+In $\widehat T_d$, replace $b H_d(p)$ by $b H_d(p')$ at cost
+$C\delta^5|v|\le C\delta^2 D_0$. The uniform inequality above
+bounds $|b-b'|+\delta^3|v|$ by a constant times the right side
+of \eqref{eq:crowdedmodified}, enlarged to include this error.
+The formula for $\widehat P_d$ then gives the same bound for
+$|a-a'|$. Consequently
+\[
+ D_0\le C\eta^{-q} M+
+     C\eta^{-q}(d_{\max}+\delta^2)D_0.
+\]
+By \eqref{eq:veryclose} the last coefficient is at most
+$C'\delta^2\eta^{-2q}$, which is arbitrarily small under
+\eqref{eq:crowdedregime} after decreasing $c_*$. Absorption
+proves \eqref{eq:hermitepower}. The first pass is essential here.
+Using value and derivative conditions separately on both
+original supports would require degree up to $4K-1$.
+
+\subsection{Error terms at shrinking separations}
+
+The following estimates concern differences of exact forward
+models. An absolute asymptotic error would not suffice when
+comparing arbitrarily close bodies.
+
+\paragraph{Repeated scattering.}
+In the proof of Section~\ref{sec:ballkernel} take the local radius
+$R=c_R\eta$, where $c_R$ is small compared with one and with
+the fixed minimum depth. Uniformly for $\delta\le c\eta$ with a
+sufficiently small $c$, the interaction operator $T$, the operator
+$S_{\rm out}$ mapping all incident fields on the local balls to
+their scattered potentials in the fixed slab, and its degree
+$\ell\ge3$ tail satisfy
+\[
+ \begin{array}{c|ccc}
+   &T&S_{\rm out}& S_{{\rm out},\ge3}\\ \hline
+ \text{operator bound}&C\delta^3\eta^{-3}
+      &C\delta^3\eta^{-1}&C\delta^7\eta^{-3}\\
+ \text{first parameter derivatives}&C\delta^3\eta^{-4}
+      &C\delta^3\eta^{-2}&C\delta^7\eta^{-4}
+ \end{array}
+\]
+Indeed the degree-$\ell$ majorant from the sphere series is
+$C(2\ell+1)\rho^{2\ell+1}/(R^\ell |w|^{\ell+1})$
+for physical radius $\rho$. For $T$, $|w|\gtrsim\eta$. For
+$S_{\rm out}$ it is bounded below independently of $\eta$.
+The remaining geometric series converge uniformly by taking
+$\delta/\eta$ small. Center derivatives cost at most $C/\eta$
+by the harmonic gradient estimate on balls of radius proportional
+to $\eta$. Material derivatives cost only a polynomial factor in
+$\ell$. Local incident fields from the slab and their parameter
+derivatives are uniformly bounded since the slab is fixed away
+from all centers. These same bounds hold if the minimum spacing
+is $\eta/2$ after decreasing $c_R,c$.
+
+The inverse of $1-T$ is uniformly bounded. Applying its derivative
+formula and the preceding table to
+$S_{\rm out}((1-T)^{-1}-1)h^0+S_{{\rm out},\ge3}h^0$, including
+the overall background factor, gives for the remainder of
+\eqref{eq:ballkernel}
+\[
+ \|\mathcal R\|_*\le C\delta^6\eta^{-4},\qquad
+ \|\nabla_{\rm par}\mathcal R\|_*\le C\delta^6\eta^{-5}.
+\]
+The norm is on fixed neighborhoods of the electrode sites, as
+in Section~\ref{sec:disklift}.
+
+\paragraph{Separating the purely dipolar interactions.}
+We need a better estimate for differences than the preceding
+derivative bound alone would give. Put $S=S_{\rm out}$ and let
+$S_1,T_1$ be the degree-one parts of $S,T$. With $U=(I-T)^{-1}$
+and $U_1=(I-T_1)^{-1}$, define
+\[
+    \mathcal R_1=\alpha S_1(U_1-I)h^0 .
+\]
+By \eqref{eq:spherescatter} this depends on $r_j,\kappa_j$
+only through the dipole coefficients $A_j$. The operators $S_1,T_1$
+depend linearly on the vector of these coefficients, which includes
+the reflected copies by repeating each coefficient. Thus the same
+bounds hold for these operators and their derivatives in $A$ on
+any fixed bounded box of $A$ values, even when they are varied
+independently of $r,\kappa$. As before $U_1$ is uniformly bounded,
+and
+\[
+  \|\nabla_{\alpha,x,A}\mathcal R_1\|_*
+       \le C\delta^6\eta^{-5}.
+\]
+In particular the smallness of $T_1$ used here holds along straight
+interpolation in the $A_j$.
+
+For $\mathcal R_2=\mathcal R-\mathcal R_1$ the resolvent identity gives
+\[
+ \mathcal R_2=\alpha\left[
+ (S-S_1)(U-I)+S_1 U (T-T_1)U_1+S_{{\rm out},\ge3}\right]h^0 .
+\]
+The same degree estimates starting at $\ell=2$ give
+$\|T-T_1\|\le C\delta^5\eta^{-5}$ and
+$\|S-S_1\|\le C\delta^5\eta^{-2}$, also for their first
+$r,\kappa$ derivatives. In the table above the extra $\eta^{-1}$
+for differentiation is needed only for the centers. Since $U-I=UT$
+and the derivative of $U$ is $U(\partial T)U$, the three terms
+in brackets, including material derivatives, cost at most
+$C\delta^8\eta^{-5}$, $C\delta^8\eta^{-6}$, and $C\delta^7\eta^{-3}$
+respectively. Consequently
+\[
+ \|\nabla_{r,\kappa}\mathcal R_2\|_*
+     \le C(\delta^8\eta^{-6}+\delta^7\eta^{-3}),\qquad
+ \|\nabla_{\alpha,x}\mathcal R_2\|_*\le C\delta^6\eta^{-5},
+\]
+where the second bound follows directly by subtraction.
+
+Set $\varepsilon_{\rm sc}=\delta^3\eta^{-6}+\delta^2\eta^{-3}$.
+We claim
+\begin{equation}
+              \|\Delta\mathcal R\|_*
+                 \le C\varepsilon_{\rm sc} D_* . \label{eq:scatcrowd}
+\end{equation}
+Indeed if $D_*\ge\delta^3\eta/4$ the absolute bound on $\mathcal R$
+suffices since $\delta^6\eta^{-4}\le4\delta^3\eta^{-5}D_*$.
+Otherwise the counts agree, and in a minimizing labeling each
+center moves less than $\eta/4$. Straight interpolation keeps
+spacing at least $\eta/2$ and stays in a bounded region of fixed
+positive depth. For $\mathcal R_1$ interpolate $\alpha,x,A$ directly.
+The differences in these parameters are bounded by
+$C\delta^{-3}D_*$, giving total cost $C\delta^3\eta^{-5}D_*$.
+For $\mathcal R_2$ interpolate $\alpha,x,r,\kappa$. The first
+two parameter groups give the same cost. The differences in
+$r,\kappa$ are at most $C\delta^{-5}D_*$ by the material inverse
+in Section~\ref{sec:ballkernel}, giving the remaining cost
+$C\varepsilon_{\rm sc}D_*$. The scattering estimates hold along
+the interpolating positive contrast range, including contrast
+one, since the direct series has no singularity there. This proves
+\eqref{eq:scatcrowd}. As $q\ge3$,
+\[
+ \varepsilon_{\rm sc}\le
+ c_*^3\eta^{3q-6}+c_*^2\eta^{2q-3}
+ \le (c_*^3+c_*^2)\eta^q .
+\]
+The leading regular kernel difference is
+bounded by $CD_*$ directly from its smooth dependence on the
+centers away from the slab. In the regime \eqref{eq:crowdedregime}
+we conclude $|\Delta\alpha|+\|\Delta H\|_*\le CD_*$.
+
+\paragraph{Finite electrodes and extraction.}
+Let $F(W)$ denote the matrix obtained by evaluating $W$ at site
+pairs and omitting just the homogeneous singular term on the
+diagonal. The previous estimates and \eqref{eq:liftdiff} give
+\begin{align*}
+ \Delta Z&=\operatorname{diag}(\Delta d)+F(W)+\mathcal E,\\
+ \|F(W)\|_\infty&\le CD_*,\\
+ \|\mathcal E\|_\infty&\le
+ C\left((\varepsilon_{\rm sc}+h^2)D_*+h^3\|\Delta d\|_\infty\right).
+\end{align*}
+Use voltage differences, with reference $c$ under $I_1$ and $b$
+under $I_2$. Both reference currents vanish in the respective
+experiments. Every site carries current of magnitude at least
+$\tau$ in one experiment when $0<\tau\le1$. Thus
+\[
+ \tau\|\Delta d\|_\infty
+   \le C\left(E_{\rm obs}+D_*+h^3\|\Delta d\|_\infty\right).
+\]
+The final term is absorbed by taking $c_*$ small in
+\eqref{eq:crowdedregime}.
+
+At receiver $i$ take the second referenced voltage minus $t_i$
+times the first. This annihilates the diagonal term exactly.
+Replacing the two drives by their values at $\tau=0$ in $F(W)$
+costs at most $C\tau D_*$. The remaining scalar is precisely
+$P_W(X_i,t_i)$ from \eqref{eq:samplingtest}. Therefore
+\[
+ \max_i|P_W(X_i,t_i)|
+ \le C\left(E_{\rm obs}
+       +(\tau+\varepsilon_{\rm sc}+h^2+h^3/\tau)D_*\right).
+\]
+By \eqref{eq:crowdednorming} and \eqref{eq:hermitepower} the
+left side is at least $c\eta^qD_*$. Every coefficient in the
+parentheses multiplying $D_*$ on the right can be made an
+arbitrarily small multiple of $\eta^q$ by choosing $c_*$ small.
+For $h^2$ use $h^3\le c_*^2\eta^{2q}$ and $\eta\le1$.
+Absorption gives \eqref{eq:crowdedclaim}, including the bound on
+$\tau\|\Delta d\|_\infty$ from the reference readings.
+The estimate for raw contact parameters follows from
+\eqref{eq:liftraw}. \hfill$\square$
+
+\subsection{A matching obstruction in the weighted distance}
+
+Assume $K\ge2$, the center prior contains an open ball and one
+admissible scaled radius and contrast can be chosen with the
+contrast in the interior of its allowed interval. In the preceding
+regime, the power $2K-1$ in the lower bound
+$E_{\rm obs}\gtrsim\eta^{2K-1}D_*$ is sharp for the weighted
+distance $D_*$. In fact, on any fixed finite layout satisfying
+the disk assumptions, there are distinct pairs with identical
+contacts for which \emph{every} transfer with bounded drive and
+pickup norms has discrepancy at most $C\eta^{2K-1}D_*$.
+This assertion concerns arbitrarily close pairs. It gives no
+optimality statement for the allowed $\delta,\tau,h$ thresholds
+or for a different, unweighted distance.
+
+Choose fixed $\alpha,r,\kappa$ as above and put $K$ centers
+at $p_j=p_0+2j\eta e$ for a fixed unit vector $e$ and
+$j=0,\ldots,K-1$, inside the open ball for small $\eta$.
+Write $A_0$ for their common dipole coefficient in
+\eqref{eq:ballcoeff}. Choose real $w_j,v_j$, not all zero, with
+\[
+         \sum_{j=0}^{K-1}\big(w_j f(j)+v_j f'(j)\big)=0
+               \quad(\deg f\le 2K-2).
+\]
+Such a vector exists by $2K-1$ linear conditions in $2K$ unknowns.
+Some $w_j$ is nonzero, since derivatives alone range over all
+polynomials of degree at most $2K-3\ge K-1$, interpolating arbitrary
+values at these $K$ nodes. The accompanying Lean module
+\texttt{crowdcheck/Confluent.lean} proves existence for arbitrary
+distinct real nodes, with response one on $t^{2K-1}$, and proves
+the finite error bound after subtracting a polynomial. We use the
+equivalent normalization $\max_j|w_j|=1$.
+
+Along a small real parameter $s$, set $A_j(s)=A_0+s w_j$ by
+varying the contrasts at fixed $r$, possible since
+$\partial_\kappa A=-3r^3/(\kappa+2)^2$. Move each center with
+velocity $2\eta v_j e/A_0$. The spacing remains at least $\eta$
+for sufficiently small $|s|$. Comparing to $s=0$, the weighted
+distance satisfies $D_*\asymp\delta^3|s|$ as $s\to0$.
+Indeed the natural labeling gives the upper bound, and any
+permutation must still pay the maximum dipole change from the
+common value.
+
+For the lifted kernel in the fixed slab, the derivative of the
+leading dipole sum divided by $\alpha\delta^3$ is exactly the
+preceding linear functional applied to
+$f(t)=D_{p_0+2\eta te}(X,Y)$. Its derivative of order $2K-1$
+is bounded by $C\eta^{2K-1}$ uniformly in $X,Y$, by the depth
+bound. Subtract its Taylor polynomial of degree $2K-2$ on
+$[0,K-1]$. Taylor estimates for both values and first derivatives
+bound the functional by $C\eta^{2K-1}$. The quadrupole and
+multiple-scattering derivatives cost at most
+$C(\delta^5+\delta^6\eta^{-5})$, bounded by $C'\delta^3\eta^{2K-1}$
+under \eqref{eq:crowdedregime}. Therefore for each sufficiently
+small $\eta$ and admissible $\delta$ one may take $s\ne0$ sufficiently
+small that
+\[
+     \|\Delta H\|_*\le C\eta^{2K-1}\delta^3|s|
+                      \le C'\eta^{2K-1}D_* .
+\]
+With common contacts and scale, $\Delta d=0$. The finite-electrode
+bound \eqref{eq:liftdiff} then gives the claimed obstruction,
+even when the entire electrode map is available.
+\hfill$\square$

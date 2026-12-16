@@ -1,0 +1,395 @@
+\section{The cost of removing contact effects}
+
+A single resistor in series with each terminal adds a diagonal matrix to
+the current-to-voltage map. A conducting electrode covering a patch of
+the boundary can also redistribute current \emph{within} the patch.
+We quantify the smallest contact variation left in any normalized,
+fixed linear combination of transfers for one concrete three-dimensional
+complete electrode model (CEM).
+
+\paragraph{Geometry and data.}
+Take a homogeneous unit conductor occupying either the upper half-space
+or the unit cube. Fix $M\ge 2$ distinct centers $c_i$ in the bottom
+plane, in the relative interior of the bottom face for the cube.
+Use disjoint circular electrodes $E_i$ of common radius $\varepsilon$
+at these centers, with $\varepsilon$ small enough to stay inside that face.
+Write $s=\pi\varepsilon^2$. On each electrode the contact resistivity
+$z_i$ is constant. It ranges independently in $[a,b]$, with
+$0<a<b<\infty$ fixed as $\varepsilon$ decreases. The total current
+$I$ lies in $V=\mathbf 1^\perp\subset\mathbb R^M$. The real DC equations are
+\[
+ \Delta u=0,\qquad j=\partial_\nu u,\qquad
+ \int_{E_i}j=I_i,\qquad u+z_i j=U_i\ \text{on } E_i ,
+\]
+with $j=0$ elsewhere on the boundary. Use decay at infinity in the
+half-space and take voltage differences in both geometries.
+Let $Z(z)$ map $I$ to the projection of $U$ onto $V$, extended by zero
+on constants.
+
+Every fixed linear combination of readings $p^\top Z(z)I$, $p,I\in V$,
+has the form $F_A(z)=\operatorname{tr}(AZ(z))$ with
+$A=A^\top$ and $A\mathbf 1=0$, by symmetry and projection.
+Conversely every such $A$ is realizable, by spectral decomposition.
+Normalize $\|A\|_{\max}=\max_{i,j}|A_{ij}|=1$. Define
+\[
+ \mathcal L_\varepsilon
+  = \inf_A\ \sup_{z,z'\in[a,b]^M}|F_A(z)-F_A(z')|.
+\]
+
+\paragraph{Theorem 1 (no exact linear cancellation).}
+For every fixed $M\ge 2$ there is a constant $c>0$ such that
+$\mathcal L_\varepsilon\ge c\varepsilon^6$ for all sufficiently small
+positive $\varepsilon$. Consequently no nonzero fixed linear functional
+of the entire transfer map is independent of all contacts in this
+setting. Both $c$ and the radius threshold can depend on the fixed
+centers, $M,a,b$ and the domain. A separate construction in
+Section~\ref{cem:upper} attains this order when $M\ge8$.
+
+\paragraph{What the exponent measures.}
+This is an oscillation of the raw output as contacts change on a
+\emph{fixed homogeneous body}. The exponent concerns electrode radius.
+It gives no lower bound on sensitivity to a fault. A useful decoder
+would require a separate comparison with the fault signal. In particular,
+this theorem leaves open nonlinear processing, estimation of the contacts
+and experiments that change the boundary conditions.
+
+\section{Current redistribution and the boundary kernel}
+
+Write $E=\bigcup_i E_i$ and let $G$ send a boundary flux supported
+on $E$ to its potential trace there. We also use $G(x,y)$ for the
+integral kernel. We choose a symmetric extension to arbitrary total
+flux, specifying the extension for the cube below. Only zero-total
+inputs enter physical measurements. Define
+\[
+ QI=\sum_i I_i\,\mathbf 1_{E_i}/s,\quad
+ X_i=\{f\in L^2(E_i):\textstyle\int_{E_i} f=0\},\quad X=\bigoplus_i X_i.
+\]
+Let $P$ be orthogonal projection onto $X$, and let $D_z$ multiply
+functions by $z_i$ on $E_i$. Set $H=PG|_X$, $B=PGQ$.
+Writing $j=QI+h$ with $h\in X$, projection of the contact equation
+gives $(D_z+H)h=-BI$. Taking electrode averages gives, as bilinear forms
+on $V$,
+\begin{equation}
+ Z(z)=\operatorname{diag}(z_i/s)+Q^*GQ-B^*(D_z+H)^{-1}B . \label{cem:schur}
+\end{equation}
+The kernel below is weakly singular and bounded as an $L^2$ operator
+by the integral test for kernels. The quadratic form of $H$ is
+nonnegative by the energy identity on zero-total fluxes. Hence the
+inverse exists and has norm at most $1/a$. Formula \eqref{cem:schur}
+isolates the extra term missed by pointwise contact cancellation.
+
+\subsection{A strictly positive mixed derivative}
+
+For either domain we need two facts on the accessible face. Locally
+near each center the kernel is
+$G(x,y)=(2\pi|x-y|)^{-1}+R(x,y)$ with $R$ smooth.
+Off the diagonal it is smooth and satisfies
+\begin{equation}
+ (\Delta_x\Delta_y G)(c_i,c_j)>0 \quad (i\ne j), \label{cem:positive}
+\end{equation}
+where both Laplacians are two-dimensional and tangential. In the
+half-space the reflected fundamental solution gives $R=0$.
+Indeed $1/(2\pi\sqrt{|x-y|^2+w^2})$ has outward flux at height $w$
+converging to a unit point mass as $w\downarrow 0$. The mixed derivative
+is $9/(2\pi |c_i-c_j|^5)$.
+
+For the cube let $F$ be the mean-zero Green function on the
+three-dimensional torus of period two in each coordinate. It solves
+$-\Delta F=\delta_0-1/8$. It is even in each coordinate, smooth off
+the origin and differs locally from $1/(4\pi|\cdot|)$ by a smooth
+function. These properties follow by inverting the nonzero Fourier
+modes and subtracting the local fundamental solution. At height $w$
+above the face use the kernel
+\[
+ 2\sum_{\sigma_1,\sigma_2=\pm1}
+ F(x_1-\sigma_1y_1,x_2-\sigma_2y_2,w).
+\]
+The face trace at $w=0$ is symmetric. Even reflection and periodicity
+give zero normal derivative on the remaining faces. On the bottom,
+only the direct singularity contributes a unit flux at $y$. The
+constant interior source cancels for zero-total inputs. This verifies
+the required extension and the stated local singularity.
+
+To check the sign, write $r$ for a horizontal point of the
+two-dimensional torus, and let
+$f_m(r)=\frac12\int_{-1}^1 F(r,w)e^{-\mathrm i\pi m w}\,dw$.
+For $m\ne0$ the real coefficient solves
+\[
+ (-\Delta_r+\pi^2m^2)f_m=\tfrac12\delta_0 .
+\]
+It is positive away from zero. Indeed the local fundamental solution
+gives positive logarithmic divergence at zero for each fixed $m$,
+and the minimum principle followed by the strong minimum principle
+gives strict positivity on the punctured torus. The zero mode has
+constant Laplacian away from zero. For $r\ne0$, smoothness on the
+whole vertical circle and a neighborhood permits termwise
+differentiation, so
+\[
+ \Delta_r^2 F(r,0)=\sum_{m\ne0}(\pi m)^4 f_m(r)>0.
+\]
+For distinct interior centers each reflected horizontal difference
+is nonzero modulo two. Both tangential Laplacians act as $\Delta_r$
+on each summand, proving \eqref{cem:positive}.
+
+\section{The first term involving two contacts}
+
+All estimates below are uniform on the fixed contact box.
+Identify $L^2(E_i)$ unitarily with $L^2(D)$ on the unit disk $D$ by
+$f\mapsto\varepsilon f(c_i+\varepsilon\xi)$. In these coordinates
+let $P_0$ subtract the disk average and put
+\[
+ S=P_0\left[\frac{1}{2\pi|\xi-\eta|}\right]P_0,\qquad
+ h=P_0\left(\frac{1}{2\pi^2}\int_D\frac{d\eta}{|\xi-\eta|}\right),
+\]
+with brackets denoting an integral operator. The function $h$ has
+zero mean, is radial and satisfies
+\[
+ \int_D \xi_p\xi_q h(\xi)\,d\xi=m\delta_{pq},\qquad m<0 .
+\]
+Indeed the uncentered integral, without its constant factor, is the
+integral of ray lengths from $\xi$ to the circle. The odd term in the
+ray length integrates to zero, leaving
+$\int_0^{2\pi}\sqrt{1-|\xi|^2\sin^2\theta}\,d\theta$, strictly decreasing
+in $|\xi|$. Its covariance with $|\xi|^2$ under uniform area measure
+is strictly negative, as seen by integrating the product of differences
+at two independent points. This proves the sign by radial symmetry.
+
+Let $b_i^p=(Be_p)_i$ be a column of the $i$th block, using the
+extension of $G$ just constructed. With errors in $L^2$ for columns
+and operator norm for blocks, we have
+\begin{equation}
+ b_i^p=\delta_{ip}h+O(\varepsilon^2),\qquad
+ H_{ii}=\varepsilon S+O(\varepsilon^4),\qquad
+ H_{ij}=O(\varepsilon^4)\quad(i\ne j). \label{cem:blocks}
+\end{equation}
+In fact the scaled kernel is
+$\varepsilon^2G(c_i+\varepsilon\xi,c_j+\varepsilon\eta)$
+and a uniform unit injection scales to $1/(\pi\varepsilon)$.
+The singular part gives exactly the displayed leading terms.
+For a smooth part, subtracting one mean gains one power of
+$\varepsilon$ by the mean value theorem. Subtracting both means gains
+two powers by the mixed difference formula. The bounds then follow
+on the fixed disk.
+
+Put $L_i=(z_i+H_{ii})^{-1}$ on the zero-mean disk space and
+$t_i=1/z_i$. Equation \eqref{cem:blocks} and the resolvent identity give
+\[
+ L_i b_i^p=\delta_{ip}(t_i h+r_i)+d_i^p,\qquad
+ \|r_i\|_2=O(\varepsilon),\quad \|d_i^p\|_2=O(\varepsilon^2).
+\]
+Here $r_i=((z_i+\varepsilon S)^{-1}-t_i)h$ is radial since $S$
+commutes with rotations. All displayed functions have zero mean.
+
+For $i\ne j$, a pairing through $H_{ij}$ of two zero-mean functions
+of bounded norm is $O(\varepsilon^4)$. If one is radial the bound
+improves to $O(\varepsilon^5)$, and if both are radial it improves to
+$O(\varepsilon^6)$. Indeed the smooth kernel has a Taylor expansion
+in the two disk variables. A zero mean kills the constant term in that
+variable, while a radial zero-mean function also kills the linear terms.
+The factor $\varepsilon^2$ in the scaled kernel remains.
+In particular the surviving term of bidegree $(2,2)$ gives
+\[
+ \langle h,H_{ij}h\rangle=\varepsilon^6\gamma_{ij}+O(\varepsilon^7),
+ \qquad
+ \gamma_{ij}=\frac{m^2}{4}\Delta_x\Delta_yG(c_i,c_j)>0.
+\]
+The factor $1/4$ comes from the two second-order Taylor coefficients.
+The Taylor remainder is uniform because the disks stay separated.
+Using the estimates for $r_i,d_i^p$ therefore gives
+\begin{equation}
+ \langle L_i b_i^p,H_{ij} L_j b_j^q\rangle
+ =\delta_{ip}\delta_{jq} t_i t_j\varepsilon^6\gamma_{ij}
+   +O(\varepsilon^7). \label{cem:pair}
+\end{equation}
+
+\subsection{Lower bound by four settings}
+
+Let $L$ be block diagonal with blocks $L_i$ and $W$ the off-diagonal
+part of $H$. Since $\|W\|=O(\varepsilon^4)$ and $\|L\|\le 1/a$,
+\[
+ (D_z+H)^{-1}=L-LWL+O(\varepsilon^8).
+\]
+Writing $B_i$ for the block with columns $b_i^p$ and inserting
+\eqref{cem:pair} into \eqref{cem:schur} yields
+\begin{align}
+ F_A(z)={}&C_A+\sum_i \left(\frac{A_{ii}z_i}{s}
+      -\operatorname{tr}(A B_i^*L_i B_i)\right)
+      \nonumber\\
+ &+2\varepsilon^6\sum_{i<j}\gamma_{ij}A_{ij}t_i t_j
+      +O(\varepsilon^7), \label{cem:expansion}
+\end{align}
+where $C_A$ is independent of contacts. Uniformity in normalized $A$
+follows from fixed $M$. Take an off-diagonal pair with
+$|A_{ij}|\ge 1/(M-1)$. Such a pair exists by the zero row sums,
+including when the maximum absolute entry is on the diagonal.
+
+Hold other contacts fixed and take the alternating sum over
+$(z_i,z_j)=(a,a),(a,b),(b,a),(b,b)$ with signs $+,-,-,+$.
+All one-variable terms disappear. The result is
+\[
+ 2\varepsilon^6\gamma_{ij}A_{ij}(1/a-1/b)^2+O(\varepsilon^7).
+\]
+Its magnitude is at most twice the oscillation of $F_A$.
+Since $\min_{i<j}\gamma_{ij}>0$, this proves the uniform lower bound.
+Only the settings with zero, one or two contacts switched from $a$
+to $b$ are needed to witness it. \hfill$\square$
+
+\section{An exact test on finite networks}
+
+Take a finite connected body network with positive conductances.
+Suppose every electrode touches exactly two distinct, private body nodes through equal
+resistances $z_i$. Let $R$ be the body Laplacian pseudoinverse
+restricted to these nodes, with other currents set to zero.
+Write
+\[
+ Q_i=(e_{i+}+e_{i-})/2,\quad P_i=(e_{i+}-e_{i-})/\sqrt{2},\quad
+ H=P^\top RP,\quad B=P^\top RQ ,
+\]
+where $Q_i,P_i$ are the columns of $Q,P$. Pad currents take the form
+$QI+Ph$. The same elimination gives on $V$
+\[
+ Z=\operatorname{diag}(z_i/2)+Q^\top RQ
+       - B^\top(\operatorname{diag}z+H)^{-1}B .
+\]
+Join distinct $i,j$ when $H_{ij}\ne0$.
+
+\paragraph{Proposition 2.}
+For symmetric $A$ with $A\mathbf 1=0$, the output
+$\operatorname{tr}(AZ)$ is constant on an open contact box if and
+only if $A_{ii}=0$ for every $i$ and $(BAB^\top)_{ij}=0$ for all
+$i,j$ in the same connected component, including $i=j$.
+
+\paragraph{Proof.}
+Constancy extends to all positive contacts by rationality.
+Letting $z_i$ grow with other contacts fixed forces $A_{ii}=0$,
+since the inverse remains bounded. Now write $C=BAB^\top$ and
+$T=\operatorname{diag}(1/z_i)$. At $T=0$ the series
+\[
+ \operatorname{tr}\big(C(T-THT+THTHT-\cdots)\big)
+\]
+must vanish identically, since its constant term is zero.
+The coefficient of $T_{ii}$ gives $C_{ii}=0$. For a shortest
+path $v_0=i,\ldots,v_d=j$ with $i\ne j$, take the monomial
+$\prod_{\ell=0}^d T_{v_\ell v_\ell}$. Its coefficient is
+\[
+ 2(-1)^d C_{ij}\prod_{\ell=0}^{d-1} H_{v_\ell v_{\ell+1}} .
+\]
+Indeed the induced subgraph is a path, and the only walks visiting
+each vertex once are its two orientations. Hence $C_{ij}=0$.
+Conversely the inverse is block diagonal by components, proving
+sufficiency. \hfill$\square$
+
+If this graph is connected and $B$ is injective on $V$, only $A=0$
+works, because the columns of $A$ lie in $V$. With one node per
+electrode the internal redistribution space is absent and only the
+diagonal condition remains. This is the distinction relevant to
+Section 7 of the supplied resistor-grid manuscript.
+
+\paragraph{A disjoint transfer that still depends on contacts.}
+Take a complete graph on vertices $v_1,\ldots,v_M$ with unit
+conductances and unit conductance from each vertex to a central
+node $o$. At electrode $i$, one private pad has a unit resistor
+to $v_i$, the other to $o$. Each pad also has contact resistance $z_i$
+to the electrode. Ground $o$ as a voltage reference. Put
+$s_i=1+z_i$ and let $u_i$ be the potential at $v_i$. Then
+$U_i=(u_i+s_i I_i)/2$ and the current into $v_i$ is
+$I_i/2-u_i/(2s_i)$. It follows that on $V$
+\[
+ Z=\operatorname{diag}(s_i/2)+\tfrac14
+ \left(\operatorname{diag}(M+1+1/(2s_i))-\mathbf 1\mathbf 1^\top\right)^{-1}.
+\]
+Writing $q_i=(M+1+1/(2s_i))^{-1}$, rank-one inversion yields, for $M\ge4$,
+\[
+ (e_1-e_2)^\top Z(e_3-e_4)=
+ \frac{(q_1-q_2)(q_3-q_4)}{4(1-\sum_i q_i)} .
+\]
+The pickup carries no applied current at either of its terminals.
+Changing the contacts alone can still change this reading from zero
+to a nonzero value.
+
+\section{Matching upper bound for eight or more electrodes}
+\label{cem:upper}
+
+\paragraph{Theorem 3.}
+In the continuum setting of Theorem 1, for fixed $M\ge8$ and all
+sufficiently small radii, $\mathcal L_\varepsilon\le C\varepsilon^6$.
+Together with Theorem 1, this gives
+$\mathcal L_\varepsilon=\Theta(\varepsilon^6)$ in this range.
+The construction may depend on the known geometry and radius.
+The counting argument is sufficient for arbitrary layouts. A symmetric example below needs fewer electrodes.
+
+\paragraph{Proof.}
+
+The space of symmetric matrices killing $\mathbf 1$ has dimension
+$M(M-1)/2$. Write
+$T_{ik}=\operatorname{tr}(A B_i^*H_{ii}^{\,k}B_i)$.
+Impose the following at most $3M$ homogeneous linear conditions
+computed from the known body and electrode geometry.
+\[
+ A_{ii}=0,\qquad T_{i0}=T_{i1}=0
+ \quad (1\le i\le M).
+\]
+For $M\ge8$ there is a nonzero solution. Normalize it in maximum
+entry norm.
+
+To bound the higher terms, for $p\ne i$ apply Taylor's formula to
+the smooth kernel near $(c_i,c_p)$. With all derivatives evaluated
+at this pair,
+\[
+ b_i^p(\xi)=\varepsilon^2\nabla_x G\cdot\xi+
+ \frac{\varepsilon^3}{2}P_0\big(\xi^\top D_x^2G\,\xi\big)
+ +O(\varepsilon^4).
+\]
+Indeed the input is averaged over a centered disk, so its first
+moment vanishes, and terms independent of $\xi$ disappear under $P_0$.
+For $0\le k\le3$, equation \eqref{cem:blocks} gives
+$H_{ii}^{\,k} b_i^i=\varepsilon^k S^k h+O(\varepsilon^{k+2})$.
+The function $S^k h$ is radial and has zero mean. Write
+$m_k=\int_D \xi_1^2(S^k h)(\xi)\,d\xi$.
+Pairing with the preceding Taylor expansion removes the linear term.
+Terms involving two columns other than $i$ are $O(\varepsilon^{k+4})$,
+and the term with both columns $i$ vanishes by $A_{ii}=0$.
+The two orders of each remaining pair give
+\[
+ T_{ik}=\varepsilon^{k+3}m_k
+     \sum_{p\ne i} A_{ip}\Delta_xG(c_i,c_p)
+      +O(\varepsilon^{k+4}).
+\]
+Since $T_{i0}=0$ and $m_0=m\ne0$, the sum is $O(\varepsilon)$.
+In particular $T_{i2}$ and $T_{i3}$ are $O(\varepsilon^6)$.
+
+Finally, expand
+$L_i=\sum_{k=0}^3(-1)^k t_i^{k+1} H_{ii}^{\,k}+O(\varepsilon^4)$.
+Every column pair contributing to the trace of the remainder
+contains at least one column of norm $O(\varepsilon^2)$ by
+\eqref{cem:blocks}, since $A_{ii}=0$. Thus every local term in
+\eqref{cem:expansion} is $O(\varepsilon^6)$, proving the upper bound.
+\hfill$\square$
+
+\input{additions}
+\section{Context and verification status}
+
+The CEM and its well-posedness are classical [1]. The small-electrode
+limit for relative measurements [2] concerns comparison with a
+reference. Contact-Jacobian projection [3] reduces sensitivity and
+has been tested experimentally. The four-setting calculation here
+probes the mixed dependence that survives cancellation of one-contact
+terms. The arguments above are written proofs for review. They have
+not been machine-checked or tested on clinical data. No priority
+claim is made.
+
+\begin{enumerate}\raggedright
+\item E. Somersalo, M. Cheney and D. Isaacson.
+Existence and uniqueness for electrode models for electric current
+computed tomography. \emph{SIAM J. Appl. Math.} 52 (1992).
+DOI 10.1137/0152060.
+\item M. Hanke, B. Harrach and N. Hyv\"onen.
+Justification of point electrode models in electrical impedance
+tomography. \emph{Math. Models Methods Appl. Sci.} 21 (2011).
+DOI 10.1142/S0218202511005362.
+\item A. J\"a\"askel\"ainen, J. Toivanen, A. H\"anninen, V. Kolehmainen
+and N. Hyv\"onen. Projection-based preprocessing for electrical
+impedance tomography to reduce the effect of electrode contacts.
+\emph{SIAM J. Imaging Sci.} 18 (2025), 1681--1706.
+DOI 10.1137/24M1719517.
+\end{enumerate}

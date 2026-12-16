@@ -1,0 +1,13 @@
+Radius-dependent contacts. Fixed intermediate spectral orders.
+Drift discrepancy for disjoint drives and z1=1.5h, z2=1.5h(1 +/- 0.1).
+Profile contraction derivative norm for 25 disks, generic currents, z_i / h fixed.
+h             drift discrep.    profile norm       drift slope    profile slope
+0.07000000   2.685038e-05     7.562376e-03
+0.03500000   3.122741e-06     7.446518e-04         3.10406       3.34420
+0.01750000   3.836252e-07     9.862102e-05         3.02504       2.91660
+0.00875000   4.773674e-08     1.315972e-05         3.00653       2.90577
+0.00437500   1.024422e-08     1.709648e-06         2.22029       2.94436
+0.00218750   2.781233e-09     2.181065e-07         1.88101       2.97059
+0.00109375   7.228897e-10     2.754897e-08         1.94388       2.98496
+0.00054688   1.841740e-10     3.461798e-09         1.97271       2.99240
+0.00027344   4.647522e-11     4.338709e-10         1.98654       2.99618

@@ -1,0 +1,81 @@
+RUN physics/certify.py
+3 extremes 0.1432529512692441 [4, 6] with count 0.3225173364090288 [5, 6]
+4 extremes 0.06967173114074783 [8, 12] with count 0.14324707524711922 [10, 12]
+{11: ['-2.191', '-1.452', 128, -2.1903299082672834, -1.4528862741557105], 13: ['-1.210', '-.701', 128, -1.2094989049574256, -0.7019883330454647]} [7.89793562932669604714979209e-7 +/- 2.39e-34]
+High-only slowness width .01 count-conditioned 0.1432640752471192
+High-only slowness width .03 count-conditioned 0.11449848019897556
+High-only slowness width .05 count-conditioned 0.0828552990755721
+RUN physics/thermal.py
+11 [-2.4751647569248469424814090997094945561 +/- 2.84e-38] [-1.6584380992135428049843258174467328910 +/- 1.38e-38] [2.4786420454212930053472518920898437500 +/- 9.41e-39]
+13 [-1.1776962007770647114348675533923838715 +/- 2.14e-38] [-0.56136950418881512380599785377502705124 +/- 4.79e-39] [1.1885153880924917757511138916015625000 +/- 1.18e-39]
+RUN physics/patch.py
+1 [[979143, 678850, 52261], [591209, 2115464, 191998]]
+2 [[857474, 1412002, 116903], [823135, 1558420, 130483]]
+3 [[640783, 2009525, 179677], [962516, 850876, 66195]]
+4 [[346831, 2410231, 236606], [1000042, 64522, 4625]]
+pair 1 2 limit 12.594504083147529
+pair 1 3 limit 4.8080754754507335
+pair 1 4 limit 3.1138339447483023
+pair 2 3 limit 12.315484664573109
+pair 2 4 limit 5.0658661508759115
+pair 3 4 limit 15.002635202817942
+RUN count/caliper.py
+3 652400 12952 8476 751400 []
+4 878200 4436 4218 1017200 [11, 13]
+5 1104000 -4080 0 1283000 -
+RUN transport/direct.py
+{'n': 10, 'refine': 1, 'scenario': 'facial', 'mask': 0, 'variant': 0, 'hz': 350000, 'cells': 5800, 'max_delta': np.float64(4.8543700340563727e-14), 'cell_balance': np.float64(2.6750350297691165e-14), 'energy_discrepancy': np.float64(7.822197695038164e-16)}
+{'n': 10, 'refine': 2, 'scenario': 'facial', 'mask': 2, 'variant': 2, 'hz': 350000, 'cells': 12200, 'max_delta': np.float64(1.0871600683538753e-13), 'cell_balance': np.float64(3.813043711788415e-14), 'energy_discrepancy': np.float64(4.749086014234118e-15)}
+{'n': 10, 'refine': 1, 'scenario': 'facial', 'mask': 15, 'variant': 1, 'hz': 350000, 'cells': 6600, 'max_delta': np.float64(6.611422389910714e-15), 'cell_balance': np.float64(7.951717924627799e-15), 'energy_discrepancy': np.float64(6.336947587436956e-16)}
+{'n': 10, 'refine': 1, 'scenario': 'aperture', 'mask': 4, 'variant': 0, 'hz': 350000, 'cells': 6000, 'max_delta': np.float64(2.59165544668175e-13), 'cell_balance': np.float64(4.749223381266263e-14), 'energy_discrepancy': np.float64(1.000482773128754e-14)}
+{'n': 10, 'refine': 1, 'scenario': 'twin', 'mask': 1, 'variant': 0, 'hz': 350000, 'cells': 5800, 'max_delta': np.float64(1.8154364737564827e-11), 'cell_balance': np.float64(2.4617768097633027e-14), 'energy_discrepancy': np.float64(2.3476686813244342e-14)}
+{'n': 10, 'refine': 1, 'scenario': 'twin', 'mask': 8, 'variant': 0, 'hz': 350000, 'cells': 5800, 'max_delta': np.float64(1.3740318411048862e-12), 'cell_balance': np.float64(2.3901688743510428e-14), 'energy_discrepancy': np.float64(1.5504354753988649e-15)}
+RUN transport/nulls.py
+Null checks 24 max 0.0 min other mode 0.08139445162171338
+RUN engine/replay.py
+{
+  "main": {
+    "3 high+caliper UNIQUE": 1360,
+    "3 complete UNIQUE": 1360,
+    "4 high+caliper UNIQUE": 4900,
+    "4 complete UNIQUE": 5600,
+    "4 high+caliper AMBIGUOUS": 700,
+    "control aperture": 21,
+    "control forced aperture INVALID": 21,
+    "control twin": 12,
+    "control forced twin UNIQUE": 9,
+    "control forced twin OUTSIDE": 3
+  },
+  "patch": {
+    "40 null AMBIGUOUS": 48,
+    "45 null AMBIGUOUS": 48,
+    "50 null AMBIGUOUS": 48,
+    "55 null AMBIGUOUS": 48,
+    "60 null AMBIGUOUS": 48,
+    "40 twin UNIQUE": 192,
+    "45 twin UNIQUE": 192,
+    "50 twin UNIQUE": 192,
+    "55 twin UNIQUE": 192,
+    "60 twin UNIQUE": 192
+  },
+  "min_twin_pair": 0.15636629270213628
+}
+{'python': '3.12.16', 'main': {'name': 'full', 'median': 0.005819, 'p95': 0.0066, 'max': 0.092136, 'unit': 'ms'}, 'patch': {'name': 'patch', 'median': 0.011171500000000001, 'p95': 0.014932, 'max': 0.239304, 'unit': 'ms'}}
+RUN engine/audit.py
+{'thermal': {'total': 1760, 'slow': 220}, 'overlap3': [], 'overlap4': [[11, 13]], 'union': {'planar NEED_MODE': 350, 'planar UNIQUE': 5250, 'patch AMBIGUOUS': 240, 'patch UNIQUE': 960, 'wrong family NEED_MODE': 12}}
+RUN engine/mode_audit.py
+PASS 96 twin cases, 288 wrong depths, 24 exact null controls
+Worst true F, upper bound [-0.0010353447937644382225875734339539039976802235801 +/- 3.43e-52]
+Worst false depth, lower bound on best shot F [0.033319461496319500662913633123723313056385373689 +/- 3.64e-49]
+Minimum peak against null, lower bound [0.11419665368576387720128130267762927769801960792 +/- 3.75e-48]
+Worst cutoff with I/Q and norm rounding, upper bound [0.030000782900418797800721910465888002643456347980 +/- 4.11e-49]
+RUN engine/planar_audit.py
+PASS 872 two-face records and 214 slow ratios. Min slack after aperture, before .016 + noise: [0.0090977409651695785369593828844524037832987918444 +/- 2.48e-50]
+RUN engine/even.py
+min false [0.028034803000181308179036017686385381285314388738 +/- 1.35e-49] max true [-0.0021996325590181296164194138061353043643120331270 +/- 4.18e-50]
+40 30 /36 false-depth vetoes
+45 36 /36 false-depth vetoes
+50 36 /36 false-depth vetoes
+55 36 /36 false-depth vetoes
+60 36 /36 false-depth vetoes
+PASS: certificate tables, count, independent checks, replays and modal audits

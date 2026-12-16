@@ -1,0 +1,24 @@
+One finite sphere, 20 disks, two disjoint unit l1 drives, 100x contact range.
+24 cases per level, same geometries and fresh bounded unknowns by case.
+Noise SD is per raw pad voltage before removing each column mean.
+Success = center error <=0.1 R, radius error <=10%, contrast ratio error <=20%, correct side of 1.
+Medians below. Worst z error taken over all pads first, then median across cases. All errors fractional except sd.
+sd        model     center/R  radius    kappa      bulk b    worst z   sign  success  maxit
+ 0.0e+00  cem       0.0007916  0.001002  0.002809  2.33e-06   0.00313   24   24/24    0
+ 0.0e+00  uniform      0.4841    0.1855     0.584   0.00302    0.5225   23    0/24    0
+ 
+ 2.0e-06  cem        0.009217   0.01577   0.03681  2.18e-05   0.00339   24   21/24    0
+ 2.0e-06  uniform       0.477    0.1853    0.5843  0.003039    0.5226   23    0/24    0
+ 
+ 2.0e-05  cem         0.07978    0.1222     0.272  0.000159    0.0036   24    6/24    0
+ 2.0e-05  uniform      0.4415    0.2044    0.5875  0.003196    0.5228   24    0/24    0
+ 
+ 2.0e-04  cem          0.5687    0.1043    0.6395  0.001438   0.01605   23    0/24    1
+ 2.0e-04  uniform      0.7209    0.1931    0.5853  0.004046    0.5188   23    0/24    0
+ 
+Undriven-channel RMS inclusion signal min/median/max 0.00010704 0.00042517 0.0011534
+Maximum center/R and kappa errors for CEM, including failures
+0.0e+00 0.00488551 0.0232826
+2.0e-06 0.0546663 0.483377
+2.0e-05 0.317642 1.55148
+2.0e-04 3.23189 2.14229

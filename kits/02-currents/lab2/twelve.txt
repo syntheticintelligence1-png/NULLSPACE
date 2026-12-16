@@ -1,0 +1,26 @@
+Four unit-l1 drives, M=12, 2 fixed pads, 38 unknowns, 38 independent observations.
+Centered 48 x 38 Jacobian at the truth, MID resolution. Raw condition and after unit-column scaling.
+Body singular values are after projection away from 32 nuisance columns.
+layout      case rank    s_max      s_min       cond    col_cond  body_max  body_min
+certificate   0  38       54.71  5.428e-06  1.008e+07       8355     0.1777  5.428e-06
+certificate   1  38       50.03  1.181e-05  4.235e+06       5574     0.2591  1.182e-05
+certificate   2  38       58.82  5.223e-07  1.126e+08  8.075e+04     0.1884  5.224e-07
+certificate   3  38       57.68  1.058e-06  5.453e+07  3.769e+04       0.19  1.058e-06
+certificate   4  38       49.97  2.187e-05  2.285e+06       9696     0.2682  2.189e-05
+certificate   5  38       58.99  6.335e-07  9.311e+07  1.385e+04     0.1901  6.335e-07
+certificate   6  38       55.98  1.488e-05  3.763e+06  1.795e+04     0.2792  1.491e-05
+certificate   7  38       55.56  1.582e-06  3.512e+07       8160     0.1934  1.582e-06
+checker       0  38          48  1.554e-08  3.088e+09  2.691e+06    0.06324  1.554e-08
+checker       1  38       50.67  4.505e-07  1.125e+08  1.234e+05    0.09753  4.505e-07
+checker       2  38       52.11  5.877e-06  8.866e+06       7229    0.06182  5.877e-06
+checker       3  38        47.4  1.228e-06  3.861e+07  2.905e+04    0.06154  1.228e-06
+checker       4  38       49.06  4.318e-05  1.136e+06       5465    0.08135  4.318e-05
+checker       5  38       47.34  8.808e-07  5.375e+07  1.045e+04    0.06338  8.808e-07
+checker       6  38       48.93  4.224e-05  1.158e+06       6532    0.08489  4.224e-05
+checker       7  38       47.78   7.06e-07  6.768e+07  2.662e+04    0.06845   7.06e-07
+No added voltage noise. Local center prior, MID inversion. Errors are medians of all cases.
+layout       truth  center/R    radius      kappa    maxpad     side  pass  maxit
+certificate  MID      0.0197    0.02943    0.07283  0.0002238    8/8   6/8     6
+certificate  FINE    0.01797    0.02305    0.07331  0.0005908    8/8   6/8     6
+checker      MID     0.02026    0.02641    0.05327  5.838e-05    8/8   8/8     7
+checker      FINE       0.02    0.02222    0.05168  6.651e-05    8/8   8/8     7

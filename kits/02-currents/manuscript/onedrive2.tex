@@ -1,0 +1,175 @@
+\section{One drive can lose all information about the body}
+\label{sec:one-drive}
+
+\paragraph{Impossibility with freely varying contacts.}
+Fix any $M\ge2$ distinct electrode centers $c_i$ on the plane,
+and use circular electrodes of radius $h$ with independent, unknown
+contact resistivities $z_i\in[a,b]$, $0<a<b<\infty$. Suppose the
+admissible bodies include a homogeneous half-space of fixed exterior
+conductivity $1/\alpha$ with one ball of a fixed relative conductivity
+$\kappa>0$, $\kappa\ne1$, whose center and radius vary in any
+nonempty open subset of $\{(x,R):0<R<x_3\}$.
+For every sufficiently small $h>0$ and every prescribed single
+balanced current vector, there is an admissible state at which
+\emph{all sufficiently small variations of the ball parameters}
+can be hidden exactly by varying the contacts. The radius threshold
+is independent of the current vector, which may itself depend on
+$h$. This rules out even exact recovery of the body alone by one
+drive on the entire class, including from all the electrode voltages
+processed nonlinearly.
+
+\subsection{The contact derivative at a nearly passive electrode}
+
+Let $\Pi$ project onto $\mathbf1^\perp$ and write $Z_\theta(z)$ for
+the grounded electrode map. Let $d\in\mathbf1^\perp$ be the drive
+and normalize $\|d\|_2=1$, as zero current already fails.
+Below, $\Delta_{\parallel,X}$ is the two-dimensional Laplacian
+in the observation coordinates of the plane. We claim
+\begin{align}
+ \partial_{z_j} (Z_\theta(z)d)
+ =\Pi e_j\bigg[&
+       \frac{d_j}{\pi h^2}+d_j O(1)
+       +\frac{\alpha m h^3}{2z_j^2}
+         \sum_{k\ne j} d_k\Delta_{\parallel,X}G_\theta(c_j,c_k)
+                   \bigg] \notag\\
+       &+O(h^3|d_j|+h^4),\qquad m\ne0. \label{eq:passive-derivative}
+\end{align}
+Here $e_j$ is a coordinate vector. Errors are uniform for all
+normalized drives and all contacts in the specified box, for
+bodies in any compact interior subfamily.
+
+We give the derivation to retain the first term at $d_j=0$.
+Identify each electrode $L^2$ space with the unit disk $D$ by
+$f\mapsto h f(c_i+h\xi)$. Let $P_0$ subtract the disk mean,
+$P$ its block version, $Q$ the injection of unit totals with
+constant density on each electrode, and $\mathcal G$ the operator
+with body kernel $G_\theta$. On the zero-mean disk spaces write
+\[
+ T=P\mathcal G P,\qquad B=P\mathcal G Q,\qquad
+ L=(\operatorname{diag}(z_i I)+T)^{-1}.
+\]
+The zero-mean part of the contact equation determines the correction
+$-LBd$ to the uniform surface current $Qd$. Averaging gives
+\[
+ Z_\theta(z)=\Pi\left[
+ \operatorname{diag}\left(\frac{z_i}{\pi h^2}\right)
+     +Q^*\mathcal GQ-B^*LB\right]\Pi .
+\]
+This uses the decaying kernel also on unbalanced inputs for defining
+individual columns. The physical drive and the voltage weights
+remain balanced. Differentiating the inverse shows that the regular
+part of the derivative, before applying $\Pi$, has component $p$
+equal to
+\[
+      \big\langle (LB e_p)_j,(LBd)_j\big\rangle_{L^2(D)}.
+\]
+
+The scaled kernel between two disks is
+$h^2 G_\theta(c_j+h\xi,c_k+h\eta)$. Split off the same-disk
+singularity $\alpha/(2\pi|X-Y|)$, and denote the remaining
+smooth kernel on each block by $G^{\rm reg}_{jk}$, equal to
+$G_\theta$ when $j\ne k$. Put
+\[
+ S=P_0\left[\frac{1}{2\pi|\xi-\eta|}\right]P_0,\qquad
+ u=P_0\left(\frac{1}{2\pi^2}\int_D\frac{d\eta}{|\xi-\eta|}\right).
+\]
+The integral operator is bounded by the kernel integral test.
+Taylor expansion and the two projections give
+$T=\operatorname{diag}(\alpha h S)+O(h^4)$
+in operator norm, since the first smooth term depending on
+both variables has degree two. For $B$, a unit source total
+becomes $1/(\pi h)$ on the unit disk, so
+\begin{align*}
+ (Be_k)_j&=\delta_{jk}\alpha u+h^2\ell_{jk}+h^3 q_{jk}+O(h^4),\\
+ \ell_{jk}(\xi)&=\nabla_X G^{\rm reg}_{jk}(c_j,c_k)\cdot\xi,\\
+ q_{jk}(\xi)&=\tfrac12 P_0\big(\xi^\top
+          \nabla_X^2G^{\rm reg}_{jk}(c_j,c_k)\xi\big).
+\end{align*}
+The spatial derivatives here are tangential. Odd source moments
+vanish by symmetry, and terms constant in $\xi$ drop out.
+All errors are in $L^2(D)$. With
+$L_j^0=(z_j I+\alpha hS)^{-1}$, the resolvent identity gives
+$L=\operatorname{diag}(L_j^0)+O(h^4)$ and
+$L_j^0=z_j^{-1}I+O(h)$.
+
+The function $u$ is radial, mean zero and
+$m=\int_D \xi_1^2 u(\xi)\,d\xi<0$. Indeed the integral of
+$1/|\xi-\eta|$ over the disk is the integral of ray lengths from
+$\xi$, hence equals
+$\int_0^{2\pi}\sqrt{1-|\xi|^2\sin^2 t}\,dt$.
+It is strictly decreasing in $|\xi|$, so its covariance with
+$|\xi|^2$ is negative. Radial symmetry gives the stated sign.
+Each $L_j^0$ preserves radial functions and odd functions, so
+$\langle L_j^0u,L_j^0\ell_{jk}\rangle=0$ exactly. Also
+\[
+ \langle L_j^0 u,L_j^0 q_{jk}\rangle
+   =\frac{m}{2z_j^2}
+      \Delta_{\parallel,X}G^{\rm reg}_{jk}(c_j,c_k)+O(h).
+\]
+In the component pairing displayed above, the two leading radial
+terms give $\delta_{jp} d_j\|\alpha L_j^0u\|^2$. Pairing the radial
+part of column $p$ with the quadratic term of the drive gives the
+sum in \eqref{eq:passive-derivative}, apart from $k=j$ which
+contributes $O(h^3|d_j|)$. The reversed pairing also costs
+$O(h^3|d_j|)$. All other terms are $O(h^4)$. This proves the claim.
+
+\subsection{No choice of current defeats every movable ball}
+
+For a fixed nonzero balanced $d$ and an index $j$ with $d_j=0$,
+the function
+\[
+ F_j(x,R)=\sum_{k\ne j} d_k
+                 \Delta_{\parallel,X}G_\theta(c_j,c_k)
+\]
+is real analytic and cannot vanish identically on any open set of
+one-ball parameters. Analyticity follows from the fixed-domain
+argument of Section~\ref{sec:rankballs}. If $F_j$ vanished on
+such a set, it would vanish on the connected domain $0<R<x_3$.
+Take $R\downarrow0$ at each fixed $x$. With
+$N(X,Y)=(|X-Y|^{-1}+|X-Y^*|^{-1})/(4\pi)$, the degree-one
+scattering coefficient in Section~\ref{sec:ballkernel} gives
+the term of order $R^3$ as a nonzero constant times
+\[
+  \nabla_x\Delta_{\parallel,X}N(c_j,x)\cdot
+    \sum_{k\ne j}d_k\nabla_x N(x,c_k).
+\]
+The first factor is smooth near any $c_k$ with $d_k\ne0$ and has
+a nonzero horizontal limit there. Indeed
+$\Delta_{\parallel,X}N(c_j,x)=1/(2\pi|c_j-x|^3)$ for $x$ on the
+plane away from $c_j$. The second factor has just one singular
+summand at $c_k$, equal to
+$-d_k(x-c_k)/(2\pi |x-c_k|^3)$. Along an inward ray with horizontal
+component in the direction of the first factor, the dot product
+diverges. This contradicts the proposed identity. This argument
+uses the small-ball expansion only to disprove an analytic identity,
+so the admissible radii themselves need not be small.
+
+Finally, suppose there were a sequence $h\downarrow0$ with
+normalized drives $d^{(h)}$ for which no interior state has full
+contact derivative rank $M-1$. Pass to a subsequence so that
+$d^{(h)}\to d$ and every $d^{(h)}_j/h^5$ has a limit $t_j$ in
+the extended real line. When $t_j$ is finite, $d_j=0$. Choose a
+single interior ball configuration for which $F_j(x,R)\ne0$
+at every such index. This is possible since a finite union of
+closed zero sets with empty interior cannot cover the open
+parameter family. Choose the contacts independently in $(a,b)$
+to make
+\[
+             t_j/\pi+\alpha m F_j(x,R)/(2z_j^2)\ne0
+\]
+at those indices. The chosen body and contacts stay fixed along
+the subsequence.
+
+For finite $t_j$, divide the $j$th column in
+\eqref{eq:passive-derivative} by $h^3$. Its limit is $\Pi e_j$
+times the displayed nonzero scalar. For infinite $t_j$, multiply
+the column by $\pi h^2/d^{(h)}_j$. Its limit is $\Pi e_j$ since
+$h^5/|d^{(h)}_j|\to0$. Together the limits span $\mathbf1^\perp$,
+a contradiction. Thus for every sufficiently small $h$ and every
+nonzero drive an interior state exists with a surjective contact
+derivative. Fix a nonsingular set of $M-1$ contact columns and
+hold the remaining contact fixed. The implicit function theorem
+then gives nearby contacts with exactly constant measured voltages
+for every nearby choice of the ball. They stay inside the contact
+box by interiority. This proves the impossibility statement.
+\hfill$\square$

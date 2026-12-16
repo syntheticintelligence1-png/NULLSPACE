@@ -1,0 +1,358 @@
+\section{How much precision can boundary measurements buy?}
+\label{sec:gridbounds}
+
+Let $m=n-1$. Grid vertices are $(x,y)\in\{0,\dots,m\}^2$.
+For full openings write $\Delta_{\rm all}(n)$ for the minimum, over
+distinct faults, of the maximum absolute difference of their changes
+$D_t$ over all boundary pairs $t$. Write $\Delta_k(n)$ for the best
+such minimum attainable with at most $k$ preselected pairs.
+For a balanced load $b$ we also consider measuring its power
+$b^\top u_b$, where $Lu_b=b$ in the intact grid.
+A unit load has total positive current at most one, or equivalently
+$\|b\|_1\le 2$. The change in power upon opening $e$ is
+\[
+ D_b(e)=\alpha_e\,(\nabla_e u_b)^2,\qquad
+ \alpha_e=(1-R_e)^{-1}.
+\]
+Here $\nabla_e u$ is the voltage at the first endpoint minus that at the
+second. A unit injection and withdrawal gives the ordinary pair reading.
+
+\begin{theorem}[Boundary precision and the cost of sparse contacts]
+\label{thm:gridbounds}
+For $n\ge3$,
+\[
+ \frac1{n^3}\ \le\ \Delta_{\rm all}(n)\ \le\ \frac{100}{n^3}.
+\]
+The upper bound holds for any family of unit boundary loads, even an
+infinite family. For $k$ ordinary pair readings set
+\[
+ d_k=\left\lfloor\frac{\lceil(n-1)/(2k+1)\rceil-1}{2}\right\rfloor .
+\]
+Whenever $d_k\ge1$,
+\[
+ \Delta_k(n)\ \le\ \min\left\{\frac{100}{n^3},\frac{800}{d_k^5}\right\}.
+\]
+The bound $800/d_k^5$ alone holds even with interior terminals and
+arbitrarily many unit loads if their combined support occupies at most
+$2k$ distinct columns.
+\end{theorem}
+
+Thus a fixed number of ordinary probes can retain at most an
+$O(n^{-2})$ fraction of the complete boundary separation. More generally,
+to attain a fraction $c>0$ of that separation one needs
+\[
+ k\ \ge\ \frac{n-1}{4(1+(800/c)^{1/5}n^{3/5})}-\frac12.
+\]
+Indeed $d_k\ge(n-1)/(2(2k+1))-1$ and $d_k\le (800/c)^{1/5}n^{3/5}$
+also holds trivially when $d_k=0$. Section~\ref{sec:law} gives a matching construction up to absolute factors.
+
+\subsection{The lower bound from four harmonic polynomials}
+
+Every edge has $\alpha_e\ge2$. To see this, embed the grid in the
+unit square torus of side $N>n+1$. Adding edges can only decrease
+effective resistance, by the minimum-energy characterization over
+unit flows. On the torus all $2N^2$ edges have the same resistance
+and their sum is $N^2-1$. Indeed, if $B$ is the incidence matrix with vertex
+rows, this sum is
+$\operatorname{tr}(B^\top L^+B)=\operatorname{tr}(L^+L)=N^2-1$.
+Here $L^+$ denotes the inverse on the zero-sum subspace, zero on
+constants. Send $N$ to infinity. In the opposite direction, if $e$
+borders two elementary squares, its two three-edge detours in parallel
+with $e$ give $R_e\le3/5$, so $\alpha_e\le5/2$.
+
+Fix distinct edges $e,f$, and let $M$ denote their maximum absolute
+difference over boundary pairs. For any two functions $u,v$ harmonic
+off the boundary, set $b=Lu$, $c=Lv$. Then
+\begin{align}
+ \left|\alpha_e\nabla_eu\nabla_ev-\alpha_f\nabla_fu\nabla_fv\right|
+ &\le \tfrac12\|b\|_1\|c\|_1 M . \label{eq:gridpol}
+\end{align}
+In fact, writing $z_i$ for the drop on $e$ due to a unit source at
+boundary vertex $i$ and a fixed common sink, one has
+$D_{ij}(e)=\alpha_e(z_i-z_j)^2$. Multiplying by $-b_i c_j/2$ and
+summing eliminates the two square terms by balance and leaves the
+first product in \eqref{eq:gridpol}. Subtraction gives the claim.
+
+If the edges have different orientations, use $u=v=x$ and
+$\|Lx\|_1=2n$ to obtain $M\ge n^{-2}$. If both are horizontal, orient
+them to the right and let their midpoints be $(X,Y),(X',Y')$.
+Use $u=x$ throughout. When $X\ne X'$, take
+\[
+ v=(x-X')^2-(y-m/2)^2.
+\]
+The drop at $f$ vanishes and the drop magnitude at $e$ is at least
+two. The boundary load on the left and right sides has respective
+weights $2X'+1$ and $2(m-X')+1$, with weight $-n$ on the top and
+bottom (add the contributions at corners). Thus $\|Lv\|_1\le4n^2$,
+giving $M\ge n^{-3}$. When $X=X'$, take
+$v=(x-m/2)(y-Y')$. Its drop vanishes at $f$ and has magnitude at
+least one at $e$. Now
+\[
+ \|Lv\|_1\le 2\sum_{j=0}^m |j-Y'|+2\sum_{j=0}^m|j-m/2|
+ \le 2nm ,
+\]
+using convexity of each sum as a function of its center and checking
+the endpoints. Again $M\ge n^{-3}$. For two vertical edges interchange
+the coordinates. This proves the lower bound.
+
+\subsection{The finite-grid Green function}
+
+The following elementary formulas will control both obstructions.
+The path Laplacian $P$ has diagonal $1,2,\ldots,2,1$ and adjacent
+entries $-1$. For $1\le p<n$ write
+\[
+ \theta_p=\frac{\pi p}{n},\quad
+ t_p=2\sin(\theta_p/2),\quad
+ \mu_p=2\operatorname{arsinh}(t_p/2),\quad
+ C_p(j)=\cos\big(\theta_p(j+1/2)\big).
+\]
+The constant mode and the $C_p$ form an orthogonal basis, with
+squared norms $n$ and $n/2$, and eigenvalues $0$ and $t_p^2$.
+These identities follow by cosine addition, including at the two ends,
+and summing the geometric series for the norm. Suppress $p$ on
+$t,\mu,\theta$ within a mode. The inverse of $P+t^2I$ has entries
+\begin{equation}
+ G_p(i,j)=
+ \frac{\cosh((\min(i,j)+1/2)\mu)\cosh((n-\max(i,j)-1/2)\mu)}
+ {\sinh\mu\,\sinh(n\mu)} . \label{eq:gridgreen}
+\end{equation}
+Indeed $2\cosh\mu=2+t^2$ gives the interior recurrence on either
+side of $j$. The two factors extend evenly across the left and
+right end faces respectively. At $j$ the jump numerator is
+$\cosh((j+3/2)\mu)\cosh((n-j-1/2)\mu)
+-\cosh((j+1/2)\mu)\cosh((n-j-3/2)\mu)
+=\sinh\mu\,\sinh(n\mu)$, also at the ends using the even extensions.
+
+The map $v\mapsto 2\operatorname{arsinh}(\sin(\pi v/2))$ is concave
+on $[0,1]$ by composition of increasing concave functions. Consequently
+\begin{equation}
+ \mu_p\ge 2\log(1+\sqrt2)\,p/n\ge 7p/(4n),
+ \qquad t_p\le\pi p/n . \label{eq:griddecay}
+\end{equation}
+
+\subsection{A central pair that no unit boundary drive can separate well}
+
+Take rightward horizontal edges $e,f$ with initial vertices as follows.
+\[
+ \begin{array}{c|cc}
+       & e & f\\ \hline
+ n=2j+1 &(j-1,j)&(j,j)\\
+ n=2j   &(j-1,j-1)&(j-1,j).
+ \end{array}
+\]
+Reflection gives $\alpha_e=\alpha_f\le5/2$. For each boundary vertex
+$s$ let $u_s$ solve $Lu_s=\delta_s-\mathbf{1}/n^2$. To bound the
+average $A_s=(\nabla_eu_s+\nabla_fu_s)/2$ and difference
+$B_s=\nabla_eu_s-\nabla_fu_s$, use coordinates $(r,d)$ along and
+inward from a side containing $s=(r_s,0)$. Since
+$L=P\otimes I+I\otimes P$, expansion in $r$ gives
+\begin{align*}
+ u_s(r,d)&=w(d)+\frac2n\sum_{p=1}^{n-1} C_p(r_s) C_p(r)g_p(d),\\
+ w(d)-w(d+1)&=(n-1-d)/n^2,\qquad
+ g_p(d)=G_p(d,0)=\frac{\cosh((n-1/2-d)\mu)}{t\sinh(n\mu)},\\
+ g_p(d)-g_p(d+1)&=\frac{\sinh((n-1-d)\mu)}{\sinh(n\mu)} .
+\end{align*}
+The constant-mode contributions to $|A_s|,|B_s|$ are bounded by
+$1/(2n),1/n^2$ respectively, and both vanish for tangential edges.
+
+For clarity the following table gives the absolute contributions
+from $C_p(r)g_p(d)$ before the factor $2 C_p(r_s)/n$. Use
+$S=1/(2\sinh(n\mu/2))$, $H=1/(2\cosh(n\mu/2))$,
+$U=\cosh(\mu/2)$, $V=\cos(\theta/2)$, and let $O,E$ be the
+indicators of odd and even $p$.
+\[
+ \begin{array}{c|c|cc}
+  \text{direction relative to source side}& n & |A|\text{ term}& |B|\text{ term}\\ \hline
+  \text{tangential}&\text{odd}& O V S&E t S\\
+  \text{tangential}&\text{even}& O U S&O t H\\
+  \text{normal}&\text{odd}& E U H&E t S\\
+  \text{normal}&\text{even}& E V H&O t H
+ \end{array}
+\]
+For example, a tangential drop is $t\sin(\theta(r+1))g_p(d)$.
+Averaging two consecutive such sines for odd $n$ gives
+$\sin(\pi p/2)V$, while differencing gives $\pm\cos(\pi p/2)t$.
+For even $n$ the two depths differ by one, so the average of the
+two cosh numerators is $\cosh(n\mu/2)U$ and the difference is
+$\pm \sinh(n\mu/2)t$. For normal edges use the displayed difference
+of $g_p$ with the same addition identities.
+
+Set $q_p=\exp(-n\mu_p/2)$. By \eqref{eq:griddecay},
+$q_p\le(\sqrt2-1)^p\le a^p$ for $a=5/12$. For the first term we get
+$q_1\le \exp(-3\operatorname{arsinh}(1/2))<1/4$ by the same
+concavity applied on $[0,1/3]$. We have $S=q_p/(1-q_p^2)$,
+$H\le q_p$, $U\le\sqrt2$. Summing the average column gives
+\begin{align*}
+ n|A_s|
+ &\le
+ \max\left\{2\sqrt2\left(\frac4{15}
+      +\frac{a^3}{(1-a^2)(1-a^6)}\right),
+      \frac12+2\sqrt2\,\frac{a^2}{1-a^2}\right\}<\frac{11}{10}.
+\end{align*}
+For the difference column, summing even modes or odd modes gives
+respectively
+\[
+ \sum_{p\ {\rm even}}p S\le\frac{2a^2}{(1-a^2)^2(1-a^4)}<\frac{11}{20},
+ \qquad
+ \sum_{p\ {\rm odd}}p H\le\frac14+\frac{a^3(3-a^2)}{(1-a^2)^2}<\frac{11}{20}.
+\]
+Thus $n^2|B_s|\le1+11\pi/10$. A unit boundary load is represented
+by $\sum_s b_s u_s$ up to a constant, so the two bounds for a unit
+load are at most twice those for a single $s$. Factoring the
+difference of squares now gives
+\[
+ |D_b(e)-D_b(f)|\le \frac{20(11/10)(1+11\pi/10)}{n^3}
+ < \frac{100}{n^3}.
+\]
+
+\subsection{A sharper obstruction in a gap between contacts}
+
+List the occupied columns together with $0,m$ in increasing order,
+omitting duplicates. Some consecutive columns differ by an integer
+$\ell\ge\lceil (n-1)/(2k+1)\rceil$. If $D=\lfloor(\ell-1)/2\rfloor
+\ge1$, take two adjacent middle columns $x,x+1$ in that gap.
+Both are at distance at least $D$ from every listed column.
+Compare the edges $e_x,e_{x+1}$ from row $0$ to row $1$ in these
+columns. Both border two squares.
+
+For a unit source at $(s,r)$ with a uniform sink, expand in $y$.
+The constant mode drops out of the vertical voltage. At column $i$
+the drop is
+\[
+ Z_i(s,r)=\frac2n\sum_{p=1}^{n-1} C_p(r)h_p G_p(i,s),
+ \qquad h_p=C_p(0)-C_p(1)=t\sin\theta.
+\]
+Thus $|h_p|\le t^2$ and $|h_p|\le2$. For $i=x,x+1$, the product
+of coshes in \eqref{eq:gridgreen} is at most
+$\cosh((n-D)\mu)$. Since $\sinh\mu\ge t$ and $D\le n/2$,
+\[
+ |G_p(i,s)|\le\frac{e^{-D\mu}}{t}
+ \frac{1+e^{-n\mu}}{1-e^{-2n\mu}}
+ <\frac5{4t}e^{-D\mu}.
+\]
+The inequality uses $n\mu\ge7/4$. In the difference in $i$, the
+varying cosh factor gives $t$ times a sinh at the midpoint. The
+arguments of this sinh and the unchanged cosh sum to at most
+$(n-D)\mu$, since $s$ lies outside the two columns. Therefore
+\[
+ |G_p(x,s)-G_p(x+1,s)|
+ \le\frac{t\sinh((n-D)\mu)}{\sinh\mu\,\sinh(n\mu)}
+ \le e^{-D\mu}.
+\]
+For $z=7D/(4n)\le7/8$ put $q=e^{-z}$ and
+$A=1-z/2+z^2/12$, $B=A+z$. Then $qB\le A$. Indeed
+$e^z A-B$ and its first two derivatives vanish at zero, while its
+third derivative is $e^z z^2/12\ge0$.
+We give finite sum bounds in a form suitable for exact arithmetic.
+Let $M_j=\sum_{p=1}^{n-1}p^j q^p$ and define
+\[
+ T_0=A,\quad T_1=AB,\quad T_2=AB(A+B),\quad
+ T_3=AB(A^2+4AB+B^2).
+\]
+Then $z^{j+1} M_j\le T_j$ for $j=1,2,3$. To check this, set
+$P_j(i)=\sum_{l=0}^j\binom jl(iz)^{j-l}T_l$. Expansion gives
+\[
+ B P_j(i)=A\big(P_j(i+1)+z^{j+1}(i+1)^j\big).
+\]
+All terms are nonnegative, so
+$P_j(i)q^i-P_j(i+1)q^{i+1}\ge z^{j+1}(i+1)^j q^{i+1}$.
+Summing telescopes to the required upper bound $P_j(0)=T_j$.
+In particular,
+\begin{align*}
+ z^2M_1 &\le 1-z^2/12+z^4/144\le 1,\\
+ z^3M_2 &\le 2+z^6/864\le 2.002,\\
+ z^4M_3 &\le 6+z^4/24+z^8/3456\le 7 .
+\end{align*}
+Also $q(1+z)\le1$, so $q^2(1+2z)\le1$ and
+$\sum_{p=1}^{n-1}q^{2p}\le1/(2z)$ by the same telescoping argument.
+
+Write $a_i=\nabla_{e_i}u_b$ for any allowed unit load.
+Summing the bounds with $\|b\|_1\le2$ and \eqref{eq:griddecay} gives
+\[
+ |a_i|\le\frac{5\pi}{n^2 z^2}<\frac{5.2}{D^2}, \qquad
+ |a_x-a_{x+1}|\le\frac{8.008\pi^2}{n^3 z^3}<\frac{15}{D^3}.
+\]
+The denominators must also be compared. Applying the same expansion
+to the two endpoints of the fault itself gives
+\begin{align*}
+ R_{e_i}&=\frac2n\sum_{p=1}^{n-1} h_p^2 G_p(i,i),\\
+ G_p(x+1,x+1)-G_p(x,x)&=
+       \frac{\sinh((2x+2-n)\mu)}{\sinh(n\mu)} .
+\end{align*}
+The second equality follows by the product-to-sum identity in
+\eqref{eq:gridgreen}. Its absolute value is at most $e^{-2D\mu}$
+because both columns are at least $D$ from the ends. Consequently
+\[
+ |R_{e_x}-R_{e_{x+1}}|\le\frac8n\sum_{p=1}^{n-1}e^{-2pz}
+ \le\frac{16}{7D}.
+\]
+Using $|\alpha_e-\alpha_f|=\alpha_e\alpha_f|R_e-R_f|$ and
+$\alpha_{e_i}\le5/2$, we conclude
+\[
+ |D_b(e_x)-D_b(e_{x+1})|
+ \le\frac{5\cdot5.2\cdot15+(5/2)^2(5.2)^2\,16/7}{D^5}
+ <\frac{800}{D^5}.
+\]
+This pair works simultaneously for every permitted load and
+$D\ge d_k$. This completes the proof of Theorem~\ref{thm:gridbounds}.
+
+\subsection{Unknown loss of conductance hides one more power of distance}
+\label{sec:gridvar}
+
+Now allow one edge to lose an unknown fraction $\lambda\in[1/10,1]$
+of its conductance. Its power change for load $b$ is
+\[
+ D_b(e,\lambda)=\gamma_e(\lambda)(\nabla_eu_b)^2,\qquad
+ \gamma_e(\lambda)=\frac{\lambda}{1-\lambda R_e}.
+\]
+Write $\Delta_k^{\rm var}(n)$ and $\Delta_{\rm all}^{\rm var}(n)$
+for the separations when minimizing over distinct edge locations
+and independent admissible losses at those locations. The goal is
+to recover the location. Losses at one and the same edge are not
+compared.
+
+\begin{theorem}[Unknown severity]
+\label{thm:gridvar}
+For $n\ge3$,
+\[
+ \frac{1}{20n^3}\le \Delta_{\rm all}^{\rm var}(n)\le\frac5{n^3},
+ \qquad
+ \Delta_k^{\rm var}(n)\le\frac{610}{d_k^6}\quad(d_k\ge1).
+\]
+The first upper bound holds for arbitrary unit boundary loads.
+The second holds with arbitrary unit loads supported collectively on
+at most $2k$ columns. A constant fraction of the complete boundary
+separation now requires $k=\Omega(n^{1/2})$ ordinary pairs.
+\end{theorem}
+
+\begin{proof}
+In \eqref{eq:gridpol} and the lower-bound argument replace the two
+$\alpha$'s by their respective $\gamma$'s. Only the lower bound on
+the surviving factor is needed. It changes from $2$ to $1/10$.
+In the central construction choose both gains equal to $1/8$ by
+setting $\lambda=1/(8+R_e)$ for each candidate. Since $0<R_e<1$,
+these losses are admissible. This replaces the factor $5/2$ by
+$1/8$ in the central estimate.
+
+Use the same empty gap as before, this time comparing two vertical
+edges in column $x$. Let $e$ go from row $0$ to $1$, and $f$ from
+row $1$ to $2$. Set $\lambda_e=1/(1+R_e)$ and
+$\lambda_f=1/(4+R_f)$, admissible choices with gains $1$ and $1/4$.
+Write $a=\nabla_e u_b$, $a'=\nabla_f u_b$.
+In the formula for the drop, the factor $h_p$ for $e$ becomes
+\[
+ C_p(1)-C_p(2)=2\cos\theta\,h_p
+\]
+for $f$. Hence $|a|,|a'/2|\le5.2/D^2$, and the factor for $a-a'/2$
+is $(1-\cos\theta)h_p=t^2 h_p/2$. This extra cancellation holds for
+every load simultaneously. The same Green
+function bound and the preceding estimate for $M_3$ give
+\[
+ |a-a'/2|\le\frac{5\pi^3}{2n^4}M_3
+ \le\frac{35\pi^3}{2}\left(\frac47\right)^4 D^{-4}.
+\]
+Multiply by $|a+a'/2|\le 10.4 D^{-2}$ to get
+$|D_b(e,\lambda_e)-D_b(f,\lambda_f)|<610D^{-6}$ as claimed.
+The contact count follows by comparing this bound with the lower
+bound and using $d_k\ge(n-1)/(2(2k+1))-1$.
+\end{proof}

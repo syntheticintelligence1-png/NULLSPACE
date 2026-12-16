@@ -1,0 +1,602 @@
+[
+  {
+    "db": 40,
+    "kind": "cancel",
+    "status": "UNIQUE",
+    "assigned": 0,
+    "single": "UNIQUE",
+    "count": 30
+  },
+  {
+    "db": 40,
+    "kind": "extra",
+    "status": "UNIQUE",
+    "assigned": 3,
+    "single": "REJECT",
+    "count": 30
+  },
+  {
+    "db": 40,
+    "kind": "mirrorHi",
+    "status": "REJECT",
+    "assigned": -1,
+    "single": "REJECT",
+    "count": 30
+  },
+  {
+    "db": 40,
+    "kind": "mirrorLo",
+    "status": "REJECT",
+    "assigned": -1,
+    "single": "REJECT",
+    "count": 30
+  },
+  {
+    "db": 40,
+    "kind": "model",
+    "status": "UNIQUE",
+    "assigned": -1,
+    "single": "REJECT",
+    "count": 1410
+  },
+  {
+    "db": 40,
+    "kind": "model",
+    "status": "UNIQUE",
+    "assigned": -1,
+    "single": "UNIQUE",
+    "count": 4230
+  },
+  {
+    "db": 40,
+    "kind": "offband",
+    "status": "REJECT",
+    "assigned": -1,
+    "single": "REJECT",
+    "count": 30
+  },
+  {
+    "db": 40,
+    "kind": "partial",
+    "status": "REJECT",
+    "assigned": -1,
+    "single": "REJECT",
+    "count": 3
+  },
+  {
+    "db": 40,
+    "kind": "partial",
+    "status": "UNIQUE",
+    "assigned": 0,
+    "single": "UNIQUE",
+    "count": 27
+  },
+  {
+    "db": 40,
+    "kind": "ref0",
+    "status": "UNIQUE",
+    "assigned": 0,
+    "single": "UNIQUE",
+    "count": 30
+  },
+  {
+    "db": 40,
+    "kind": "ref1",
+    "status": "UNIQUE",
+    "assigned": 1,
+    "single": "UNIQUE",
+    "count": 30
+  },
+  {
+    "db": 40,
+    "kind": "ref2",
+    "status": "UNIQUE",
+    "assigned": 2,
+    "single": "UNIQUE",
+    "count": 30
+  },
+  {
+    "db": 40,
+    "kind": "severe",
+    "status": "REJECT",
+    "assigned": -1,
+    "single": "REJECT",
+    "count": 30
+  },
+  {
+    "db": 40,
+    "kind": "swap",
+    "status": "UNIQUE",
+    "assigned": 1,
+    "single": "UNIQUE",
+    "count": 30
+  },
+  {
+    "db": 40,
+    "kind": "twice",
+    "status": "UNIQUE",
+    "assigned": 2,
+    "single": "UNIQUE",
+    "count": 30
+  },
+  {
+    "db": 45,
+    "kind": "cancel",
+    "status": "UNIQUE",
+    "assigned": 0,
+    "single": "UNIQUE",
+    "count": 30
+  },
+  {
+    "db": 45,
+    "kind": "extra",
+    "status": "UNIQUE",
+    "assigned": 3,
+    "single": "REJECT",
+    "count": 30
+  },
+  {
+    "db": 45,
+    "kind": "mirrorHi",
+    "status": "REJECT",
+    "assigned": -1,
+    "single": "REJECT",
+    "count": 30
+  },
+  {
+    "db": 45,
+    "kind": "mirrorLo",
+    "status": "REJECT",
+    "assigned": -1,
+    "single": "REJECT",
+    "count": 30
+  },
+  {
+    "db": 45,
+    "kind": "model",
+    "status": "UNIQUE",
+    "assigned": -1,
+    "single": "REJECT",
+    "count": 1410
+  },
+  {
+    "db": 45,
+    "kind": "model",
+    "status": "UNIQUE",
+    "assigned": -1,
+    "single": "UNIQUE",
+    "count": 4230
+  },
+  {
+    "db": 45,
+    "kind": "offband",
+    "status": "REJECT",
+    "assigned": -1,
+    "single": "REJECT",
+    "count": 30
+  },
+  {
+    "db": 45,
+    "kind": "partial",
+    "status": "REJECT",
+    "assigned": -1,
+    "single": "REJECT",
+    "count": 3
+  },
+  {
+    "db": 45,
+    "kind": "partial",
+    "status": "UNIQUE",
+    "assigned": 0,
+    "single": "UNIQUE",
+    "count": 27
+  },
+  {
+    "db": 45,
+    "kind": "ref0",
+    "status": "UNIQUE",
+    "assigned": 0,
+    "single": "UNIQUE",
+    "count": 30
+  },
+  {
+    "db": 45,
+    "kind": "ref1",
+    "status": "UNIQUE",
+    "assigned": 1,
+    "single": "UNIQUE",
+    "count": 30
+  },
+  {
+    "db": 45,
+    "kind": "ref2",
+    "status": "UNIQUE",
+    "assigned": 2,
+    "single": "UNIQUE",
+    "count": 30
+  },
+  {
+    "db": 45,
+    "kind": "severe",
+    "status": "REJECT",
+    "assigned": -1,
+    "single": "REJECT",
+    "count": 30
+  },
+  {
+    "db": 45,
+    "kind": "swap",
+    "status": "UNIQUE",
+    "assigned": 1,
+    "single": "UNIQUE",
+    "count": 30
+  },
+  {
+    "db": 45,
+    "kind": "twice",
+    "status": "UNIQUE",
+    "assigned": 2,
+    "single": "UNIQUE",
+    "count": 30
+  },
+  {
+    "db": 50,
+    "kind": "cancel",
+    "status": "UNIQUE",
+    "assigned": 0,
+    "single": "UNIQUE",
+    "count": 30
+  },
+  {
+    "db": 50,
+    "kind": "extra",
+    "status": "UNIQUE",
+    "assigned": 3,
+    "single": "REJECT",
+    "count": 30
+  },
+  {
+    "db": 50,
+    "kind": "mirrorHi",
+    "status": "REJECT",
+    "assigned": -1,
+    "single": "REJECT",
+    "count": 30
+  },
+  {
+    "db": 50,
+    "kind": "mirrorLo",
+    "status": "REJECT",
+    "assigned": -1,
+    "single": "REJECT",
+    "count": 30
+  },
+  {
+    "db": 50,
+    "kind": "model",
+    "status": "UNIQUE",
+    "assigned": -1,
+    "single": "REJECT",
+    "count": 1410
+  },
+  {
+    "db": 50,
+    "kind": "model",
+    "status": "UNIQUE",
+    "assigned": -1,
+    "single": "UNIQUE",
+    "count": 4230
+  },
+  {
+    "db": 50,
+    "kind": "offband",
+    "status": "REJECT",
+    "assigned": -1,
+    "single": "REJECT",
+    "count": 30
+  },
+  {
+    "db": 50,
+    "kind": "partial",
+    "status": "REJECT",
+    "assigned": -1,
+    "single": "REJECT",
+    "count": 3
+  },
+  {
+    "db": 50,
+    "kind": "partial",
+    "status": "UNIQUE",
+    "assigned": 0,
+    "single": "UNIQUE",
+    "count": 27
+  },
+  {
+    "db": 50,
+    "kind": "ref0",
+    "status": "UNIQUE",
+    "assigned": 0,
+    "single": "UNIQUE",
+    "count": 30
+  },
+  {
+    "db": 50,
+    "kind": "ref1",
+    "status": "UNIQUE",
+    "assigned": 1,
+    "single": "UNIQUE",
+    "count": 30
+  },
+  {
+    "db": 50,
+    "kind": "ref2",
+    "status": "UNIQUE",
+    "assigned": 2,
+    "single": "UNIQUE",
+    "count": 30
+  },
+  {
+    "db": 50,
+    "kind": "severe",
+    "status": "REJECT",
+    "assigned": -1,
+    "single": "REJECT",
+    "count": 30
+  },
+  {
+    "db": 50,
+    "kind": "swap",
+    "status": "UNIQUE",
+    "assigned": 1,
+    "single": "UNIQUE",
+    "count": 30
+  },
+  {
+    "db": 50,
+    "kind": "twice",
+    "status": "UNIQUE",
+    "assigned": 2,
+    "single": "UNIQUE",
+    "count": 30
+  },
+  {
+    "db": 55,
+    "kind": "cancel",
+    "status": "UNIQUE",
+    "assigned": 0,
+    "single": "UNIQUE",
+    "count": 30
+  },
+  {
+    "db": 55,
+    "kind": "extra",
+    "status": "UNIQUE",
+    "assigned": 3,
+    "single": "REJECT",
+    "count": 30
+  },
+  {
+    "db": 55,
+    "kind": "mirrorHi",
+    "status": "REJECT",
+    "assigned": -1,
+    "single": "REJECT",
+    "count": 30
+  },
+  {
+    "db": 55,
+    "kind": "mirrorLo",
+    "status": "REJECT",
+    "assigned": -1,
+    "single": "REJECT",
+    "count": 30
+  },
+  {
+    "db": 55,
+    "kind": "model",
+    "status": "UNIQUE",
+    "assigned": -1,
+    "single": "REJECT",
+    "count": 1410
+  },
+  {
+    "db": 55,
+    "kind": "model",
+    "status": "UNIQUE",
+    "assigned": -1,
+    "single": "UNIQUE",
+    "count": 4230
+  },
+  {
+    "db": 55,
+    "kind": "offband",
+    "status": "REJECT",
+    "assigned": -1,
+    "single": "REJECT",
+    "count": 30
+  },
+  {
+    "db": 55,
+    "kind": "partial",
+    "status": "REJECT",
+    "assigned": -1,
+    "single": "REJECT",
+    "count": 3
+  },
+  {
+    "db": 55,
+    "kind": "partial",
+    "status": "UNIQUE",
+    "assigned": 0,
+    "single": "UNIQUE",
+    "count": 27
+  },
+  {
+    "db": 55,
+    "kind": "ref0",
+    "status": "UNIQUE",
+    "assigned": 0,
+    "single": "UNIQUE",
+    "count": 30
+  },
+  {
+    "db": 55,
+    "kind": "ref1",
+    "status": "UNIQUE",
+    "assigned": 1,
+    "single": "UNIQUE",
+    "count": 30
+  },
+  {
+    "db": 55,
+    "kind": "ref2",
+    "status": "UNIQUE",
+    "assigned": 2,
+    "single": "UNIQUE",
+    "count": 30
+  },
+  {
+    "db": 55,
+    "kind": "severe",
+    "status": "REJECT",
+    "assigned": -1,
+    "single": "REJECT",
+    "count": 30
+  },
+  {
+    "db": 55,
+    "kind": "swap",
+    "status": "UNIQUE",
+    "assigned": 1,
+    "single": "UNIQUE",
+    "count": 30
+  },
+  {
+    "db": 55,
+    "kind": "twice",
+    "status": "UNIQUE",
+    "assigned": 2,
+    "single": "UNIQUE",
+    "count": 30
+  },
+  {
+    "db": 60,
+    "kind": "cancel",
+    "status": "UNIQUE",
+    "assigned": 0,
+    "single": "UNIQUE",
+    "count": 30
+  },
+  {
+    "db": 60,
+    "kind": "extra",
+    "status": "UNIQUE",
+    "assigned": 3,
+    "single": "REJECT",
+    "count": 30
+  },
+  {
+    "db": 60,
+    "kind": "mirrorHi",
+    "status": "REJECT",
+    "assigned": -1,
+    "single": "REJECT",
+    "count": 30
+  },
+  {
+    "db": 60,
+    "kind": "mirrorLo",
+    "status": "REJECT",
+    "assigned": -1,
+    "single": "REJECT",
+    "count": 30
+  },
+  {
+    "db": 60,
+    "kind": "model",
+    "status": "UNIQUE",
+    "assigned": -1,
+    "single": "REJECT",
+    "count": 1410
+  },
+  {
+    "db": 60,
+    "kind": "model",
+    "status": "UNIQUE",
+    "assigned": -1,
+    "single": "UNIQUE",
+    "count": 4230
+  },
+  {
+    "db": 60,
+    "kind": "offband",
+    "status": "REJECT",
+    "assigned": -1,
+    "single": "REJECT",
+    "count": 30
+  },
+  {
+    "db": 60,
+    "kind": "partial",
+    "status": "REJECT",
+    "assigned": -1,
+    "single": "REJECT",
+    "count": 3
+  },
+  {
+    "db": 60,
+    "kind": "partial",
+    "status": "UNIQUE",
+    "assigned": 0,
+    "single": "UNIQUE",
+    "count": 27
+  },
+  {
+    "db": 60,
+    "kind": "ref0",
+    "status": "UNIQUE",
+    "assigned": 0,
+    "single": "UNIQUE",
+    "count": 30
+  },
+  {
+    "db": 60,
+    "kind": "ref1",
+    "status": "UNIQUE",
+    "assigned": 1,
+    "single": "UNIQUE",
+    "count": 30
+  },
+  {
+    "db": 60,
+    "kind": "ref2",
+    "status": "UNIQUE",
+    "assigned": 2,
+    "single": "UNIQUE",
+    "count": 30
+  },
+  {
+    "db": 60,
+    "kind": "severe",
+    "status": "REJECT",
+    "assigned": -1,
+    "single": "REJECT",
+    "count": 30
+  },
+  {
+    "db": 60,
+    "kind": "swap",
+    "status": "UNIQUE",
+    "assigned": 1,
+    "single": "UNIQUE",
+    "count": 30
+  },
+  {
+    "db": 60,
+    "kind": "twice",
+    "status": "UNIQUE",
+    "assigned": 2,
+    "single": "UNIQUE",
+    "count": 30
+  }
+]

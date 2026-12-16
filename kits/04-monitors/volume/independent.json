@@ -1,0 +1,49 @@
+[
+  {
+    "test": "3D sparse",
+    "cells": 12288,
+    "lateral": false,
+    "load": false,
+    "max_delta": 5.30985940978765e-10,
+    "residual": 1.1652744342981548e-11
+  },
+  {
+    "test": "3D sparse",
+    "cells": 12288,
+    "lateral": false,
+    "load": true,
+    "max_delta": 5.358247857851147e-10,
+    "residual": 1.1758549512502938e-11
+  },
+  {
+    "test": "3D sparse",
+    "cells": 12288,
+    "lateral": true,
+    "load": false,
+    "max_delta": 5.856354850097479e-10,
+    "residual": 1.1650428196625704e-11
+  },
+  {
+    "test": "3D sparse",
+    "cells": 12288,
+    "lateral": true,
+    "load": true,
+    "max_delta": 5.958389026625151e-10,
+    "residual": 1.1828619648715638e-11
+  },
+  {
+    "test": "two Schur factorizations",
+    "cells": 98304,
+    "max_delta": 2.0079938969733145e-11
+  },
+  {
+    "test": "two Schur factorizations",
+    "cells": 786432,
+    "max_delta": 1.1141310096718371e-10
+  },
+  {
+    "test": "two Schur factorizations",
+    "cells": 6291456,
+    "max_delta": 7.989910955075175e-10
+  }
+]

@@ -1,0 +1,154 @@
+\section{Reducing contact error at two passive disks}
+\label{sec:passivedisk}
+
+Use the half-space setting and operators of
+Section~\ref{sec:disklift}. Fix a body, disks $D_i=a_i+hD$ and
+a balanced current $I$ with $\|I\|_\infty\le1$ and $I_p=I_q=0$
+at two distinct disks. For $j=p,q$ define the incident field from
+uniform current densities by
+\[
+ f_j^0(X)=\sum_{i\ne j}\frac{I_i}{\pi h^2}\int_{D_i}G(X,Y)\,dY
+ \qquad (X\text{ near }a_j).
+\]
+Compare contact vectors $z,z'$ with all entries at least $s\ge0$,
+identical outside $\{p,q\}$, and
+$|z_j-z'_j|\le\omega\max(z_j,z'_j)$ for $j=p,q$, where
+$0\le\omega\le1$. Put
+\[
+       \chi=\frac{h}{h+s},\qquad \beta=h^2\chi.
+\]
+
+\paragraph{Passive disk estimate.}
+Suppose that at each $a_j$, $j=p,q$, the absolute values of all
+planar partial derivatives of $f_j^0$ of orders one through four
+are at most $a$. Then for all sufficiently small $h$,
+\begin{equation}
+ \big|(U_p-U_q)-(U'_p-U'_q)\big|
+     \le C\omega\beta(a+\beta+h^4).
+ \label{eq:passivedisk}
+\end{equation}
+The weaker bound $C\omega\beta(a+\beta+h^3)$ holds if only the
+following four quantities per disk are bounded in absolute value
+by $a$
+\begin{equation}
+  \partial_1 f_j^0,\quad \partial_2 f_j^0,\quad
+  \Delta_\parallel f_j^0,\quad \Delta_\parallel^2 f_j^0
+   \qquad\text{at }a_j ,
+ \label{eq:passivefour}
+\end{equation}
+where $\Delta_\parallel=\partial_1^2+\partial_2^2$.
+The constants and radius threshold are uniform in all contacts,
+$s,\omega$ and the stated drives under the fixed bounds of
+Section~\ref{sec:disklift}.
+
+\paragraph{Proof.}
+Write $P_\infty I=(I_i/\pi)_i$ in unit-disk coordinates, and keep
+$P,K$ from \eqref{eq:liftq}. By \eqref{eq:driftprofiles} and the
+concavity estimate in Section~\ref{sec:driftup},
+\begin{align*}
+ \|P-P_\infty\|+\|K\| &\le C\chi,\\
+ \|P-P'\|+\|K-K'\| &\le C\omega\chi .
+\end{align*}
+Here the output norms are in the product of the test duals $X^*$,
+and the input norm for $K$ is in the product of copies of $X$.
+For the first inequality take the limit of infinite contact in
+\eqref{eq:driftprofiles}. The large-contact resolvent there gives
+$\rho_\infty=1/\pi$, $K_\infty=0$, and
+$c_\lambda\le C/(1+\lambda)$. In particular these estimates also
+apply when $s=0$.
+
+\paragraph{An estimate on fixed neighborhoods.}
+Let $\mathcal Y$ be the product of the spaces of bounded even
+harmonic functions on fixed smaller balls about $a_j$, with the
+maximum supremum norm. Use $T_h f=(f_j(a_j+h\,\cdot))_j$ in
+the product of copies of $X$. Define $L_h$ by
+\[
+ (L_h b)_j(X)=\sum_i
+   \big\langle b_i,\,G_{ji}(X,a_i+h\,\cdot)\big\rangle,
+ \qquad
+ G_{ji}=\begin{cases}
+      G &j\ne i,\\
+      H &j=i .
+   \end{cases}
+\]
+Use the separate even harmonic extensions of
+Section~\ref{sec:disklift}. Thus $T_h L_h=\mathcal H$, and
+$L_h$ takes values in $\mathcal Y$. The exact regular incident
+field satisfies
+\[
+   f=L_h P I-(h/\alpha)L_h K T_h f,\qquad
+   U_j=d_jI_j+\langle\rho_{\lambda_j},(T_h f)_j\rangle .
+\]
+Indeed $f=L_h b$ for the exact scaled flux $b$ in
+\eqref{eq:liftq}. Put $f^0=L_hP_\infty I$, which agrees with the
+displayed uniform field at each passive disk.
+
+The operator $L_h$ is bounded independently of $h$. On a tuple of
+zero-mass outputs it has norm $O(h)$ by subtracting the source
+center value in every kernel. If the first moments also vanish
+the norm is $O(h^2)$ by subtracting the linear term as well.
+These Taylor bounds hold in $X$ by interior estimates on the
+fixed neighborhoods. Similarly $T_h f$ after subtraction of the
+individual center values is $O(h\|f\|_{\mathcal Y})$.
+Since $K$ kills constants and has zero-mass output,
+$\|L_h K T_h\|\le Ch^2\chi$. Since the profiles are radial and
+have mass one,
+$\|L_h(P-P_\infty)\|\le Ch^2\chi$. A Neumann series now gives
+\[
+    \|f\|_{\mathcal Y}\le C,\qquad
+    \|f-f^0\|_{\mathcal Y}\le C\beta ,
+\]
+and the same estimates for $f'$. On smaller fixed balls these
+bounds hold for each fixed number of derivatives. In particular
+the prescribed derivatives or combinations for $f'$ are bounded
+at the passive centers by $C(a+\beta)$.
+
+\paragraph{Propagation of a passive contact change.}
+The identity $(P-P')I=0$ gives
+\[
+ f-f'=-(h/\alpha)
+   \big(\operatorname{Id}+(h/\alpha)L_h K T_h\big)^{-1}
+            L_h(K-K')T_h f'.
+\]
+Only the two passive inputs contribute. Under the full derivative
+hypothesis, each of them after subtracting its constant term has
+$X$ norm at most $C(h(a+\beta)+h^5)$ by Taylor expansion through
+degree four. Indeed the even harmonic extension determines every
+normal derivative from tangential ones of the same total order,
+using $\partial_3^2=-\Delta_\parallel$ on harmonic functions.
+The extra factor $h$ from zero output mass gives
+\[
+    \|f-f'\|_{\mathcal Y}
+          \le C\omega\chi h^3(a+\beta+h^4).
+\]
+Under \eqref{eq:passivefour} expand the input through degree two.
+The linear term is still $O(h(a+\beta))$, and the remainder
+is $O(h^3)$. The quadratic term is $O(h^2)$ and even under
+horizontal reflection $\xi\mapsto-\xi$ on the disk. Both $K$ and
+$K'$ preserve this parity by invariance of the disk equations.
+On that term the output also has zero first moments, so $L_h$
+gains $h^2$. The resulting bound is
+\[
+    \|f-f'\|_{\mathcal Y}
+       \le C\omega\chi\big(h^3(a+\beta)+h^5\big).
+\]
+
+\paragraph{The voltage averages.}
+At either passive disk the voltage discrepancy is bounded by
+$C\|f-f'\|_{\mathcal Y}$ plus
+$|\langle\rho_{\lambda_j}-\rho_{\lambda'_j},(T_h f')_j\rangle|$.
+The profile difference kills constants and odd degrees. In the
+Taylor polynomial through degree five only the rotational averages
+of degrees two and four remain. On the plane these are
+\[
+  \frac{h^2|\xi|^2}{4}\Delta_\parallel f'_j(a_j),\qquad
+  \frac{h^4|\xi|^4}{64}\Delta_\parallel^2 f'_j(a_j).
+\]
+This follows by averaging over the circle. Each homogeneous Taylor
+term is harmonic, and its rotational average is the unique even
+harmonic polynomial with the displayed trace. Thus their $X$ norms
+are bounded by $C(h^2+h^4)(a+\beta)$ under either hypothesis.
+The Taylor remainder is $O(h^6)$ in $X$. Pairing gives the bound
+$C\omega\chi(h^2(a+\beta)+h^6)$. Combining with the propagation
+estimate and taking the difference of the two voltages proves both
+claims. \hfill$\square$

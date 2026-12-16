@@ -1,0 +1,3 @@
+limb products match arbitrary-precision integer tests
+{'drive': 2, 'pin': 16, 'residual': 2.741949512405915e-19, 'q': 0.00010300595038231666, 'nonlinear': 0.042513797482986275, 'radius': 5.48389902481183e-19, 'relative_g': 4.64937852745964e-09, 'absolute_u': 2.7713670367992702e-12, 'lhs_ratio': 0.5426168034333686}
+integer limb dots enabled True pair 4 frequency 0 drive 2

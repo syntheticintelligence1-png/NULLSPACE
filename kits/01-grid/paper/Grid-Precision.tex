@@ -1,0 +1,117 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amsthm,amssymb,mathtools,booktabs,microtype,xcolor,graphicx,fancyhdr,titlesec,hyperref}
+\usepackage[letterpaper,top=0.91in,bottom=0.89in,left=0.96in,right=0.96in,headheight=15pt,headsep=18pt,footskip=27pt]{geometry}
+\definecolor{ink}{HTML}{152F40}
+\definecolor{teal}{HTML}{007B70}
+\definecolor{mist}{HTML}{EBF5F3}
+\definecolor{slate}{HTML}{516775}
+\definecolor{rust}{HTML}{BA4026}
+\hypersetup{colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal,pdftitle={The price of sparse contacts in resistor-grid fault localization}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}RESISTOR GRIDS\quad /\quad INVERSE PROBLEMS}
+\fancyhead[R]{\small\sffamily\color{slate}RESEARCH DRAFT\quad 15 DEC 2026}
+\fancyfoot[L]{\small\sffamily\color{slate}Single-edge faults\quad $\cdot$\quad Precision and identifiability}
+\fancyfoot[R]{\small\sffamily\color{teal}\bfseries\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{1.6em}
+\raggedbottom
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\titleformat{\section}{\LARGE\sffamily\color{ink}\bfseries}{\textcolor{teal}{\thesection}}{.7em}{}
+\titleformat{\subsection}{\large\sffamily\color{ink}\bfseries}{\textcolor{teal}{\thesubsection}}{.65em}{}
+\titleformat{\paragraph}[runin]{\sffamily\color{ink}\bfseries}{}{0pt}{}
+\titlespacing*{\section}{0pt}{12pt}{8pt}
+\titlespacing*{\subsection}{0pt}{10pt}{4pt}
+\titlespacing*{\paragraph}{0pt}{5pt}{.5em}
+\newcommand{\kicker}[1]{\par\textcolor{teal}{\sffamily\bfseries\small #1}\par}
+\newcommand{\boxnote}[1]{\par\begingroup\setlength{\fboxsep}{9pt}\colorbox{mist}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}\color{ink}#1\end{minipage}}\par\endgroup}
+\newcommand{\code}[1]{{\small\texttt{\detokenize{#1}}}}
+\begin{document}
+\kicker{RESEARCH SUMMARY}
+{\fontsize{25}{28}\selectfont\sffamily\color{ink}\bfseries
+The price of sparse contacts in\\resistor-grid fault localization\par}
+\vspace{5pt}
+A broken conductor can have a unique signature and still be impossible to
+locate with a real meter. This paper quantifies the difference on a square
+mesh of one-ohm resistors. The key objects are the two breaks whose
+readings are hardest to tell apart, with all probes fixed before the break.
+
+\boxnote{\textbf{The precision barrier.}
+The complete set of boundary measurements separates the closest pair
+of breaks at order $n^{-3}$. For any fixed number of ordinary pairs,
+there are two breaks at most $O(n^{-5})$ apart. For losses from 10 to 100 percent,
+the ceiling drops to $O(n^{-6})$. Lean checks all three
+exponents from finite Kirchhoff equations.}
+
+\paragraph{Where the information disappears.}
+Find a long stretch of boundary with no terminal nearby. A current
+from distant contacts flows almost parallel to this side. Move a break
+in the first inward link by one position along the side. Both changes
+in resistance are tiny, and their difference is smaller still. With
+unknown severity, a deeper partial crack can also mimic a shallow one.
+
+\paragraph{What restores it.}
+The analytic construction groups contacts at several spacings.
+It gives matching orders for all sufficiently large budgets, with
+thresholds $n^{2/5}$ for openings and $n^{1/2}$ for unknown losses.
+With distributed perimeter contacts, one drive and three weighted
+voltage sums give full-order precision. Six drives recover this
+order even with arbitrary fixed series resistances at individual contacts.
+
+\vspace{3pt}
+\kicker{CERTIFIED HALF-GAP IN MICRO-OHMS\quad /\quad FULL OPENINGS}
+\includegraphics[width=\linewidth]{margins.pdf}
+\small
+All points above are exact finite optimizations or evaluations. The
+original three are $AB,DC,AE$. They distinguish every break for every
+size $3$ through $1024$ checked here. Their all-size injectivity on the
+unit square remains open. The sharp sampling construction is a written
+proof subject to review. Section~\ref{sec:verification} maps the claims
+to code. No hardware experiment or priority claim is implied.\normalsize
+\vspace{5pt}
+\kicker{READING GUIDE}
+{\small
+\hyperref[sec:bench]{Optimal layouts} \enspace / \enspace
+\hyperref[sec:gridbounds]{Bounds} \enspace / \enspace
+\hyperref[sec:law]{Construction} \enspace / \enspace
+\hyperref[sec:crossover]{Severity} \enspace / \enspace
+\hyperref[sec:coded]{Decoding}\\
+\hyperref[sec:drift]{Drift} \enspace / \enspace
+\hyperref[sec:contacts]{Contacts} \enspace / \enspace \hyperref[sec:ordinary]{Rectangles} \enspace / \enspace
+\hyperref[sec:fixed]{Parity} \enspace / \enspace
+\hyperref[sec:four]{Four pairs} \enspace / \enspace
+\hyperref[sec:anisotropy]{Anisotropy} \enspace / \enspace
+\hyperref[sec:verification]{Verification}}
+\newpage
+\input{bench}
+\clearpage
+\input{bounds}
+\clearpage
+\input{law}
+\clearpage
+\input{crossover}
+\clearpage
+\input{coded}
+\clearpage
+\input{drift}
+\input{twodrift}
+\input{simulation}
+\clearpage
+\input{contacts}
+\clearpage
+\input{three}
+\clearpage
+\input{fixed}
+\clearpage
+\input{four}
+\clearpage
+\input{anisotropic}
+\input{verification}
+\end{document}

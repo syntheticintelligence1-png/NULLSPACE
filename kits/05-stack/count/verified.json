@@ -1,0 +1,140 @@
+{
+  "3": {
+    "nominal_solids_nm": 652400,
+    "intervals_nm": [
+      [
+        643876,
+        660924
+      ],
+      [
+        681876,
+        702924
+      ],
+      [
+        719876,
+        744924
+      ],
+      [
+        757876,
+        786924
+      ]
+    ],
+    "adjacent_gaps_nm": [
+      20952,
+      16952,
+      12952
+    ],
+    "first_error_collision_nm": 8476,
+    "common_record_nm": 751400,
+    "critical_solid_fraction": "65/3262",
+    "critical_gap_halfwidth_nm": "22952/5",
+    "checked_codewords": 2308,
+    "unique_masks": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "ambiguous_masks": []
+  },
+  "4": {
+    "nominal_solids_nm": 878200,
+    "intervals_nm": [
+      [
+        867418,
+        888982
+      ],
+      [
+        905418,
+        930982
+      ],
+      [
+        943418,
+        972982
+      ],
+      [
+        981418,
+        1014982
+      ],
+      [
+        1019418,
+        1056982
+      ]
+    ],
+    "adjacent_gaps_nm": [
+      16436,
+      12436,
+      8436,
+      4436
+    ],
+    "first_error_collision_nm": 4218,
+    "common_record_nm": 1017200,
+    "critical_solid_fraction": "55/4391",
+    "critical_gap_halfwidth_nm": "18436/7",
+    "checked_codewords": 3695,
+    "unique_masks": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      12,
+      14,
+      15
+    ],
+    "ambiguous_masks": [
+      11,
+      13
+    ]
+  },
+  "5": {
+    "nominal_solids_nm": 1104000,
+    "intervals_nm": [
+      [
+        1090960,
+        1117040
+      ],
+      [
+        1128960,
+        1159040
+      ],
+      [
+        1166960,
+        1201040
+      ],
+      [
+        1204960,
+        1243040
+      ],
+      [
+        1242960,
+        1285040
+      ],
+      [
+        1280960,
+        1327040
+      ]
+    ],
+    "adjacent_gaps_nm": [
+      11920,
+      7920,
+      3920,
+      -80,
+      -4080
+    ],
+    "first_error_collision_nm": 0,
+    "common_record_nm": 1283000,
+    "critical_solid_fraction": "3/368",
+    "critical_gap_halfwidth_nm": "4640/3"
+  }
+}

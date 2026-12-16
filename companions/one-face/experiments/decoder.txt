@@ -1,0 +1,13 @@
+One-face synthetic localization at n=16, seed=29165519
+21 fixed drives, 237 ordered triples including the anchor, 11520 candidate edges
+Independent series contacts sampled log-uniformly on [0.08,12].
+Coordinates denote the first endpoint and axis of a positive step.
+The last columns give Euclidean distances between unit directions.
+  actual edge    recovered edge    loss    bulk    max|output|   nearest   runner-up
+ ( 1, 1,14,x)   ( 1, 1,14,x)    0.62622  1.37    1.374e-09    7.72e-09   9.37e-03
+ ( 3, 2,13,x)   ( 3, 2,13,x)    0.18742  1.37    1.356e-09    1.04e-08   8.01e-03
+ ( 0, 0,14,z)   ( 0, 0,14,z)    0.10000  1.82    6.506e-11    5.40e-07   5.10e-03
+ ( 3, 6, 7,y)   ( 3, 6, 7,y)    0.45000  1.23    4.517e-08    1.19e-09   5.53e-02
+ ( 9, 6, 0,x)   ( 9, 6, 0,x)    1.00000  1.71    2.075e-06    9.80e-12   3.64e-01
+ ( 8, 7, 5,z)   ( 8, 7, 5,z)    0.62000  1.14    2.396e-08    6.94e-09   9.55e-02
+Both angular and clipped-segment decoders recovered all 6 locations. No added meter noise.

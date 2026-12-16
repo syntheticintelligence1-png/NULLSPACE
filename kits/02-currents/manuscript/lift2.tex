@@ -1,0 +1,292 @@
+\section{Passing to finite electrodes with unknown contacts}
+\label{sec:disklift}
+
+This section proves a uniform perturbation estimate for the complete
+electrode model. The contact resistivities may differ between candidate
+configurations. Within a single measured response matrix each
+resistivity is fixed, constant over its own disk. We allow every
+$0\le z_i<\infty$, including the ideal shunt condition $z_i=0$.
+
+\paragraph{Setting.}
+Take distinct fixed centers $a_i$ on the boundary plane $\Pi$ of the
+three-dimensional upper half-space and disks of radius $h$ about them.
+Use the decaying potential at infinity. In a collar the conductivity is
+$1/\alpha$, with $0<\alpha_-\le\alpha\le\alpha_+<\infty$.
+Assume the body Neumann kernel restricted to the plane has the form
+\[
+       G(x,y)=\frac{\alpha}{2\pi|x-y|}+H(x,y).
+\]
+On every pair of fixed three-dimensional balls about the centers,
+including pairs with identical centers, assume $H$ has a bounded
+extension, even across $\Pi$ and harmonic separately in the two
+variables. Use $\|H\|_*$ for the supremum of this extension on these
+sets, and assume a common bound. We can shrink the fixed balls so that
+their closures are disjoint. Let $Z$ give the electrode voltages under
+specified total currents, from the contact condition $u+z_i j=U_i$
+with outward current density $j$, and zero applied flux outside the
+disks. All matrix identities below may be restricted as bilinear forms
+to the zero-sum current space. In that convention, the diagonal and
+all other terms are restricted together.
+
+\paragraph{Uniform disk estimate.}
+On the unit disk $D\subset\mathbb R^2$ let $S$ have kernel
+$(2\pi|\xi-\eta|)^{-1}$ and put
+\begin{equation}
+ e(\lambda)=
+ \min_{\int_D q=1}\{\langle q,Sq\rangle+\lambda\|q\|_2^2\},
+ \qquad
+ \lambda_i=\frac{z_i}{\alpha h},\qquad
+ d_i=\frac{\alpha}{h}e(\lambda_i).
+ \label{eq:liftdef}
+\end{equation}
+At $\lambda=0$ take the minimum in the energy completion described
+below, omitting the second term. Define the matrix $F$ by
+\[
+ F_{ii}=H(a_i,a_i),\qquad
+ F_{ij}=\frac{\alpha}{2\pi|a_i-a_j|}+H(a_i,a_j)\quad(i\ne j).
+\]
+For all sufficiently small $h$ the exact response satisfies
+\begin{align}
+ Z&=\operatorname{diag}(d)+F+E,\qquad \|E\|\le C h^2,
+ \label{eq:liftabs}\\
+ \|\Delta E\|&\le C h^2
+ \left(|\Delta\alpha|+\|\Delta H\|_*+h\|\Delta d\|\right),
+ \label{eq:liftdiff}\\
+ \|\Delta z\|&\le \pi h^2\|\Delta d\|+C h|\Delta\alpha|.
+ \label{eq:liftraw}
+\end{align}
+Here $\Delta$ compares any two admissible configurations at the same
+centers and radius. Use maximum entry norms for the finite arrays.
+The constants and radius threshold can depend on the centers, fixed
+neighborhoods and a priori bounds. They are independent of all contacts.
+In particular the remainder estimate is a bound on \emph{differences}.
+An absolute small-electrode approximation alone would leave a fixed
+uncertainty at each positive radius.
+
+\subsection{The unit disk and its two response operators}
+
+Let $\mathcal E$ be the completion of $L^2(D)$ for
+$\|q\|_{\mathcal E}^2=\langle q,Sq\rangle$, extending densities by
+zero outside $D$. For the Fourier convention
+$\widehat q(k)=\int e^{-\mathrm i k\cdot\xi}q(\xi)\,d\xi$, one has
+\[
+ \|q\|_{\mathcal E}^2=(2\pi)^{-2}\int_{\mathbb R^2}
+          |\widehat q(k)|^2 |k|^{-1}\,dk.
+\]
+Indeed the decaying half-space solution with outward flux $q$ has
+horizontal transform $e^{-|k|w}\widehat q(k)/|k|$ at height $w$,
+or equivalently the single-layer kernel
+$1/(2\pi\sqrt{|\xi-\eta|^2+w^2})$. Its Dirichlet energy is the same
+quantity. By density these assertions extend in the finite-energy
+sense. Pairing against a smooth function on a neighborhood of $\bar D$
+is continuous on $\mathcal E$, by a smooth cutoff, Fourier
+Cauchy--Schwarz and the $\dot H^{1/2}$ norm of the cutoff test.
+In particular total mass is a continuous functional.
+
+For a smooth test $f$ denote by $Q_\lambda f$ the solution $q$ of
+\[
+       \langle v,Sq\rangle+\lambda\langle v,q\rangle_2
+                  =\langle v,f\rangle
+       \quad\text{for all }v.
+\]
+The space is $L^2(D)$ when $\lambda>0$, and $\mathcal E$ at zero.
+The form is coercive by the positive $\lambda$ term or, at zero,
+by the definition of the energy norm. The kernel itself is bounded
+on $L^2$ by its uniformly bounded row integrals.
+The Riesz representation theorem gives a unique solution and
+$\|Q_\lambda f\|_{\mathcal E}\le\|f\|_{\mathcal E^*}$. Write
+\[
+ c_\lambda=\langle 1,Q_\lambda1\rangle,\qquad
+ \rho_\lambda=Q_\lambda1/c_\lambda,\qquad
+ K_\lambda=Q_\lambda-c_\lambda\rho_\lambda\otimes\rho_\lambda.
+\]
+The self-adjoint operators are understood by pairing densities with
+tests. Constrained minimization gives $c_\lambda=1/e(\lambda)>0$
+and $\rho_\lambda$ is the unique unit-mass minimizer. It is radial
+by rotation invariance. The operator $K_\lambda$ kills constants and
+its output has zero mass.
+
+Write $b_*=\langle 1/\pi,S(1/\pi)\rangle$. Testing by $1/\pi$ and
+using the mass constraint gives
+\begin{equation}
+ 0<e(0)+\lambda/\pi\le e(\lambda)\le b_*+\lambda/\pi,\qquad
+ \|\rho_\lambda\|_{\mathcal E}^2\le b_* .
+ \label{eq:lifte}
+\end{equation}
+The last estimate follows by subtracting the lower bound on the
+$L^2$ term from the upper bound on the total energy.
+For fixed $\alpha$, increasing $z_i$ by $s\ge0$ increases $d_i$ by at
+least $s/(\pi h^2)$, by the same constraint. For fixed $z_i$ the
+minimum defining $d_i$ is that of
+$(\alpha/h)\|q\|_{\mathcal E}^2+(z_i/h^2)\|q\|_2^2$, with the usual
+zero-contact convention. Evaluating at the two minimizers bounds its
+change by $b_*|\Delta\alpha|/h$. This proves
+\eqref{eq:liftraw} with constant $\pi b_*$.
+
+\subsection{A comparison at the shunt endpoint}
+
+We need uniform continuity estimates on smooth incident fields, even
+when the isolated disk flux develops a rim singularity. Fix a large
+constant $R>4$ and use the Banach space $X$ of bounded harmonic
+functions in the three-dimensional ball $B_R$ centered at zero, even
+in the last coordinate, with the supremum norm. The functions serve
+as tests on $D$ by restriction. Interior derivative estimates and the
+cutoff bound above give $\|f\|_{\mathcal E^*}\le C\|f\|_X$.
+
+For $\lambda>0$ and $f\in X$, let $q_f=Q_\lambda f$, and let $u_f$ be
+its half-space single-layer potential. On a hemisphere of radius $R/2$
+we have
+\[
+               |u_f|\le (C/R)\|f\|_X.
+\]
+Indeed the kernel there, as a function on the source disk and its
+fixed neighborhood, has cutoff $H^1$ norm at most $C/R$, and
+$\|q_f\|_{\mathcal E}\le C\|f\|_X$ with constants uniform for large $R$.
+Choose $R$ so that $w_1=1-u_1\ge1/2$ on this hemisphere.
+The function $w_f=f-u_f$ is harmonic in the half-ball. On the flat
+part it has homogeneous Neumann condition outside $D$ and satisfies
+$w_f+\lambda\partial_\nu w_f=0$ on $D$, because $f$ is even.
+Consequently
+\[
+  |w_f|\le C\|f\|_X w_1,\qquad
+  |Q_\lambda f|\le C\|f\|_X Q_\lambda1\quad\text{a.e. on }D .
+\]
+For the first inequality apply the weak maximum principle to
+$C\|f\|_X w_1\pm w_f$. Both have nonnegative outer boundary values,
+and testing with the negative part makes its gradient energy and
+its Robin boundary norm vanish. The second follows from the trace
+$w_f=\lambda q_f$ on $D$. This argument also gives $Q_\lambda1\ge0$.
+
+For $\lambda,\mu>0$ the resolvent identity now yields
+\begin{align*}
+ |\langle f,(Q_\lambda-Q_\mu)g\rangle|
+ &=|\lambda-\mu|\left|\int_D(Q_\lambda f)(Q_\mu g)\right|\\
+ &\le C\|f\|_X\|g\|_X\,|c_\lambda-c_\mu|.
+\end{align*}
+The last step applies the same identity with both tests equal to one.
+This estimate extends to zero. In fact as $\lambda\downarrow0$,
+$Q_\lambda f$ is bounded in $\mathcal E$ and
+$\sqrt\lambda\|Q_\lambda f\|_2$ is bounded by the variational identity.
+Any weak limit satisfies the zero-contact equation on all $L^2$ tests
+and hence on $\mathcal E$ by density. Uniqueness gives weak convergence,
+including convergence of $c_\lambda$.
+
+Set $\delta_{\lambda\mu}=|e(\lambda)-e(\mu)|/
+\max(e(\lambda),e(\mu))$. This equals
+$|c_\lambda-c_\mu|/\max(c_\lambda,c_\mu)$. Dividing the estimate with
+$g=1$ by the larger $c$ and using the uniform bound on $\rho$ gives
+\begin{equation}
+ \|\rho_\lambda-\rho_\mu\|_{X^*}
+ +\|K_\lambda-K_\mu\|_{X\to X^*}
+       \le C\delta_{\lambda\mu}.
+ \label{eq:liftprofiles}
+\end{equation}
+For the second term expand the two rank-one corrections and use
+$c_\lambda\le1/e(0)$. Both $\rho$ and $K$ are uniformly bounded in
+the respective norms. No $L^2$ bound on the limiting shunt flux was
+used.
+
+\subsection{Exact elimination and the joint remainder}
+
+In unit-disk coordinates let $q_i(\xi)=h^2 j(a_i+h\xi)$, with this
+change of variables understood by duality for shunts. Thus
+$\int q_i=I_i$ where $I_i$ is the applied current. Define the matrix
+of kernels
+\[
+ \mathcal H_{ij}(\xi,\eta)=H(a_i+h\xi,a_j+h\eta)
+       +{\bf 1}_{i\ne j}\frac{\alpha}
+                    {2\pi|a_i-a_j+h(\xi-\eta)|}
+       \quad(\xi,\eta\in D).
+\]
+The second term is absent on the diagonal. In each variable use the
+even harmonic extension of the plane kernel. For the off-diagonal
+fundamental solution this extension in \emph{both} variables is the
+average of the three-dimensional fundamental kernels with vertical
+differences $h(\xi_3-\eta_3)$ and $h(\xi_3+\eta_3)$, retaining the
+displayed $1/(2\pi)$ normalization. Since the centers are separated,
+these extensions are bounded for all sufficiently small $h$ on a
+neighborhood of $\overline{B_R}\times\overline{B_R}$.
+Here and below a kernel acts by pairing in its second variable.
+
+Let $P I=(\rho_{\lambda_i}I_i)_i$, $P^*$ denote the corresponding
+averages and $K$ the block diagonal operator with blocks $K_{\lambda_i}$.
+The scaled contact equation on each disk is
+\[
+   (S+\lambda_i)q_i=(h/\alpha)\bigl(U_i-(\mathcal Hq)_i\bigr).
+\]
+Applying $Q_{\lambda_i}$ and imposing the total currents gives exactly
+\begin{equation}
+ q=P I-(h/\alpha)K\mathcal Hq,\qquad
+ U=\operatorname{diag}(d)I+P^*\mathcal H q .
+ \label{eq:liftq}
+\end{equation}
+These equations are reversible in the stated energy spaces.
+For smooth applied fluxes the trace representation is the assumed
+body kernel. It extends to these spaces by the self-energy bound and
+smoothness of the remaining kernels. In the half-space variational
+formulation this extension agrees with the physical potential by
+continuity under changes in boundary flux in the energy norm.
+Indeed the flux paired with a test trace is bounded by the product of the
+homogeneous single-layer energy norm and the test's gradient norm,
+by integration by parts. Uniform ellipticity gives continuous
+dependence by testing the difference equation. Thus the zero-contact
+case imposes constant potential on the disk in the weak trace sense.
+Conversely \eqref{eq:liftq} constructs charges in the required spaces
+because $Q_\lambda$ acts there on smooth incoming fields.
+
+Write
+\[
+    B=|\Delta\alpha|+\|\Delta H\|_*,
+    \qquad D_0=B+\max_i\delta_{\lambda_i\lambda_i'} .
+\]
+Since $e(\lambda_i)=h d_i/\alpha$, the lower bound in
+\eqref{eq:lifte} and the compact scale range show
+$D_0\le C(B+h\|\Delta d\|)$. To see this, split the difference of
+$h d_i/\alpha$ and $h d_i'/\alpha'$ into the term in $\Delta d_i$ and
+the term in $\Delta\alpha$, dividing the latter by at least
+$h d_i'/\alpha'$. This avoids a factor growing with an unbounded contact.
+
+On the finite product of copies of $X$, the operator $\mathcal H K$
+has norm $O(h)$ and its difference has norm $O(hD_0)$. Indeed
+$\mathcal H_{ij}(\xi,\cdot)-\mathcal H_{ij}(\xi,0)$ has $X$ norm
+$O(h)$ uniformly in $\xi\in B_R$, and the corresponding difference
+is $O(hB)$, by interior derivative estimates on the fixed
+neighborhoods. Use zero mass of $K$, then \eqref{eq:liftprofiles}.
+The results as functions of $\xi$ are even harmonic, by the mean-value
+identity and continuity of the pairings. The operator $\mathcal H P$
+is bounded with difference $O(D_0)$. Therefore
+\[
+ Z=\operatorname{diag}(d)+
+ P^*\bigl(\operatorname{Id}+(h/\alpha)\mathcal H K\bigr)^{-1}
+                       \mathcal H P .
+\]
+The inverse exists by a Neumann series, uniformly for small $h$.
+Its difference from the identity is $O(h^2)$, with configuration
+difference $O(h^2D_0)$ by the resolvent identity. The inverse may thus
+be replaced by the identity at precisely the allowed error.
+
+Finally $P^*\mathcal H P=F+O(h^2)$ with difference of the remainder
+$O(h^2D_0)$. Expand both variables to first order at the centers.
+The constants have unit mass and all linear terms vanish by radiality.
+The remaining kernel has supremum $O(h^2)$ on the product of the
+rescaled balls, and its difference has supremum $O(h^2B)$ by the
+same interior bounds. Pair successively with the two profiles and
+apply \eqref{eq:liftprofiles}. This proves
+\eqref{eq:liftabs}--\eqref{eq:liftdiff}.
+
+\paragraph{Consequence for contact accuracy.}
+With known background scale the raw contact error inherited from $d$
+is at most $\pi h^2\|\Delta d\|$. With unknown scale one must in
+general retain the $O(h|\Delta\alpha|)$ term. For example, fix two
+distinct admissible scales and a common large $d$ on a disk. For
+each scale choose the unique $z$ realizing $d$. Existence for
+$d>\alpha_+ e(0)/h$ follows by continuity, strict increase and
+unboundedness. In terms of the common $d$, $e(\lambda)$ may move over
+a large range. More concretely take $d=h^{-2}$ and let $h$ decrease.
+Then $\lambda$ tends to infinity at both scales by
+\eqref{eq:lifte}. Writing $q=1/\pi+v$ with $\int v=0$ in the
+minimization and bounding the cross term by $C\|v\|_2$ gives
+$e(\lambda)=\lambda/\pi+b_*+O(1/\lambda)$. Hence the two contacts are
+$z=\pi-\pi b_*\alpha h+O(h^2)$, with difference of order $h$,
+despite identical $d$. For a homogeneous body their full responses
+differ by a bounded amount by \eqref{eq:liftabs}.

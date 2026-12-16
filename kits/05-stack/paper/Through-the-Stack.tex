@@ -1,0 +1,459 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm,top=24mm,bottom=23mm,headheight=15pt,headsep=9mm,footskip=12mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[scaled=.90]{helvet}
+\usepackage{amsmath,amssymb,booktabs,array,graphicx,xcolor,fancyhdr,microtype,hyperref}
+\definecolor{ink}{HTML}{15283B}\definecolor{sea}{HTML}{00796E}
+\definecolor{muted}{HTML}{445D70}\definecolor{tint}{HTML}{EAF4F1}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Through the Stack},pdfauthor={Research draft}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\small\color{sea}INDUSTRIAL METROLOGY\quad /\quad LAYER ACOUSTICS}
+\fancyhead[R]{\sffamily\small\color{muted}RESEARCH DRAFT\quad 16 DEC 2026}
+\fancyfoot[L]{\sffamily\small\color{muted}Design study\quad /\quad No measured hardware data}
+\fancyfoot[R]{\sffamily\bfseries\small\color{ink}05\quad\textcolor{sea}{\thepage}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\renewcommand{\arraystretch}{1.14}
+\setlength{\emergencystretch}{2em}
+\newcommand{\topline}[2]{\noindent{\color{sea}\sffamily\bfseries\small #1\par}\vspace{3pt}{\color{ink}\sffamily\bfseries\fontsize{21}{24}\selectfont #2\par}\vspace{4pt}}
+\newcommand{\sub}[1]{\par\vspace{4pt}{\sffamily\bfseries\large\color{sea}#1\par}\nopagebreak}
+\newcommand{\call}[1]{\par\smallskip\noindent\begingroup\setlength\fboxsep{9pt}\colorbox{tint}{\parbox{\dimexpr\linewidth-18pt\relax}{\sffamily\color{ink}#1}}\endgroup\par\smallskip}
+\newcommand{\note}[1]{\par{\small\sffamily\color{muted}#1\par}}
+\newcommand{\eb}[1]{\textbf{\color{ink}#1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\texttt{#1}}}
+\newcommand{\abs}[1]{\left|#1\right|}\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}
+\newcommand{\Rea}{\operatorname{Re}}\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\half}{\tfrac12}
+\newcommand{\en}{\hfill$\square$}
+\raggedbottom
+\begin{document}\color{ink}
+
+\newcommand{\disk}{\mathcal D}
+\newcommand{\head}[2]{\newpage\topline{#1}{#2}}
+
+\newcommand{\pic}[1]{\par\smallskip\includegraphics[width=\linewidth]{#1.pdf}\par}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\newcommand{\muM}{\,\mu\mathrm{m}}
+\topline{01\quad / \quad PAPER 5}{Through the stack}
+{\large\itshape Resolving electrically indistinguishable battery leaves with two acoustic boundary measurements and a thickness gauge}\par
+\pic{swap}
+\note{The middle gas film changes depth. The other two shield it from both sides. Gaps are gold. Cross sections are schematic, with the insulating film omitted for clarity.}
+
+\sub{The counterexample that decided the design}
+Exchange leaves 2 and 3 in a four-leaf stack with ideal shared tabs. Terminal electrical data are identical at every frequency. Thickness is also identical. Even two-sided \emph{acoustic} reflection at 350 kHz has a first common noisy record at about 122.05 dB on the nominal pair.
+
+Change both the load and the observable. Drive from the copper side in air at 12 kHz. Divide the mean complex velocity of that face by the mean on the far side, using a common spatial sign. In the lossy continuum model the real parts occupy two disjoint bands, even after the declared errors.
+\call{\textbf{Measured-coordinate guarantee.}\quad
+Gaps in 1, 2, 4 give $[-2.567,-1.362]$. Gaps in 1, 3, 4 give $[-1.300,-0.470]$. The gap between those intervals is 0.062. No earlier scan of either specimen enters the test.}
+Together the three measurements identify every subset of four specified full-area, thickness-adding gas films at a 40 dB normalized error budget. A separate pressure-continuity test locates a single partial release when the transverse signal is informative. It abstains on silence.
+
+\note{Scope. Conditional continuum theorem, interval calculations, independent numerical experiments and Lean 4.19 proofs of the algebraic core. No instrument was built. The material and calibration bounds are acceptance criteria. This is an inert laminate design study.}
+
+\head{02\quad / \quad IDENTIFIABILITY}{Which electrical alias is broken?}
+\sub{The invariant from Paper 4}
+Let each leaf have terminal admittance $Y_j(\omega)$, including any leaf-specific frequency dependence. The shared equipotential tabs apply the same voltage to each independent branch. The external port sees
+\[
+       Y_{\rm bus}(\omega)=\sum_{j=1}^N Y_j(\omega).
+\]
+For every permutation $\pi$, replacing $Y_j$ by $Y_{\pi(j)}$ leaves this function invariant. Any common terminal network receives the same response. Under identical nuisance histories, induction on the record shows that adaptive electrical interrogation also agrees. This exact obstruction survives arbitrarily precise data. It requires the shared-bus model. Distributed bus impedances can themselves encode position.
+
+\eb{Challenge A.} Each bit $j-1$ of $m$ specifies an added gas film between positive coating and aluminum in leaf $j$, numbered from the copper face. Exchange the entire leaves, with their mechanical and electrical states. For example $m=11$ and $13$ have the same multiset of branches. The high-frequency channel already separates the four permutations of a single film. The low-frequency test handles the swap hidden behind the two outer films.
+
+\eb{Challenge B.} In the supplied paper the electrical example called \code{twin8} removes the positive bond in two diagonally opposite $2\times2$ mm squares on a $10\times10$ mm interface. At a $1\,\mathrm{G}\Omega$ input the paper constructs a $54.5\,\Omega$ common electrical reading with an intact witness. This scalar ambiguity is distinct from the all-frequency permutation. We keep that footprint and exchange the affected leaf among four positions. The acoustic forward experiment imposes a pressure release there. The inference theorem allows a much larger class of pressure-continuous interfaces with unknown velocity jumps.
+
+\sub{What has to change in the physics}
+Normal wave transfer multiplies matrices in physical order. Two homogeneous layers with diagonal entries $c_i$ and off-diagonal entries $z_i s_i,s_i/z_i$ have a commutator with first diagonal entry
+\[
+                s_1s_2(z_1/z_2-z_2/z_1).
+\]
+This can be large or zero. Time dependence alone guarantees nothing. We exploit ordered propagation, impedance contrast and two accessible faces.
+
+\call{An electrically blocked contact can remain mechanically bonded. If the two worlds have identical mass, stiffness, loss, geometry and acoustic boundary laws, they give identical acoustic data too. No joint decoder can distinguish those worlds by these channels.}
+We target the exact permutation symmetry with specified mechanical contrasts. We do not infer that every electrical 8\% alias generates a void, or that a resistance change in a tungsten pillar implies an acoustic contrast.
+
+\head{03\quad / \quad SPECIMEN}{A finite, lossy continuum model}
+A square of side $W=10$ mm has rigid sides and two accessible ends. Repeat the first five rows below three or four times, inserting one polymer film between successive leaves. Add gas immediately before Al on the indicated leaves. No outer skins are included. All interfaces are planar except for the separately defined partial release. Each layer is laterally homogeneous.
+\begin{center}\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Layer & $d$ ($\mu$m) & $\rho$ (kg/m$^3$) & $c$ (m/s) & loss $\eta$\\\midrule
+Copper &11.7&8940&4660&$.0005\pm.0005$\\
+Negative coating &85.2&1579&1625&$.035\pm.010$\\
+Separator &12.0&696&1605&$.035\pm.010$\\
+Positive coating &75.6&2928&1447&$.035\pm.010$\\
+Aluminum &16.3&2700&6250&$.0005\pm.0005$\\
+Polymer interleaf &25.0&1400&2300&$.015\pm.005$\\
+Bulk gas, 350 kHz &40.0&1.2&343&$.002\pm.001$\\
+Bulk gas, 12 kHz &40.0&1.2&343&$.025\pm.015$\\\bottomrule
+\end{tabular}
+\end{center}
+\eb{Admissible deviations.} Each solid thickness and each slowness $1/c$ can change by 1\%, each impedance $Z=\rho c$ by 5\%, gas thickness by 5\%, and each frequency by 0.05\%, in either direction. These are independent boxes in $Z,1/c,d,\eta$. Reconstruct density from $Z/c$. Page 8 specifies an alternate gas law. The compiler permits different realized solid parameters at the two tones within their boxes.
+
+\sub{Pressure and velocity}
+For $e^{i\omega t}$, set $m_\rho=(i+\eta)\omega\rho$ and $b=(i+\eta)\omega/(\rho c^2)$. Solve
+\[
+        -\nabla p=m_\rho v,\qquad -\nabla\!\cdot v=b p .
+\]
+Impose zero side flux and continuous pressure and normal velocity across bonds. At either chosen tone this is the harmonic response of linear acoustics with drag on both fields at rate $\omega\eta$. The two sets of loss parameters describe separate narrow bands. They do not establish a causal broadband fit.
+
+\eb{Material status.} Thicknesses follow Chen et al. and acoustic inputs follow Feiler et al. at the discharged endpoint. They refer to different cells. The polymer is a proxy. The interval widths and allocation of loss to individual layers are engineering hypotheses. Real foils support shear, coatings are porous and the speed changes with state of charge. These effects require separate bounds before use. See page 18.
+
+
+\head{04\quad / \quad TWO-PORT PHYSICS}{What a finite beam can measure}
+Let $v_i$ point inward at each face, $Z_0=1.50$ MRayl and $a=(p+Z_0v_i)/2$, $s=(p-Z_0v_i)/2$. Use the face mean inner product and the sum of squared norms over both faces. These are local characteristics. A traveling oblique plane wave generally contributes to both.
+
+\sub{Lemma 1. Power and aperture}
+For the well-posed passive scattering problem $s=\mathcal S a$, $\norm{\mathcal S}\le1$. In the planar case the map splits into a constant block $R$ of size two and an orthogonal block $R_\perp$. For a unit-mean source $1+u$ on one face and a unit-mean receiver $1+w$ on either face with zero-mean residuals, the complex deviation from the corresponding entry of $R$ is bounded by $\norm u\norm w$.
+
+\eb{Proof.} Take the real part of $\nabla\cdot(p\bar v)$ and integrate. The internal traces cancel, also on a release where the pressure vanishes. Thus
+\[
+ \frac{W^2}{Z_0}(\norm a^2-\norm s^2)
+ =\int_\Omega \Rea(m_\rho)|v|^2+\Rea(b)|p|^2\;dV\ \ge 0 .
+\]
+Passive interface dissipation would add another nonnegative term. Integrating each planar layer over its cross section eliminates lateral flux. The two means solve the one-dimensional equations exactly. Constant incident data admit a constant transverse solution. Uniqueness gives invariance of both subspaces. Equivalently, diagonalize by the Neumann cosine basis. The sole error term is the inner product of $w$ with the corresponding output from $u$. Apply Cauchy--Schwarz and contraction. \en
+
+\sub{Mean transfer at one frequency}
+In left-to-right velocity coordinates, write the state $(p,Z_0 v_x)$ with $x$ here denoting depth. Put $\tau=\omega d/c$, $\alpha=(\eta+i)\tau$, $z=Z/Z_0$. Exponentiating the constant first-order system gives the exact map from the right face of a layer to its left,
+\[
+ T=\begin{pmatrix}\cosh\alpha&z\sinh\alpha\\
+             \sinh\alpha/z&\cosh\alpha\end{pmatrix}.
+\]
+Set the opposite incoming characteristic to zero. Compute the first reflection from the Cu face. Reverse layer order and the sign convention on depth for the Al face. No internal reflection is dropped.
+\call{A 0.15 RMS residual on each effective aperture costs at most 0.0225 in complex amplitude. A transducer that returns sound to the specimen needs the loaded correction on page 14.}
+
+\head{05\quad / \quad VERIFIED REFLECTIONS}{A disk update that keeps both signs}
+Use $m=z\tanh\alpha$, $q=\tanh\alpha/z$. For an incoming load reflection $x$ the layer changes it to
+\[
+ F(x)=\frac{x+m(1-x)/2-q(1+x)/2}{1+m(1-x)/2+q(1+x)/2}
+     =\frac{Ax+B}{Cx+D}.
+\]
+Thus $A=1-(m+q)/2$, $B=(m-q)/2$, $C=-B$ and $D=2-A$.
+
+\sub{Theorem 1. One step, including uncertainty}
+Let $|x-X|\le H$, $P=AX+B$, $Q=CX+D$ and $\Delta=|Q|^2-H^2|C|^2>0$. The exact nominal image disk has center and radius
+\[
+ y=\frac{P\bar Q-H^2 A\bar C}{\Delta},\qquad
+ h=\frac{H|AD-BC|}{\Delta}.
+\]
+Indeed $w$ is attained iff $|Qw-P|\le H|A-Cw|$. Complete the square. If $A=Cw$, this inequality forces $Qw=P$ and any input works.
+
+For $|\delta m|\le e_m$, $|\delta q|\le e_q$ put
+\[
+ U=e_m(|1-X|+H)/2,\quad V=e_q(|1+X|+H)/2,\quad
+ b_0=|Q|-|C|H-U-V .
+\]
+When $b_0>0$ keep the same center and increase the radius to
+\[
+                 h+\frac{(h+|1-y|)U+(h+|1+y|)V}{b_0}.
+\]
+\eb{Proof.} Perturbing numerator and denominator adds $u-v$ and $u+v$ for $|u|\le U,|v|\le V$. Subtract the nominal quotient $w$. The new numerator of the difference is $(1-w)u-(1+w)v$. Divide by the perturbed denominator of modulus at least $b_0$ and use $|w-y|\le h$. This preserves the suppression of $q$ error near $w=-1$. \en
+
+\sub{Finite coefficient bounds}
+With fractional thickness bound $t$, let $\delta=(1+t)1.01(1.0005)-1$ and let $\sigma$ be the loss halfwidth. For $T_0=\tanh\alpha$, put
+\[
+ E_t=\tau\sqrt{\delta^2+(\sigma+\delta(\eta+\sigma))^2}\,
+           \sec^2(\tau(1+\delta)).
+\]
+This follows along the line segment from $|\cosh(a+ib)|^2=\sinh^2a+\cos^2 b$ and $\tau(1+\delta)<\pi/2$. Use $e_m=z(.05|T_0|+1.05 E_t)$ and $e_q=(.05|T_0|+E_t)/(.95z)$. Start at $(0,0)$ and fold from the far end. Round each final center to millionths, add its displacement to the radius and round the radius up.
+
+\head{06\quad / \quad THE FIRST CEILING}{The outer gaps hide a third}
+\pic{fans}
+\note{One representative disk per first or last gap, with the 40 dB allowance shaded. The compiler compares every mask separately. Near-coincident centers are common.}
+
+\sub{Theorem 2. Exact first overlap for disk data}
+Given two independent products of disks with centers $x_i,y_i$ and radii $h_i,k_i$, enlarge every radius by the same $e$. The first common record occurs at
+\[
+       e_*=\tfrac12\max_i (|x_i-y_i|-h_i-k_i)_+ .
+\]
+Necessity is the triangle inequality. At equality choose the point on each center segment dividing it in the ratio of the enlarged radii, using the common center for coincident points. This constructs the record. Minimize over different required labels. For the compiled disks, the following values are rounded down.
+\begin{center}\small
+\begin{tabular}{@{}lrrl@{}}
+\toprule
+Required distinction & Three leaves & Four leaves & Tight four-leaf pair\\\midrule
+Different first or last & .143252 & .069671 & 8 and 12\\
+As above, equal counts & .322517 & .143247 & 10 and 12\\\bottomrule
+\end{tabular}
+\end{center}
+The 40 dB error radius .0485 clears both rows. These are exact thresholds for the specified outer sets before display rounding. Shared physical parameter constraints can improve them.
+
+\sub{A collision in the physical model itself}
+For nominal bulk gas and flat matched ports, the exact two reflection vectors of masks 11 and 13 give
+\[
+  \tfrac12\norm{R_{\rm diag}^{11}-R_{\rm diag}^{13}}_\infty
+  \in [7.89793562932669,7.89793562932670]\,10^{-7}.
+\]
+The midpoint is common at that absolute noise, equivalent to 122.04973 dB. Both lengths are $998.2\muM$. These actual realizations obstruct any guaranteed distinction from these two reflections plus thickness alone at 40--60 dB. The obstruction does not cover the transmitted field or other frequencies. See \code{tables.json}, key \code{shield}.
+
+
+\head{07\quad / \quad COUNT AND DEPTH}{What one absolute length buys}
+\sub{Proposition 3. Sharp caliper threshold}
+For $N$ known leaves and $k$ full films, with all lengths in $\mu$m, the nominal solid thickness is $B_N=225.8N-25$. Each film adds 38 to 42 and all solid thicknesses vary independently by 1\%. With absolute reading error at most $E$, exactly the following closed interval is attainable,
+\[
+         I_{N,k}=[.99B_N+38k-E,\;1.01B_N+42k+E].
+\]
+Every sum of these independent closed intervals fills its endpoints and everything between them. Adjacent classes $k,k+1$ are disjoint precisely when $38-4k-.02 B_N-2E>0$. The last pair therefore fails first. This is a physical overlap for this coordinate alone.
+\begin{center}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+Leaves & $B_N$ & Minimum gap at $E=2$ & First collision $E$\\\midrule
+3 & 652.4 & 12.952 & 8.476\\
+4 & 878.2 & 4.436 & 4.218\\
+5 &1104.0 & $-4.080$ & 0\\\bottomrule
+\end{tabular}
+\end{center}
+For example, the five four-leaf intervals at $E=2$ are
+\[
+\begin{array}{rrr}
+[867.418,888.982]&[905.418,930.982]&[943.418,972.982]\\
+{[981.418,1014.982]}&[1019.418,1056.982].&
+\end{array}
+\]
+The gauge includes its quantization inside $E$. The integer check in \code{count/} also evaluates a 40 nm grid. The continuous result needs no grid convention.
+
+\sub{A combinatorial reduction}
+If first and last positions are $a<b$ and the count is $k\ge2$, there are $\binom{b-a-1}{k-2}$ possible supports. Zero and one film require no interior choice. At $N=3$ this identifies all eight supports. At $N=4$ fourteen supports are unique. The sole unresolved class is $a=1$, $b=4$, $k=3$, exactly the pair on page 1. The digital disk checker independently enumerates all 120 unordered four-leaf pairs.
+
+\call{This is a thickness-adding fault model. Compression, swelling, unmeasured casing and a collapsed delamination can invalidate it. In particular, one cannot infer the count from absolute length on an arbitrary pouch.}
+For a partial release of zero added thickness, use the $k=0$ interval and the independent spatial test on pages 10--11. The broader model deliberately withholds an intact label on silence.
+
+\head{08\quad / \quad THE LOW TONE}{A finite proof through three gas films}
+Let $\bar v_L,\bar v_R$ denote area means with positive velocity from Cu to Al. Drive from Cu in air at 12 kHz. Write $M$ for the ordered transfer product in coordinates $(p,Z_*v)$ with $Z_*=40{,}000$ Rayl, a numerical scaling. If $\bar v_R\ne0$ and $|\bar p_R/\bar v_R|\le1000$ Rayl, then
+\[
+   Q=\bar v_L/\bar v_R=M_{22}+M_{21}\zeta,\qquad
+   \zeta=\bar p_R/(Z_*\bar v_R),\quad |\zeta|\le1/40 .
+\]
+This uses only integrated balance. It needs no prescribed source gain or pressure profile. A finite baffle can couple modes at the exterior if the load test holds.
+
+\eb{Why this helps.} With low exterior impedance the rear pressure term is small. A thin film has low areal mass but large compressibility. Solid runs and films act approximately as alternating mass and spring elements. Changing their order affects the end velocity ratio even if both faces look almost perfectly reflective under water loading. The following calculation bounds every omitted term.
+
+\sub{Theorem 4. A vertex calculation with exact remainders}
+Group the stack into four solid runs separated by three films. For each solid layer isolate $S(s)=I+i s E_{12}$, $s=z\tau$, where $E_{ij}$ is a matrix unit and $z=Z/Z_*$. For a bulk film take $I+i s E_{21}$, $s=\tau/z$. In each group the elementary shears add their arguments. Carry the remaining matrix $D$ using
+\[
+ (S+D)(T+F)-ST=DT+(S+D)F .
+\]
+Here $F$ is the new exact layer minus its shear. Compute the small difference $\sinh\alpha-i\tau$ as $\eta\tau+\alpha^3/6+\alpha^5/120$ with error at most $2(.016)^7/7!$ since $|\alpha|<.016$. Bound the other entries directly. This is an enclosure of the full transfer.
+
+Hold each realized remainder fixed. Each block is now an affine interpolation of its endpoints with the same remainder. Distributivity expands the ordered product as a convex combination of vertex products even though factors do not commute. Test $\Rea M_{22}\pm|M_{21}|/40$ and $|M_{22}|+|M_{21}|/40$ at all vertices with remainders enclosed there. Linearity and the triangle inequality prove the bounds throughout. The bulk case needs $2^7=128$ products per mask.
+
+\sub{Second gas law}
+Solve $-D_T u''+i\omega u=i\omega$ between isothermal walls $u(\pm d/2)=0$. Then $1-\langle u\rangle=\tanh s/s$ with $s=(1+i)(d/2)\sqrt{\pi f/D_T}$. Uniform pressure heat exchange gives effective compliance $\chi/K$, where $\chi=1+.4\tanh s/s$, $K=1.4(101325)(1\pm.02)$ Pa, $D_T\in[20,24]\,10^{-6}$ m$^2$/s and $\rho=1.2\pm.06$. The integrated energy identity for this heat equation gives $\Im\langle u\rangle\ge0$, hence $\Rea(i\chi)\ge0$.
+
+\head{09\quad / \quad SEPARATION}{How much error survives the swap?}
+Take the preceding compliance as a constitutive law across each film. Put $m=i\omega d\rho/Z_*$, $q=i\omega d Z_*\chi/K$, $u=mq$. Diagonals are $\cosh\sqrt u$ and off-diagonals are $m,q$ times $\sinh(\sqrt u)/\sqrt u$. Evaluate both entire series in $u$. At 12 kHz, $|u|<.001$, keep terms 0 through 4 with tail $\le 2(.001)^5/10!$. Interpolate the leading complex $q$ over its rectangle. This gives $2^4 4^3=1024$ vertices, with all other terms in the remainder. At 350 kHz use $Z_0$, $|u|<.1$ and ten terms with tail $\le2(.1)^{10}/20!$. Divide the off-diagonals by the common diagonal to enlarge the page 5 coefficient bounds. The heat-law input grid comprises 48 thickness intervals covering $[38,42]$ and 16 diffusivity intervals covering its entire range. Each cell is evaluated by ball arithmetic.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+12 kHz model & $\Rea Q$ for 11 & $\Rea Q$ for 13 & $|Q|$ max bound\\\midrule
+Bulk films & $[-2.191,-1.452]$&$[-1.210,-.701]$&2.20\\
+Heat exchange & $[-2.477,-1.658]$&$[-1.178,-.560]$&2.48\\\bottomrule
+\end{tabular}
+\end{center}
+Use either law for the whole set of films. Independent mixing of laws across gaps is outside the low-tone guarantee. This effective law does not solve fully coupled thermoviscous flow in a compliant slit.
+\pic{slow}
+\note{Dark bars are hulls over the two laws. Pale extensions include the full reading error.}
+Allow complex physical discrepancy .045 before measurement. Then $|Q_{\rm phys}|\le2.525$. Bound each face error by $.012|\bar v_{R,\rm phys}|$. The ratio error is $\le.012(1+2.525)/.988<.043$. Reserve .001 for reporting. The .090 total gives the intervals on page 1. For the model hulls alone the exact common-error threshold is $.242/2=.121$. Restricting a readout to a valid interval is essential even with a cut at $-1.33$.
+
+
+\head{10\quad / \quad PARTIAL DEBOND}{Eliminate the unknown patch shape}
+\pic{twins}
+\note{Left, the exact electrical twin footprint. Center, a different 8\% release. Right, the signed cosine used on the two exterior faces. The signs at the two altered corners agree.}
+
+\sub{Theorem 5. The common pressure test}
+Assume a passive, pressure-continuous fault confined to one of the four positive coating/Al planes, no added thickness, planar media elsewhere. The normal velocity can jump on any part of that plane. Use the unit RMS weight $\phi=2\cos(\pi x/W)\cos(\pi y/W)$ on face coordinates $(x,y)$. Set the incident $\phi$ characteristic to zero on both faces. Other incoming modes can be arbitrary. Let $L,R$ denote the two outgoing $\phi$ coefficients in the \emph{same shot}.
+
+For candidate plane $j$, propagate outward-velocity state $(1,1)$ from each external face toward that plane. Let $A_j,B_j$ be the first entries obtained from left and right. Then
+\[
+                              A_j L=B_j R .
+\]
+\eb{Proof.} In either intact substack, transverse projection reduces the first-order system to two scalar equations. Propagating inward with velocity positive outward gives, for $\kappa=\sqrt2\pi/W$, $u=\alpha^2+(\kappa d)^2$,
+\[
+ \begin{pmatrix}
+ P&z\alpha S\\
+ (\alpha+(\kappa d)^2/\alpha) S/z&P
+ \end{pmatrix},
+ \qquad P=\cosh\sqrt u,\quad S=\sinh(\sqrt u)/\sqrt u .
+\]
+This is the exponential of the projected generator, whose dimensionless square is $uI$. With zero incident mode, each exterior state equals its outgoing scalar times $(1,1)$. Pressure has one common trace even on a pressure release where it is zero. Equate its projections. No law for the magnitude or distribution of the velocity jump enters. \en
+
+\call{The plane is identifiable through a linear constraint, without dividing by a weak echo. A centered square release under uniform illumination preserves reflection symmetry. Uniqueness makes its field even about each midline. The measured odd mode is then exactly zero, like the intact case. Area alone cannot guarantee success.}
+
+\head{11\quad / \quad PARTIAL DEBOND}{A computable veto for every depth}
+On the fixed 10 mm square let $|A_j-a_j|\le u_j$, $|B_j-b_j|\le v_j$. Coefficients for the $(1,1)$ mode are below. All six columns after the index are in millionths.
+\begin{center}\small
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+$j$&$\Rea a$&$\Im a$&$u$&$\Rea b$&$\Im b$&$v$\\\midrule
+1&979143&678850&52261&591209&2115464&191998\\
+2&857474&1412002&116903&823135&1558420&130483\\
+3&640783&2009525&179677&962516&850876&66195\\
+4&346831&2410231&236606&1000042&64522&4625\\\bottomrule
+\end{tabular}
+\end{center}
+\eb{Enclosure.} Bound every layer entry by the ten-term entire series on page 9, with $|u_{\rm series}|<.1$. For nominal matrices $T_k$ and errors $\delta T_k$, the propagated error after $n$ layers is exactly
+\[
+ \sum_{k=1}^n T_n\cdots T_{k+1}\delta T_k x_{k-1}^{\rm true}.
+\]
+Inductively bound the true input componentwise by the nominal magnitude plus the accumulated error. Take absolute values of nominal suffix products \emph{after} multiplication. This retains cancellation. The table includes outward rounding.
+
+\sub{Theorem 6. Data-dependent uniqueness}
+If the complex errors in $l,r$ are bounded by $E$, keep a candidate only if every shot obeys
+\[
+       |al-br|\le u|l|+v|r|+(|a|+|b|+u+v)E.
+\]
+Theorem 5 and the triangle inequality give this necessity. A null explanation also requires all measured magnitudes $\le E$.
+
+Normalize each row $(a,-b)$ by $n_j=\sqrt{|a|^2+|b|^2}$. For rows $i,j$ let $\sigma=\sqrt{1-|\langle r_i,r_j\rangle|}$ for these unit rows, $d_j=(|a|+|b|+u+v)/n_j$ and $g_j=\sqrt{u^2+v^2}/n_j$. If both survive, the Gram eigenvalues and triangle inequality give
+\[
+ (\sigma-\sqrt{g_i^2+g_j^2})\norm{(l,r)}_2\le E\sqrt{d_i^2+d_j^2}.
+\]
+Each denominator is positive. The largest quotient over six pairs is below 15.003. Upward integer norms cost less than $0.076$ millionths in equivalent $E$ for $E\le.015$. Thus a shot with norm $>15.01E$ rules out two survivors for $.006\le E\le.015$. Smaller signals can also separate.
+
+\head{12\quad / \quad INDEPENDENT FORWARD TEST}{A 3D calculation that mixes modes}
+The inverse uses exact continuous propagation plus rigorous outer bounds. The forward code imports no inverse routines, tables or healthy field. It independently constructs materials, aperture weights and volume balances. Both use the same stated scalar PDE. The check cannot test the adequacy of that PDE for a real cell.
+
+\sub{Finite volumes}
+Use cell-centered pressure, staggered normal face velocities, half-cell inertances at material jumps and exact discrete conservation. For a cell of depth $\Delta$ on an $n\times n$ transverse mesh, the discrete Neumann eigenvalues are
+\[
+ \lambda_{ij}=\frac{4n^2}{W^2}
+   \big[\sin^2(i\pi/(2n))+\sin^2(j\pi/(2n))\big].
+\]
+For each transverse index, let $z=m_\rho\Delta/(2Z_0)$, $y=Z_0\Delta(b+\lambda_{ij}/m_\rho)$. Eliminating the cell pressure gives the face admittance
+\[
+          \frac1{z(2+zy)}
+                 \begin{pmatrix}1+zy&-1\\-1&1+zy\end{pmatrix}.
+\]
+Retain every discrete mode. Condense shared planes by flux conservation and solve the outer conditions simultaneously. For a partial release the interface condition couples the modes. Write $H x=q$ for the fully bonded condensed interface system. With orthogonal cosine transform $D$ and patch injection $J$, solve
+\[
+ J^\top D^\top H^{-1}DJ\gamma=-J^\top D^\top H^{-1}q,\qquad
+ x=H^{-1}(q+DJ\gamma).
+\]
+This enforces zero pressure on the selected pixels and flux continuity elsewhere. The largest interface residual in the modal study was $2.37\,10^{-10}$ or less. The grid reached 47,513,600 pressure volumes before elimination. Six small independently assembled full sparse solves agreed on outgoing maps within $1.82\,10^{-11}$.
+
+\pic{grid}
+\note{Successive changes of complex data over matched runs. Finest grids cover fewer variants. These are empirical refinement checks. They do not establish a rigorous discretization error.}
+
+\head{13\quad / \quad VALIDATION}{What survived adversarial replay}
+The independent code varies layers at the center, common corners, opposed signs and seeded cases. Apertures include complex tapers and strip omissions. Full-film grids use 64, 128 and 256 cells per side, and the 12 kHz velocity experiment uses 32, 64 and 128. Patch grids use 40, 80, 160 and 320 to align the corners. The alternate heat solver uses a separate finite-difference temperature solve with 16, 32 and 64 points per gap, followed by volume acoustics. Its final matched changes were below $.000201$ in ratio and $.000006$ in reflection.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Declared experiment & Records & Replays & Correct unique & Abstain\\\midrule
+Three leaves, bulk &136&1,360&1,360&0\\
+Four leaves, before low tone &560&5,600&4,900&700\\
+Same set, complete &560&5,600&5,600&0\\
+Four leaves, thermal &176&1,760&1,760&0\\
+Four possible twin depths &96&960&960&0\\
+Intact in patch family &24&240&0&240\\\bottomrule
+\end{tabular}
+\end{center}
+\eb{Denominators.} Each record includes a mesh and material variant, with paired shots. Five noise settings from 40 to 60 dB in steps of 5 and two signs produce ten replays. The two 5,600 rows overlap completely. Samples are synthetic, repeated and dependent. No population rate is inferred.
+
+\eb{Stress.} For planar data, push each complex reading toward and away from its disk center by the instrument allowance less a rounding reserve. Apply both endpoints of the theoretical thickness band. These are product-set extremes, not caliper simulations of that mesh. Select the matched material variant in the low-tone runs, perturb velocities in a signed direction on the ratio and add a signed residual. The thermal replay stresses the final ratio directly. Patch replays increase and decrease the true-row residual along its complex phase.
+
+\eb{Independent interval cross-check.} The 872 stored two-face records lie in the predicted disks plus aperture allowance with at least .00909 amplitude to spare. All 214 stored left-drive ratios satisfy the applicable real and magnitude bounds. These checks precede instrument error. The remaining error budgets may point in any direction.
+
+\sub{Every noise direction on the archived twins}
+Define $F_j=(|al-br|-u|l|-v|r|)/(|a|+|b|+u+v)$. This is 1-Lipschitz in the maximum complex error. In 160-bit ball arithmetic on the stored decimal data, every correct score was below $-.00103534$. For each of 288 wrong depths the best veto over two shots exceeded $.03331946$. Even $2E$ plus I/Q and norm rounding is below $.030000783$ at 40 dB. Every twin also excludes the null. This verifies all directions on these numerical fields, conditional on treating those fields as inputs. No mesh-to-continuum lower bound on patch signal follows.
+
+
+\head{14\quad / \quad METROLOGY}{From electrical ports to acoustic data}
+\eb{Normalization.} Write $r=10^{-S/20}$ for $S=40,45,50,55,60$ dB. The declared high-tone noise is an absolute complex bound relative to the incident acoustic amplitude. RMS noise, dynamic range and a deterministic error limit are distinct. Measure the entire electrical two-port in both directions. The passive end can relaunch sound.
+
+\sub{Sufficient calibrated fixture model}
+Normalize the complex electrical drives by their mean transduction. Let $A_0,A_p$ be the loaded constant and transverse incident maps for both excitations, $B,C$ the return maps to constant modes, $V^*$ the transverse receive map, and $X$ the normalized electrical return. Assume
+\[
+ A_0=I+BRA_0+C R_\perp A_p,\qquad X=RA_0+V^* R_\perp A_p .
+\]
+With $J=C-BV^*$ and $Y=X(I+BX)^{-1}$, substitution gives
+\[
+ Y-R=(V^*+RJ)R_\perp A_p(I+BX)^{-1}.
+\]
+Bound $\norm{V^*+RJ}$ and $\norm{A_p(I+BX)^{-1}}$ by .15 each. Contraction gives .0225 error. The loaded maps require characterization including unobserved modes. The footprint of an unloaded piezo does not establish either bound.
+
+\sub{Drift and inversion}
+For raw $M=D+T\odot X+E+N$, subtract estimated direct return $\widehat D$ and divide entrywise by $\widehat T$. Require per entry $|\widehat T|\ge.05$, $|T/\widehat T-1|\le.00125$, $|D-\widehat D+E|\le.00010$ and $|N|\le.0125r$. Require operator norms of $X,\widehat X$ at most 1.50, of $B$ at most .30, of $B-\widehat B$ at most .0008, and of $(I+\widehat B\widehat X)^{-1}$ at most 1.40. The Frobenius bound gives $\norm{\widehat X-X}\le.006652+.50r$. Use the exact identity
+\[
+(\widehat Y-Y)(I+\widehat B\widehat X)
+ =(I-YB)(\widehat X-X)+Y(B-\widehat B)\widehat X.
+\]
+Since $\norm Y\le1.0225$, this costs less than $.01390+.915r$. Reserve .001 for computation and .000708 for reporting. Thus each reported diagonal has error at most
+\[
+                         .0225+.016+r .
+\]
+At 40 dB the raw electrical noise ceiling is $1.25\,10^{-4}$ of the electrical reference, about 78 dB. At 60 dB it is $1.25\,10^{-5}$. At 350 kHz the entire .00125 tracking budget could be consumed by about $0.43\muM$ of one-way water path drift. These are demanding gates.
+
+\head{15\quad / \quad TWO MEASUREMENT STATIONS}{What to put on the bench}
+\pic{bench}
+\note{Proposed wet fixture, section through the active square. Dimensions govern. The cassette and lateral seals require custom construction. Keep the dry internal stack isolated from the liquid.}
+\sub{Station A\quad / \quad 350 kHz}
+Use two Ultran GS350-D19 immersion probes, a Keysight E5061B-3L5 on calibrated 50 $\Omega$ ports and a 10 Hz IF setting. Sweep narrowly around the tone to characterize resonances. At $350{,}000\pm175$ Hz acquire $S_{11},S_{21},S_{12},S_{22}$. Start at $-20$ dBm and limit actual available port power to 1 mW, no DC, subject to lower equipment limits. For a passive load this bounds total port voltage by 447.3 mV RMS and current by 8.95 mA RMS. Internal resonances need independent checks. Proposed stops include bubbles, leaks, clipping, nonlinearity, local pressure above 5 kPa RMS or heating above $1^\circ$C. These are commissioning limits for an inert surrogate.
+
+Use three characterized reflection loads, multiple known through lengths and an independent fourth check. At least 0.5 s settling per direction and eight repeated pairs give seconds of acquisition even before mapping. Test drift against both bracketing references. These standards calibrate the fixture. They need no healthy specimen.
+
+\sub{Station B\quad / \quad 12 kHz}
+For the shielded pair use a dry 10 mm square duct, 57.17 mm nominal length, a Dayton ND16FA-6 side source, two GRAS 40DP microphones at 20.0 and 27.15 mm, an optical window and opposed phase-referenced Polytec PSV-500-class velocity scans. Limit electrical input to 100 mW and incident pressure to 1 Pa RMS in an enclosed test. Use $12{,}000\pm6$ Hz. Rear face flush in a 300 mm square baffle. Measure the load or qualify the radiation bound on page 16.
+
+Raster both faces at $16^2$ then $32^2$ points. Correct signs on a translating witness. Bound speckle, spatial quadrature, optical modulation in the air path, window vibration and reference drift. At a $70\,\mu$m/s rear mean the entire per-face error allowance is $0.84\,\mu$m/s. At 40 dB relative to that rear mean only $0.14\,\mu$m/s remains per face for systematics.
+
+\head{16\quad / \quad QUALIFICATION}{The checks most likely to fail}
+\sub{Finite radiation load}
+For a square aperture in an infinite rigid baffle, the Rayleigh integral and the triangle inequality imply
+\[
+ |\bar p_R|\le\frac{\rho f}{W^2}\int |v(y)|\int\frac{dx}{|x-y|}\,dy
+     \le 4\rho f W\log(1+\sqrt2)\,\mathrm{RMS}(v).
+\]
+Centering the inner square about $y$ maximizes this integral by centering each interval in turn. Integrate in four quadrants. With $\rho\le1.30$, $W\le10.1$ mm and $f\le12006$ Hz, the coefficient is below 556 Rayl. If $\mathrm{RMS}(v)/|\bar v_R|\le1.5$, allow at most 150 Rayl more for finite baffle and extraneous fields. The total is at most 984 Rayl. Alternatively bound $(|\widehat{\bar p}_R|+e_p)/(|\widehat{\bar v}_R|-e_v)$ directly by 1000 with positive denominator. Verify $e_u,e_v\le.012(|\widehat{\bar v}_R|-e_v)$ before taking the ratio.
+
+\sub{Patch mode acquisition}
+Use a complex-calibrated hydrophone such as a Precision Acoustics NH0200 in a mapping fixture. Sample two planes per end at 3.000 and 4.124298 mm outward. With nominal water speed 1500 m/s, the axial wavenumber for $(1,1)$ is $q=1397.136$ rad/m. Fit $p(s)=F e^{iqs}+G e^{-iqs}$ there. With $g=Z_0q/(\rho\omega)$, local incoming amplitude is $[(1+g)F+(1-g)G]/2$. Even $F=0$ leaves $|a/b|=.024078$ in local coordinates.
+
+Coherently trim the two incoming coefficients or reject. Removing the remaining input mathematically costs at most its norm by passivity. The sufficient test in \code{hardware/ModeGate.md} bounds combined plane errors by $.0004+.20r$ relative to the measured incident mean, and the measured incoming vector by .001 on that scale. With its inversion, model and normalization gates the final complex error is $\le .005+r$. Independent trims may require segmented actuators. The two stock probes alone do not provide them.
+
+\sub{Absolute thickness}
+Candidate Micro-Epsilon thicknessGAUGE C.C-2.5/200, opposed confocal probes, 40 nm resolution. Verify $2\muM$ total deterministic error on both surfaces including tilt, thermal drift, edge effects and reseating. A precision statistic on a metallic standard is insufficient. Exclude compression or any change of fault state between stations. Neither these gates nor the rigid-side approximation has been demonstrated on hardware.
+
+
+\head{17\quad / \quad FAILURE CONTROLS}{When the engine must abstain}
+\sub{The combined four-leaf decision}
+The declared union allows either full-area thickness-adding films or a single zero-growth pressure-continuous release plane or neither. Mixed faults are outside this union. The model must be established independently. The code defaults to disabled qualification and disabled closure.
+
+\begin{enumerate}
+\item Check the caliper gate. If its reading misses every allowed interval, return \code{OUTSIDE}. Missing bounds give \code{INVALID}.
+\item For strictly positive count intersect that band with both high-tone disks. For the surviving pair 11 and 13 use the slow interval when qualified. Return all compatible supports. A unique support gives a location only in a qualified closed model.
+\item For count zero require a spatial measurement. Keep every depth surviving the common pressure test and retain an intact alternative when all components are quiet. If data are absent request that measurement. With more than one alternative return \code{AMBIGUOUS}.
+\end{enumerate}
+\eb{Soundness.} Each step preserves the true physical alternative by the preceding enclosures. A singleton must therefore equal the true label. With no independent family guarantee the code withholds a positive verdict. An empty set shows inconsistency with the specified bounds. It cannot identify the cause of that inconsistency.
+
+\sub{What went wrong without that rule}
+Forcing the mean-only planar decoder, without a thickness reading, on 12 twin controls produced nine unique wrong-family answers and three rejections. The union rule requested the missing spatial channel on all twelve with a nominal zero-growth gauge. It resolved the 5,250 positive-gap four-leaf bulk replays and requested spatial data on the remaining 350. The separate modal campaign resolved 960 twins and abstained on all 240 null replays. All 21 grossly underfilled beam controls failed the aperture condition. There is no universal unknown-fault veto.
+
+\sub{A second symmetry test}
+A centered $2\times4$ mm rectangle also releases 8\%. Both mirror symmetries force zero $(1,1)$ response. All 24 finite-volume shots on grids 40, 80 and 160 agreed. Substitute the even mode $\sqrt2\cos(2\pi x/W)$ in Theorem 5, with $\kappa=2\pi/W$. At 45--60 dB all 36 wrong-depth tests on 12 stored pairs pass the all-direction veto. At 40 dB only 30 of 36 pass that sufficient check. This is inconclusive for six comparisons. The even mode needs its own calibrated aperture gate.
+
+\head{18\quad / \quad AUDIT TRAIL}{What is proved, and what would falsify it}
+\sub{Proof boundary}
+Lean 4.19.0 and Mathlib v4.19.0 compiled eleven modules. The reproducibility check queried dependencies of 84 named theorems. Only \code{propext}, \code{Classical.choice} and \code{Quot.sound} were allowed. The archive contains source and the transcript.
+
+\begin{center}\small
+\begin{tabular}{@{}p{.44\linewidth}p{.50\linewidth}@{}}
+\toprule
+Machine-checked core & External obligations\\\midrule
+Exact fractional disk image, correlated perturbation, chained enclosures & Derive the PDE projection, show passivity and supply each interval input and side condition.\\[3pt]
+Modal leakage, instrument error addition, hidden pressure constraint, singleton logic & Qualify apertures, fixture inversion, geometry, physical noise and exhaustiveness of the fault family.\\[3pt]
+Product vertices, loaded magnitude, signed velocity margin, exact disk first contact & Check the numerical vertices and disks with Arb. Verify any association of device states with model labels.\\\bottomrule
+\end{tabular}
+\end{center}
+The Python implementation and numerical solver are outside Lean. Standard integer arithmetic avoids overflow in the reference decoder. The archived 3,000-call timing runs gave median and 95th percentile of 9.42 and 10.73 $\mu$s for the planar branch and 16.87 and 23.50 $\mu$s for the patch branch. Timing excludes acquisition, mapping, calibration, interval compilation and file input. No inline cycle-time claim follows.
+
+\sub{The first decisive experiment}
+Make two blind, inert coupons of nominal length $998.2\muM$, with the middle gap starting at $450.3$ or $676.1\muM$ from Cu. Independently verify the film widths, acoustic parameters, absence of lateral bridges and load bounds. Run the 12 kHz test first. A qualified reading outside its band falsifies the physical envelope or its metrology. A fixture that cannot meet the gates is also a useful failure. Then test a twin release and a centered release on the same apparatus. Log gate failures in the denominator. No active-cell fault injection is needed.
+
+\sub{Prior work and data}
+{\small Chen et al., measured layer dimensions, \doi{10.1149/1945-7111/ab9050}. Feiler et al., effective acoustic inputs and loss, \doi{10.1002/batt.202400478} and \doi{10.1002/batt.202400212}. Xu et al. already imaged battery gas in depth with an ultrasonic array and CT comparison, \doi{10.1016/j.xcrp.2023.101579}. The result studied here is the conditional separation of particular permutation classes. No priority claim is made. The companion kit includes the instrument links, derivations, numerical fields, source, tests and build instructions.}
+
+\end{document}
+

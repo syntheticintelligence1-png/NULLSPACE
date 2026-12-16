@@ -1,0 +1,192 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+MODULE Energy
+'MeshEnergy.exists_nodal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeshEnergy.unique_resistance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeshEnergy.detour_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeshEnergy.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeshEnergy.pair_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeshEnergy.single_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+MODULE Four
+MODULE Grid
+MODULE Moments
+'Blind.moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+MODULE Pade
+'Blind.pade' depends on axioms: [propext, Classical.choice, Quot.sound]
+MODULE PathOrder
+'PathOrder.ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PathOrder.inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+MODULE Rates
+'Blind.rate_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blind.rate_separated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blind.rate_decay' depends on axioms: [propext, Classical.choice, Quot.sound]
+MODULE BarrierCode
+'Grid.Barrier.noisy_decode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid.Barrier.root_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid.Barrier.corrections' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid.Barrier.ratios' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid.Barrier.separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid.Barrier.requested_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+MODULE Blind
+'Blind.radius_ceil' depends on axioms: [propext, Quot.sound]
+'Blind.pair_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blind.two_columns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blind.loaded_estimates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blind.sparse' depends on axioms: [propext, Classical.choice, Quot.sound]
+MODULE Bridge
+'Grid.mesh_detour' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid.grid_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid.grid_readout' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid.grid_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid.grid_code' depends on axioms: [propext, Classical.choice, Quot.sound]
+MODULE Carrier
+'Grid.Carrier.root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid.Carrier.horizontal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid.Carrier.loads' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid.Carrier.harmonic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid.Carrier.sides' depends on axioms: [propext, Classical.choice, Quot.sound]
+MODULE DCT
+'Blind.dct_eigen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blind.dct_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blind.tmode_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+MODULE Decode
+'Grid.drive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid.pickupV' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid.pickupW' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid.robust' depends on axioms: [propext, Classical.choice, Quot.sound]
+MODULE Green
+'Blind.path_resolvent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blind.green_estimates' depends on axioms: [propext, Classical.choice, Quot.sound]
+MODULE Modes
+'Grid.Mode.concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid.Mode.separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid.Mode.ratioGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid.Mode.cosineGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid.Mode.scaledCosineGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+MODULE CenterFinish
+'Blind.center_rim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blind.center_load' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blind.center_finish' depends on axioms: [propext, Classical.choice, Quot.sound]
+MODULE CosDiff
+'Blind.dc_diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+MODULE Detours
+'Grid.middle_resistance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid.dipoles_exist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid.sparse_physical' depends on axioms: [propext, Classical.choice, Quot.sound]
+MODULE Expansion
+'Blind.voltage_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+MODULE Packing
+'Grid.realizeGain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid.packingUpper' depends on axioms: [propext, Classical.choice, Quot.sound]
+MODULE Pairs
+'Grid.polar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid.physicalPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+MODULE Single
+'Grid.Single.driveBudget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid.Single.pickupBudget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid.Single.scale_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid.Single.signed_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+MODULE Two
+'Grid.pickupPack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid.controlPack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid.twoFormula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid.twoStable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid.twoExact' depends on axioms: [propext, Classical.choice, Quot.sound]
+MODULE Coupling
+'Blind.represented' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blind.sparse_from_bands' depends on axioms: [propext, Classical.choice, Quot.sound]
+MODULE Drift
+'Grid.Offset.fourth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid.Offset.budgets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid.Offset.cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid.Offset.state_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid.Offset.signals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid.Offset.robust_drift' depends on axioms: [propext, Classical.choice, Quot.sound]
+MODULE Powers
+'Grid.Power.budgets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid.Power.twoPowers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid.Power.threePowers' depends on axioms: [propext, Classical.choice, Quot.sound]
+MODULE AllSizes
+'Blind.bands' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blind.sparse_all_sizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+MODULE Center
+'Blind.center_estimates' depends on axioms: [propext, Classical.choice, Quot.sound]
+MODULE Contact
+'Grid.Contact.contact_reject' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid.Contact.cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid.Contact.solve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid.Contact.contact_signals' depends on axioms: [propext, Classical.choice, Quot.sound]
+MODULE Mirror
+'Blind.cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blind.mirror_resistance' depends on axioms: [propext, Classical.choice, Quot.sound]
+MODULE OnePower
+'Grid.Power.onePowerImpossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+MODULE Block
+'Blind.block_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+MODULE Correct
+'Grid.Contact.correction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid.Contact.horizontal_quiet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid.Contact.cancel_nuisance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid.Contact.corrected_channel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid.Contact.transfer_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid.Contact.family_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+MODULE Universal
+'Blind.universal_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+MODULE CenterPhysical
+'Blind.center_physical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blind.center_all_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+MODULE Cost
+'Blind.benchmark' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blind.fraction_barrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+MODULE PackedPhysical
+'Grid.twoTransferCeiling' depends on axioms: [propext, Classical.choice, Quot.sound]
+MODULE Complete
+'Blind.pair_voltage_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blind.rim_guarantee' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blind.complete_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+MODULE SingleUpper
+'Grid.Single.scalar_ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]
+MODULE TransferUpper
+'Grid.transferCeiling' depends on axioms: [propext, Classical.choice, Quot.sound]
+MODULE TwoDrift
+'Grid.Offset.jBudget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid.Offset.jSignal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid.Offset.twoDrift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid.Offset.twoDriftCeiling' depends on axioms: [propext, Classical.choice, Quot.sound]
+MODULE TwoOrder
+'Grid.twoGuaranteeLower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid.twoTransferOrder' depends on axioms: [propext, Classical.choice, Quot.sound]
+MODULE Noise
+'Blind.ambiguous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blind.rim_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+MODULE Scaling
+'Blind.simultaneous_scaling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blind.scale_ambiguity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blind.sparse_scaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+JOINT IMPORT
+'Blind.universal_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blind.complete_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blind.ambiguous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blind.rim_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid.twoStable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid.Power.threePowers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid.transferCeiling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blind.fraction_barrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blind.sparse_scaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid.Single.signed_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid.Single.scalar_ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid.twoTransferOrder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid.robust' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid.Offset.robust_drift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid.Offset.fourth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid.Offset.twoDrift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid.Offset.twoDriftCeiling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid.Power.onePowerImpossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid.Power.twoPowers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid.Contact.contact_signals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid.Contact.family_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid.Carrier.harmonic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid.Carrier.horizontal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid.Mode.concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid.Barrier.separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid.Barrier.noisy_decode' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS 44 modules plus joint import

@@ -1,0 +1,17 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+MeshBench.lean
+'MeshBench.bench_three' does not depend on any axioms
+'MeshBench.bench_gap' does not depend on any axioms
+'MeshBench.no_common_reading' depends on axioms: [propext, Quot.sound]
+BellBench.lean
+'BellBench.exact_division' does not depend on any axioms
+'BellBench.average' does not depend on any axioms
+'BellBench.normalization' does not depend on any axioms
+'BellBench.scaled_orthogonality' does not depend on any axioms
+Starts.lean
+'Starts.Water.ambiguity' does not depend on any axioms
+'Starts.Switch.schedule' does not depend on any axioms
+'Starts.Tomography.ghost' does not depend on any axioms
+'Starts.Segment.reuse' does not depend on any axioms
+'Starts.Segment.two_levels_need_two' depends on axioms: [propext]
+'Starts.Charge.two_futures' depends on axioms: [propext, Quot.sound]

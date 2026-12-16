@@ -1,0 +1,17 @@
+# Preserve exact archived hashes on all operating systems.
+/kits/** -text
+/companions/** -text
+/papers/** -text
+*.pdf binary
+*.npz binary
+*.npy binary
+*.step -text -diff
+*.gds binary
+*.dxf -text
+*.lean linguist-language=Lean
+*.step linguist-generated=true
+*.gds linguist-generated=true
+*.dxf linguist-generated=true
+*.csv linguist-generated=true
+/docs/*.md text eol=lf
+/scripts/*.py text eol=lf

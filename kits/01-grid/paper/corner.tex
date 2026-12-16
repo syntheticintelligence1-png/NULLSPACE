@@ -1,0 +1,217 @@
+\subsection{The corner and the first few lattice rows}
+\label{sec:corner}
+
+We give the near-corner argument separately because the two reflecting
+sides create a degeneracy in the leading Taylor coefficient. The contact
+at the corner itself will supply the missing information.
+
+\begin{lemma}[Averaging over finite squares]\label{lem:foster}
+For a complete break, $\alpha_e=1/(1-R_e)$ lies in $[2,4]$.
+If an edge can appear at every position of its orientation inside
+an $(a+1)\times(a+1)$ vertex square contained in the grid
+(the square may move), then
+\begin{equation}\label{eq:foster-local}
+ R_e\leq\frac{(a+1)^2-1}{2a(a+1)}
+       =\frac{a+2}{2(a+1)},\qquad
+ 2a^2\leq\alpha_e a^2\leq 2a(a+1).
+\end{equation}
+In particular this applies when $a$
+is the integer midpoint depth of a normal edge from a side, each
+endpoint has at least $a$ lattice steps to the two transverse sides,
+and there are at least $a-1$ steps beyond the edge towards the
+opposite side. Consecutive intervals in \eqref{eq:foster-local}
+are separated by $2(a+1)$.
+\end{lemma}
+\begin{proof}
+A single square gives $R_e\leq 3/4$ by Rayleigh monotonicity.
+Embedding the grid into a larger $L\times L$ torus yields
+$R_e\geq(L^2-1)/(2L^2)$ by edge transitivity and the identity
+$\sum_g R_g=|V|-1$ for connected unit networks. This identity follows
+by taking the trace of the reduced Laplacian times its inverse. Send
+$L$ to infinity. Each placement in a smaller square gives an upper
+bound on $R_e$, and averaging over the $a(a+1)$ positions of that
+orientation proves \eqref{eq:foster-local} by symmetry and the same
+trace identity.
+\end{proof}
+
+\paragraph{Statement and observables.}
+Let $H\to\infty$ be the observation scale, and rotate or reflect to put
+the corner at the origin in the coordinates with vertex centres at
+$(i+1/2,j+1/2)$. Suppose two candidate edge midpoints both have radius
+$o(H)$ from this corner. For a horizontal edge write
+\[
+ x\in\{1,2,\ldots\},\quad y\in\{1/2,3/2,\ldots\},\qquad
+ A=x^2,\quad B=y^2,\quad r=\sqrt{A+B}.
+\]
+Use the forward increment (right minus left, or up minus down)
+as the oriented field on an edge. For vertical edges the roles of the
+coordinates can be exchanged. Let $C$ denote the field of a unit
+injection at the corner vertex with a return contact at distance
+comparable to $H$. Let $F,G$ be fields of bounded linear combinations
+of pairs of remote contacts, specified below. For a field $U$, write
+$U_e$ for its edge increment. By polarization of the squared pair
+readings, a discrepancy $o(H^{-5})$ on the complete group implies
+\begin{equation}\label{eq:corner-products}
+ \delta=\max_{U,V\in\{C,F,G\}}
+ |\alpha_e U_e V_e-\alpha_f U_f V_f|=o(H^{-5}).
+\end{equation}
+We prove that \eqref{eq:corner-products} forces $e=f$ eventually
+for complete breaks. We also allow independent unknown gains
+$\alpha_e,\alpha_f\in[1/10,4]$ provided
+$\delta=o(H^{-6})$. The proof works for any fixed compact interval
+of strictly positive gains, with constants depending on its endpoints.
+
+\paragraph{Remote contacts.}
+Use two even harmonic limits whose coefficients on
+$\xi^2-\eta^2$ and $\xi^4-6\xi^2\eta^2+\eta^4$ are independent in
+the rescaled coordinates $(\xi,\eta)=(x/H,y/H)$.
+For example in the quadrant, differences of pole potentials at
+three distinct positive distances along one side have coefficient
+pairs proportional, up to fixed nonzero factors, to differences of
+$(t^{-2},t^{-4})$. For a square limit one can take three sufficiently
+small distinct fixed distances in a fixed ratio. Successive even
+reflections leave a smooth correction with bounded Taylor coefficients
+as those distances tend to zero, so the same determinant is nonzero.
+Independence is open in the contact positions. For each sufficiently
+large $H$, normalize the actual even interpolants by bounded linear
+combinations so their $\xi^2,\xi^4$ coefficients are respectively
+$(1,0)$ for $F$ and $(0,1)$ for $G$.
+
+For horizontal edges put
+\[
+ p=\frac{H^2 F_e}{2x},\qquad q=\frac{H^4 G_e}{4x}.
+\]
+On $r=o(H)$ the smooth convergence and evenness give
+\begin{align}
+ p&=1+O((1+r^2)/H^2), & |\nabla_{A,B}p|&=O(H^{-2}), \label{eq:corner-polyp}\\
+ q&=A-3B+1/4+o(1+r^2), & \nabla_{A,B}q&=(1,-3)+o(1).
+ \label{eq:corner-polyq}
+\end{align}
+For detail, the horizontal unit increment of $x^4$ is $4x^3+x$,
+and that of $x^2y^2$ is $2xy^2$. The $\xi^2\eta^2$ coefficient
+of the second interpolant tends to $-6$. To bound the remainders
+uniformly up to either axis, set $h=1/H$ and consider
+\[
+ \frac{U(\xi+h/2,\eta)-U(\xi-h/2,\eta)}{2h\xi}
+   =\frac12\int_{-1/2}^{1/2}\int_0^1
+          U_{\xi\xi}(v\xi+th,\eta)\,dv\,dt.
+\]
+The equality uses cancellation at $\xi=0$. This smooth, even function
+in each variable has bounded derivatives through order four, uniformly
+for interpolants bounded in $C^6$. A derivative with respect to a
+squared coordinate is controlled by the corresponding second
+derivative by evenness. Taylor expansion of the integral through
+degree two in $(\xi,\eta,h)$ therefore gives the stated derivative
+bounds as well. For a vertical edge $F_e=(-2y/H^2)(1+o(1))$ in
+the original axes, since its limiting quadratic coefficient is $-1$.
+
+\paragraph{Corner contact.}
+Set $c=2/\pi$. When $r\to\infty$ and $r/H\to0$, the corner
+field satisfies
+\begin{equation}\label{eq:corner-field}
+ D=-C_e/(c x)=\frac{1+o(1)}{A+B}.
+\end{equation}
+Let $r_0\to\infty$ with $r_0/H\to0$. The function
+$r_0^2 D$ in $(u,v)=(A/r_0^2,B/r_0^2)$ tends in $C^1$ to
+$1/(u+v)$ on any fixed compact annulus in the closed quadrant.
+This follows from smooth convergence to $-c\log\rho$ on the
+reflected annulus. The centered increment is odd in the first
+coordinate and even in the second. Near the first axis divide by
+the first coordinate using integration of the derivative from that
+axis, and away from it divide directly. Evenness then allows passage
+to squared coordinates as above.
+
+At fixed lattice positions the limiting horizontal field instead obeys
+\begin{equation}\label{eq:corner-heat}
+ \lim\frac{-C_e}{x}=K(x,y)
+ =\int_0^\infty p_t(x)
+  \big[p_t(y-1/2)+p_t(y+1/2)\big]\,\frac{dt}{t},
+\end{equation}
+where $p_t(j)$ is the heat kernel on $\mathbb Z$ for the
+nearest-neighbour Laplacian with rate one per direction. Indeed, the
+reflected corner has four sources at $(\pm1/2,\pm1/2)$ and the
+two-dimensional heat kernel is a product. Taking the horizontal
+difference leaves the factor
+$p_t(x-1)-p_t(x+1)=x p_t(x)/t$, by integration by parts in the
+Fourier formula for $p_t$. The integral converges at zero since
+$x\geq1$ and at infinity since $p_t(j)=O(t^{-1/2})$.
+The function $K$ is positive and strictly decreasing in both
+coordinates. To see strict decrease of $p_t(j)$ for $j\geq0$,
+the differences $d_j=p_t(j)-p_t(j+1)$ start at the unit mass at zero
+and satisfy $d'_0=d_1-3d_0$, $d'_j=d_{j-1}-2d_j+d_{j+1}$
+for $j\geq1$. Adding three times the identity to this bounded
+generator gives a nonnegative matrix with a path from zero to each
+index, hence its exponential has strictly positive first column for
+$t>0$.
+
+\paragraph{Separation.}
+For either orientation, the corner field is negative in the chosen
+forward direction, with magnitude comparable to the axial coordinate
+divided by $r^2$, by \eqref{eq:corner-field}--\eqref{eq:corner-heat}.
+Thus $C_e F_e$ has opposite signs on the two orientations and
+magnitude at least a constant times $H^{-4}$. This rules out opposite
+orientations in \eqref{eq:corner-products}. For two vertical edges
+exchange axes and normalize the remote fields in the exchanged
+coordinates. Hence we may take both horizontal. Write primes for
+quantities at $f$.
+
+The ratios $F_e/C_e$ and $G_e/C_e$ are uniformly bounded. Dividing
+the mixed products by the $C^2$ product in
+\eqref{eq:corner-products} yields, for $U=F,G$,
+\[
+ \left|\frac{U_e}{C_e}-\frac{U_f}{C_f}\right|
+       \leq O(\delta r^4/x^2).
+\]
+In particular define
+\[
+ T=-\frac{c H^2}{2}\frac{F_e}{C_e}=p/D,
+ \qquad S=-\frac{c H^4}{4}\frac{G_e}{C_e}=q/D.
+\]
+We have $T\asymp r^2$ and $|T-T'|=o(r^2)$, so $r'\asymp r$.
+If the radii remain bounded, pass to constant positions. Both
+$T-T'$ and $S-S'$ tend to zero. The limits of $T$ and $S/T$
+then give equal $K$ and equal $A-3B+1/4$. Equality of $A-3B$
+forces any nonzero coordinate changes to have the same sign, in
+contradiction to strict decrease of $K$.
+
+It remains to consider $r\to\infty$. Take $r_0=r$ and use the
+same scale for both candidates. As functions of $(u,v)$ on a fixed
+compact annulus containing both points, the maps
+\[
+ (T/r^2,S/r^4)\longrightarrow
+ \big(u+v,(u+v)(u-3v)\big)
+\]
+converge in $C^1$. The limit has a Lipschitz inverse there, given by
+recovering the sum and dividing the second output by the first.
+One may take the annulus in squared coordinates to be the convex set
+$u,v\geq0$, $b\leq u+v\leq b^{-1}$ for fixed small $b>0$.
+The perturbation has Lipschitz constant tending to zero, so
+\begin{equation}\label{eq:corner-close}
+ \max\{|A-A'|,|B-B'|\}
+ \leq O\big(|T-T'|+|S-S'|/r^2\big)
+ = O\left(\frac{\delta H^4 r^2}{x^2}\right).
+\end{equation}
+For independent gains at error $o(H^{-6})$ the right side is
+$o(r^2/(H^2x^2))=o(1)$. The squared coordinates lie on translates
+of the integer lattice, so both are equal. This proves the claim
+with unknown severity.
+
+For full breaks at error $o(H^{-5})$ the right side of
+\eqref{eq:corner-close} is $o(r^2/(H x^2))$.
+If $x$ is comparable to $r$, this forces equality by discreteness.
+Along any remaining subsequence we may assume $x=o(r)$. Then
+$y\sim r$ and the right side is $o(r)$, forcing $y'=y$ because
+distinct half-integers would change $B$ by at least $y$.
+Also $x'=o(r)$. If needed reorder so $x'>x$.
+Now \eqref{eq:foster-local} applies separately with $a=x,x'$,
+and shows
+\[
+ \alpha_f x'^2-\alpha_e x^2
+ \geq 2(x'^2-x^2-x)\geq x'^2-x^2.
+\]
+Since $|p'^2-p^2|=O((x'^2-x^2)/H^2)$ and $x^2=o(H^2)$,
+the discrepancy between $\alpha_f x'^2p'^2$ and $\alpha_e x^2p^2$
+is at least $(x'^2-x^2)/2$ for sufficiently large $H$.
+The two $F^2$ readings would differ by at least $2/H^4$,
+contradicting \eqref{eq:corner-products}. This finishes the corner
+argument.

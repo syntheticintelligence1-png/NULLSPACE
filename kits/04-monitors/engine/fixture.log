@@ -1,0 +1,2 @@
+PASS 2560 signed pairs with different contact states. 60 injected gate failures caught.
+16x16, 50 dB, 256 active windows. Median/p95/max ms [0.069237  0.1761597 0.572334 ]

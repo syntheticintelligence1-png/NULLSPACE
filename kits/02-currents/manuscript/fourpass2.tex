@@ -1,0 +1,428 @@
+\section{Four passive disks can measure the contact error}
+\label{sec:fourpass}
+
+The restriction on the number of passive electrodes in
+Sections~\ref{sec:dualfloor} and~\ref{sec:threepass} makes a difference. Two additional passive
+electrodes alongside the original pair let us estimate how the unknown contacts at the first
+two affect the current measurement. The estimate uses the other
+voltages in that same experiment, so it remains useful when all
+contacts change before the next experiment.
+
+\paragraph{Theorem.}
+Use the hypotheses and notation of Section~\ref{sec:adaptive},
+in particular $0\le s\le S$ for fixed $S$, $0\le\omega\le1$,
+and set
+\[
+      \chi=\frac{h}{h+s},\qquad \beta=h^2\chi .
+\]
+For almost every layout in the patch with
+$M\ge\max(8d,2d+31)$, a two-stage procedure with $2+d$
+drives determines the body to worst-case error
+\begin{equation}
+                    C(\epsilon+\omega h\beta^2).
+ \label{eq:fourpass}
+\end{equation}
+The last $d$ drives each have exactly four passive electrodes.
+Their normalized active currents are uniformly bounded away
+from zero. With independent contact changes this yields error
+$O(\epsilon+h^7)$ at fixed positive $s$ and
+$O(\epsilon+h^5)$ when shunts are allowed. These are upper
+bounds. We do not establish optimality in this larger class.
+
+\subsection{A disk observable that controls the contact profile}
+
+Use the unit disk notation of Section~\ref{sec:disklift}, including
+$\lambda=z/(\alpha h)$, $c_\lambda=1/e(\lambda)$.
+The coefficient of a linear incident field in the zero-mass
+response is
+\[
+       b_\lambda=\langle \xi_1,K_\lambda\xi_1\rangle
+                 =\langle \xi_1,Q_\lambda\xi_1\rangle .
+\]
+The rank-one correction disappears by oddness. We claim
+\begin{equation}
+   \tfrac14 |c_\lambda-c_\mu|\le |b_\lambda-b_\mu|
+                  \le C |c_\lambda-c_\mu| .
+   \label{eq:fourb}
+\end{equation}
+The upper bound follows from \eqref{eq:driftprofiles}. When
+$z\ge h$ for both contacts, a lower bound with a positive
+constant follows already by differentiating the two scalar
+resolvents. Indeed, with $S_D$ denoting the full unit disk layer
+operator,
+\[
+   -b'_\lambda=\|Q_\lambda\xi_1\|_2^2
+       \ge\|\xi_1\|_2^2/(\lambda+\|S_D\|)^2,
+   \qquad -c'_\lambda\le\pi/\lambda^2 ,
+\]
+and $\lambda\ge1/\alpha_+$. This suffices for the theorem with
+$s\ge h$ independently of the endpoint argument below.
+
+\paragraph{Comparison up to zero contact.}
+For $\lambda>0$ let $u_f$ be the decaying half-space potential
+of $Q_\lambda f$, and $w_f=f-u_f$ as in
+Section~\ref{sec:disklift}. Use $x$ for the first coordinate,
+also viewed as a test. On the plane, with $a={\bf1}_D/\lambda$,
+both $w_1$ and $w_x$ satisfy $\partial_\nu w+a w=0$.
+We have $w_1\ge0$ by the maximum principle, since $w_1\to1$
+at infinity.
+
+First $w_1$ is nondecreasing in $x>0$ at fixed other coordinates.
+Reflect across any vertical plane $x=t>0$ and denote reflection
+by a star. In $x>t$ we have $a^*\ge a$ on the boundary plane.
+The harmonic function $v=w_1-w_1^*$ vanishes on the vertical
+face and satisfies
+\[
+            \partial_\nu v+a v=(a^*-a)w_1^*\ge0 .
+\]
+As $v\to0$ at infinity, the maximum principle gives $v\ge0$.
+One can add a positive constant, test with the negative part on
+a large truncated region and then let the constant decrease to
+zero. Comparing any two positive $x$ by their midpoint proves
+monotonicity in the interior and hence for the trace, by taking
+limits in local $L^2$. In particular $Q_\lambda1=w_1/\lambda$
+on $D$ is nonnegative and radially nondecreasing there, using
+rotational symmetry.
+
+Next, in the quarter-space above the plane with $x>0$,
+\[
+        -\Delta(w_x-x w_1)=2\partial_x w_1\ge0 .
+\]
+The difference has the same homogeneous Robin condition on the
+bottom and vanishes on $x=0$ by symmetry. On a large sphere of
+radius $L$ it equals $x u_1-u_x\ge0$. Indeed
+$u_1\ge c_\lambda/(2\pi(L+1))$, while pairing opposite source
+points in the odd density gives
+$|u_x|\le C x L^{-3}\|Q_\lambda x\|_1$.
+For the latter estimate the squared distances to reflected points
+differ by at most $4x$ and both distances are at least $L-1$.
+Here $L$ may depend on the fixed positive $\lambda$.
+Testing the weak supersolution with its negative part gives
+$w_x\ge x w_1$, so $Q_\lambda x\ge x Q_\lambda1$
+on the half disk $x>0$.
+
+For $0<\lambda<\mu$, oddness and the resolvent identity now give
+\begin{align*}
+ b_\lambda-b_\mu
+   &=(\mu-\lambda)\int_D(Q_\lambda x)(Q_\mu x)\\
+   &\ge(\mu-\lambda)\int_D x^2(Q_\lambda1)(Q_\mu1)
+      \ge \tfrac14(c_\lambda-c_\mu).
+\end{align*}
+In the last step the product is radial nondecreasing, the circle
+average of $x^2$ is half the squared radius and its disk average
+is $1/4$. Thus its weighted average is at least $1/4$, by
+nonnegative covariance of two nondecreasing functions of radius.
+Continuity in the test pairings at zero, proved in
+Section~\ref{sec:disklift}, completes \eqref{eq:fourb}.
+
+\subsection{Selecting the four passive disks}
+
+Begin with just the two disjoint pilot drives of
+Section~\ref{sec:adaptive}. Choose a body $\widehat\theta$
+consistent with their measured data. By \eqref{eq:driftup},
+each body explaining these data is within $C(\epsilon+\omega\beta)$
+of $\widehat\theta$. We construct the last $d$ drives at this
+estimate. The higher accuracy of the two-passive procedure
+will not be needed.
+
+For one such drive relabel the four selected passive sites
+$1,2,3,4$. We will use the three independent voltage weights
+\[
+      W=e_1-e_2,\qquad U_1=e_3-e_1,\qquad U_2=e_4-e_1.
+\]
+For each weight $w$ set
+\[
+       V_j^w=\sum_{i=1}^4 w_i\nabla_X G^{\rm reg}_{ji}(a_j,a_i),
+\]
+where the gradient is planar and the regular kernel uses $H$
+when $i=j$, $G$ otherwise. Let $J$ rotate a planar vector by
+$\pi/2$. We require the matrix
+\begin{equation}
+       \mathcal M_{ij}=V_j^{U_i}\cdot J V_j^W,
+                 \qquad i,j=1,2 ,
+        \label{eq:fourmatrix}
+\end{equation}
+to be invertible. Evaluate it and the following conditions at the
+pilot estimate. For the balanced drive $I$ on the other sites,
+write $f^{0,I}=L_h P_\infty I$ for the incident field from uniform
+source densities as in Section~\ref{sec:passivedisk}. Impose
+\begin{align}
+  \nabla f^{0,I}_j(a_j)&=\gamma J V_j^W,\qquad
+  \Delta_\parallel f^{0,I}_j(a_j)
+     =\Delta_\parallel^2 f^{0,I}_j(a_j)=0 &&(j=1,2),\notag\\
+  \partial^\mu f^{0,I}_j(a_j)&=0
+       \quad(1\le|\mu|\le3) &&(j=3,4).
+ \label{eq:fourjets}
+\end{align}
+All derivatives are tangential. We first take $\gamma=1$,
+then normalize the drive and rescale $\gamma$ by the same factor.
+
+\paragraph{Geometry.}
+At a fixed body and nonzero tangent direction with kernel
+derivative $\dot G$, call a quadruple good if
+\eqref{eq:fourmatrix} is invertible and
+$\ell(Y)=\dot G(a_1,Y)-\dot G(a_2,Y)$ is nonconstant.
+The determinant is a nontrivial analytic function of the four
+positions. For instance use the corners of a square of side
+$\delta$ in the order lower left, lower right, upper left, upper
+right. As $\delta\downarrow0$ the fundamental solution dominates
+the bounded regular derivatives. With $J$ counterclockwise,
+\[
+     \delta^4\mathcal M\ \longrightarrow       -\left(\frac{\alpha}{2\pi}\right)^2
+         \begin{pmatrix}1&2^{-3/2}\\ 2^{-3/2}&1\end{pmatrix}.
+\]
+By infinite rank, for some fixed $Y_1,Y_2$ in a countable dense
+set the analytic function $\ell(Y_1)-\ell(Y_2)$ of the positions
+is nontrivial. Indeed if all rows differed by constants the rank
+would be finite off the diagonal. The two points may avoid any
+fixed finite list of sites by continuity. The product of this
+function and the determinant is nontrivial by analyticity on
+the connected configuration space of distinct planar points
+away from $Y_1,Y_2$.
+
+Choose $2d$ disjoint ordered quadruples among the sites.
+If none is good the product vanishes on each one. For fixed
+parameters these impose $2d$ independent losses of dimension
+in the disjoint position variables, by the analytic hypersurface
+argument of Section~\ref{sec:sampling2}, allowing the countably
+many choices of $Y_1,Y_2$. The body and unit direction have at
+most $2d-1$ parameters. Hence for almost every layout at least
+one quadruple is good for every such body and direction.
+
+\paragraph{Current constraints.}
+At $h=0$ the rows of the constraints, including balance, number
+$1+2\cdot4+2\cdot9=27$. As functions of a source point $Y$ they
+are independent together with $\ell$ at every good quadruple.
+At each pole the singularities are those of the indicated
+derivatives of $|X-Y|^{-1}$. The iterated Laplacian, Laplacian
+and two first derivatives at sites 1 and 2 are independent by
+orders and angular dependence. At sites 3 and 4 all derivatives
+of each given order $m=1,2,3$ are independent. To see this, use
+the complex derivative basis
+$(\partial_1+\mathrm i\partial_2)^l
+ (\partial_1-\mathrm i\partial_2)^{m-l}$, $0\le l\le m$.
+Acting on $|X-Y|^{-1}$ they give distinct angular frequencies with
+nonzero coefficients, by locally writing the kernel as
+$z^{-1/2}\bar z^{-1/2}$ for the complex difference $z$.
+Different orders have different radial powers. The function
+$\ell$ has singularities of order at most one. Removing the
+higher orders thus leaves only $\ell$ and the constant, which are
+independent.
+
+Almost every layout gives rank 28 on the $M-4$ active sites,
+simultaneously for all good quadruples and parameter directions.
+A dependence would give $M-4$ zeros of a nontrivial analytic
+function with at most $(2d-1)+27$ parameters in addition to
+the free passive positions, and $M-4>2d+26$. As in
+Section~\ref{sec:adaptive}, the 27 constraints alone have full
+rank after deleting any one active column since $M-5>2d+25$.
+Thus the affine constraints with $\gamma=1$ are solvable, and on
+their solution space neither the tangent reading nor any active
+coordinate is forced to vanish. Avoiding finitely many proper
+affine hyperplanes gives a solution with all these values nonzero.
+
+As each tangent direction is detected by some such choice, we
+can select $d$ drives giving a basis of point reading derivatives
+for the $W$ readings. The construction persists under small changes
+of the pilot body and small positive $h$. Indeed, for a constraint
+matrix $C$ and right side $y$ correct the base drive $I_0$ by
+adding $C^\top(CC^\top)^{-1}(y-CI_0)$, then normalize.
+As in \eqref{eq:adaptgain}, compactness and a finite list of local
+choices give uniform bounds on the inverses of $\mathcal M$,
+positive lower bounds on $\gamma$ and all active magnitudes,
+and, for two bodies explaining the pilots, the estimate
+\begin{equation}
+  c\rho(\theta,\theta')\le
+   \max_{l\le d}|W_l^\top(F_\theta-F_{\theta'})I^{(l)}|.
+ \label{eq:fourgain}
+\end{equation}
+Here $h,\epsilon$ are sufficiently small to stay in the chosen
+charts. For larger $\epsilon$ use the bounded diameter of the prior.
+
+\subsection{Expansion at a fixed body}
+
+Use $P,K,\mathcal H$ from Section~\ref{sec:disklift}, and put
+\[
+    r_i=c_{\lambda_i}/\chi,\qquad
+    N=P-P_\infty,\qquad F_h=P_\infty^*\mathcal H P_\infty .
+\]
+The variables $r_i$ are uniformly bounded by \eqref{eq:lifte},
+and $N,K$ have norm $O(\chi)$ and Lipschitz constant $O(\chi)$
+in $r$ by \eqref{eq:driftprofiles}. We use the test spaces and
+fixed neighborhoods of Section~\ref{sec:passivedisk}.
+Write the exact response as
+$Z=\operatorname{diag}(\mathbf d)+F_h+E$, where
+$\mathbf d_i=\alpha/(h\chi r_i)$ is the isolated self term.
+Here $F_h-F=O(h^2)$ also in the first body derivatives by
+radial averaging. In this section $E$ denotes the remainder
+relative to $F_h$.
+
+We have the expansion
+\begin{align}
+ E={}&N^*\mathcal H P_\infty+P_\infty^*\mathcal H N
+       +N^*\mathcal H N \notag\\
+    &-\frac h\alpha(\mathcal H P_\infty)^*
+                           K(\mathcal H P_\infty)+R .
+ \label{eq:fourexp}
+\end{align}
+The two linear profile terms are $O(\beta)$, the term with
+two $N$ factors is $O(\beta^2)$, the displayed term with $K$
+is $O(h\beta)$, and $R=O(h\beta^2)$. All these bounds also
+hold for the Lipschitz constants in $r$. In addition,
+$E$ and its first body derivatives at fixed $r$ have size and
+Lipschitz constants in $r$ bounded by $C\beta$.
+
+To verify the estimates, write $\mathcal H=T_h L_h$ as in
+Section~\ref{sec:passivedisk}. Each $N$ has zero mass and zero
+first moments, giving $\|L_h N\|=O(h^2\chi)$ in the fixed
+neighborhoods. Similarly $\|N^*T_h\|=O(h^2\chi)$.
+The estimate $\|L_h K T_h\|=O(h^2\chi)$ follows by subtracting
+a constant in each of its two disk variables. The exact regular
+response is
+\[
+    P^*T_h\big(\operatorname{Id}+(h/\alpha)L_h K T_h\big)^{-1}L_hP .
+\]
+Terms with two or more $K$ factors therefore cost $O(h^2\beta^2)$.
+In the term with one $K$, replacing the two outer profiles by
+uniform profiles costs $O(h\beta^2)$ by the two bounds with $N$.
+These estimates apply also to differences by replacing one factor
+at a time and using the resolvent identity. Body differentiation
+at fixed $r$ acts only on $\alpha$ and the regular kernels, with
+the same Taylor estimates. Holding $r$ fixed here merely freezes
+the unit disk operators, which are determined by $c_\lambda$
+since $e$ is strictly increasing.
+
+\paragraph{Dependence on passive contacts at the pilot body.}
+Consider the scalar $w^\top E I$ for $w=W,U_1,U_2$ with the
+constraints \eqref{eq:fourjets} at $\widehat\theta$. Change only
+the passive $r_i$, writing $D_P$ for their largest change and
+$D_{12}$ for the largest change at sites 1 and 2. Put
+$B_j=b_{\lambda_j}/\chi$, so $|\Delta B_j|\ge|\Delta r_j|/4$.
+We claim the two estimates
+\begin{align}
+ \Delta(U_i^\top E I)
+   &=-\frac{h\beta\gamma}{\widehat\alpha}
+            \sum_{j=1}^2\mathcal M_{ij}\Delta B_j
+                     +O(h^2\beta D_P),\quad i=1,2,\notag\\
+ |\Delta(W^\top E I)|
+   &\le C\big(\beta^2 D_{12}+h\beta^2 D_P\big),
+ \label{eq:fourpassestimate}
+\end{align}
+where $\widehat\alpha$ is the pilot scale.
+
+Only $N^*\mathcal H P_\infty$ among the linear profile terms
+depends on passive contacts in these readings, because $I$ is
+supported on the active set. Its changes pair the radial profile
+differences with $T_h f^{0,I}$. At sites 1 and 2 the constant and
+odd degrees cancel, and the radial averages at degrees two and four
+vanish by \eqref{eq:fourjets}, as in Section~\ref{sec:passivedisk}.
+Thus the change costs $O(h^6\chi D_{12})$. At sites 3 and 4 it
+costs $O(h^4\chi D_P)$ and occurs only for the $U_i$.
+The two-profile term has change $O(\beta^2 D_P)$,
+improving to $O(\beta^2 D_{12})$ for $W$ by its support.
+
+In the term with $K$, the block $j$ pairs the two incident fields
+$T_h f^{0,w}_j,T_h f^{0,I}_j$ with $K_{\lambda_j}$ between
+them, with prefactor $-h/\widehat\alpha$. Discard both constants.
+At sites 3 and 4 the two tests have norms $O(h)$ and $O(h^4)$,
+so their contribution changes by at most $C h^6\chi D_P$.
+At sites 1 and 2 their respective linear terms are
+\[
+        h (V_j^w+O(h^2))\cdot\xi,\qquad
+        h\gamma (J V_j^W)\cdot\xi .
+\]
+The $O(h^2)$ comes from uniform source averaging. Rotation
+invariance gives $\langle\xi_a,K_{\lambda_j}\xi_b\rangle
+=\delta_{ab} b_{\lambda_j}$. All pairings of a linear and a
+quadratic test vanish by reflection. Retaining just the displayed
+linear terms without the $O(h^2)$ therefore costs
+$O(h^5\chi D_{12})$ in the change. These Taylor estimates in
+the test norm follow from even harmonic extension, as in
+Section~\ref{sec:passivedisk}. For $W$ the retained terms vanish
+since $V_j^W\cdot J V_j^W=0$. For the $U_i$ they give exactly
+the first term of \eqref{eq:fourpassestimate}. The estimates
+now follow using $\beta\le h^2$ and $h^3\le(1+S)\beta$ for
+$h\le1$.
+
+\subsection{Comparing two explanations of the data}
+
+Write $\rho=\rho(\theta,\theta')$. In one last-stage drive let
+$D_A$ denote the largest change of $r_i$ between explanations on
+the active set. We first bound $D_P$ using the two original
+disjoint pilot drives. In either explanation each $r_i$ changes
+by at most $C\omega$ across experiments, by the concavity estimate
+of Section~\ref{sec:driftup} applied to $c_\lambda/\chi$.
+At the pilot in which site $i$ was active,
+$|\Delta\mathbf d_i|\le C(\epsilon+\omega\beta)$ by
+\eqref{eq:driftup}. The exact self terms and bounded $r_i$ give
+\[
+  |\Delta r_i|\le C(\rho+h\chi |\Delta\mathbf d_i|),
+      \qquad D_P\le C(\rho+\epsilon+\omega).
+\]
+For a currently active site subtract the voltage at site 3.
+The active drive entries are bounded below in magnitude, so
+\eqref{eq:fourexp} gives
+\[
+ |\Delta\mathbf d_i|\le
+       C(\epsilon+\rho+\beta(D_A+D_P)).
+\]
+Applying the same self term estimate and absorbing the $D_A$
+term proves
+\begin{equation}
+             D_A\le C(\rho+h\epsilon+h\beta\omega).
+ \label{eq:fouractive}
+\end{equation}
+
+To use \eqref{eq:fourpassestimate}, first remove the body
+change in $E$ at fixed $r$, at cost $C\beta\rho$. Remove also
+the active contact difference at cost $C\beta D_A$.
+By \eqref{eq:fouractive}, together these cost at most
+$C(\epsilon+\beta\rho+\omega h\beta^2)$. It remains to estimate a
+passive contact difference for one fixed body and active vector.
+
+\paragraph{Why the two pilots suffice.}
+Freeze the body in this passive contact difference at
+$\widehat\theta$. For the $U_i$ readings the body derivative
+bound after \eqref{eq:fourexp} makes the cost at most
+\[
+       C(\epsilon+\omega\beta)\beta D_P
+                   \le C'(\epsilon+\omega h^2\beta).
+\]
+Here $D_P$ is bounded and $\beta\le h^2$. For $W$ use the sharper
+estimate
+\[
+       C(\epsilon+\omega\beta)(\beta D_{12}+h\beta D_P)
+             \le C'(\epsilon+\beta^2D_{12}+\omega h\beta^2).
+\]
+Indeed both $W$ and $I$ vanish at the two helper sites 3 and 4.
+The three terms involving $N$ in \eqref{eq:fourexp} therefore
+have no dependence on those contacts, even after body
+differentiation. Their body derivatives have passive differences
+of size $O(\beta D_{12})$. Only the term with $K$ and the
+remainder depend on helper contacts, and their body derivatives
+have differences of size $O(h\beta D_P)$ by the same factor
+estimates. The drive and voltage weights stay fixed throughout.
+Integrate along a short chart segment at fixed normalized contact
+coordinates. This operation is legitimate even if material
+bounds would exclude an intermediate physical contact value,
+since the normalized unit disk operators stay fixed.
+
+For the two $U_i$ readings, the regular matrix $F_h$ changes
+by $O(\rho)$. Thus \eqref{eq:fourpassestimate}, the uniformly
+invertible matrix \eqref{eq:fourmatrix} and \eqref{eq:fourb}
+give
+\[
+      h\beta D_{12}\le C(\epsilon+\rho+\omega h^2\beta).
+\]
+Finally use the $W$ reading and replace $F_h$ by $F$ at difference
+cost $O(h^2\rho)$. We obtain
+\begin{align*}
+ |W^\top(F_\theta-F_{\theta'})I|
+   &\le C(\epsilon+h^2\rho+\omega h\beta^2
+                         +\beta^2 D_{12}+h\beta^2 D_P)\\
+   &\le C'(\epsilon+h\rho+\omega h\beta^2),
+\end{align*}
+since $\beta/h\le h$. Take the maximum over the $d$ drives
+and absorb $Ch\rho$ in \eqref{eq:fourgain}. Any body consistent
+with all the measurements then gives \eqref{eq:fourpass}.
+\hfill$\square$

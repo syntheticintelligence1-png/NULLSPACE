@@ -1,0 +1,188 @@
+\section{Sharp scales for small balls at fixed separation}
+\label{sec:small}
+
+Here we prove a uniform estimate even when the inclusions shrink
+arbitrarily far below the electrode radius. Use the half-space model
+and bounds of Section~\ref{sec:ballkernel}. The separation of centers
+and depth bounds in this section are fixed. At a common scale
+$\delta\le1$ compare bodies of the same count by
+\begin{equation}
+ \rho_\delta=
+ |\Delta\alpha|+\min_\pi\sum_j\left[
+    \delta^3\bigl(|x_j-x'_{\pi(j)}|+|A_j-A'_{\pi(j)}|\bigr)
+       +\delta^5|B_j-B'_{\pi(j)}|\right],
+ \label{eq:weight2}
+\end{equation}
+where $A,B$ are the material coefficients in \eqref{eq:ballcoeff}.
+For differing counts replace the matched sum by $C_0\delta^3$,
+choosing $C_0$ larger than the maximum rescaled sum in a single
+component. This is a metric on unlabeled bodies. Indeed optimal
+permutations can be composed, and an excursion through another
+count cannot shorten the distance within a component.
+
+\paragraph{Theorem.}
+With $M=8K+4$ disks and two prescribed currents one has
+\begin{equation}
+   c(\rho_\delta+\|\Delta\mathbf d\|)\le
+          \|P^\top\Delta Z PJ\|\le C(\rho_\delta+\|\Delta\mathbf d\|)
+   \label{eq:smalljoint}
+\end{equation}
+for all sufficiently small $\delta,h>0$ independently, for arbitrary
+fixed-within-pair nonnegative finite contacts. This holds for almost
+every design, and for the specific family constructed below. The
+constants and thresholds depend on the fixed design and prior.
+In particular no positive lower bound on the radii themselves enters
+these constants. Section~\ref{sec:driftsmall} gives a second design
+that also controls drift.
+
+\subsection{Limits of normalized differences}
+
+On fixed sensor neighborhoods
+$|\Delta\alpha|+\|\Delta H\|_*\le C\rho_\delta$.
+In fact the remainder difference satisfies
+\[
+          \|\Delta\mathcal R\|_*\le C\delta\rho_\delta .
+\]
+For unequal counts use the absolute remainder. For matched balls
+use the inverse material estimate of Section~\ref{sec:ballkernel}
+and the $C^1$ remainder there. If the matched parameter differences
+are small, a line segment in a slightly enlarged parameter domain
+suffices. If they exceed a fixed small constant use the absolute
+bound and $\rho_\delta\gtrsim\delta^5$. The same estimates hold for
+any fixed number of spatial derivatives on smaller neighborhoods.
+The explicit leading terms now give the claimed upper bound.
+
+Consider any sequence of distinct pairs with $\delta\downarrow0$.
+After subsequences the two counts, matchings when applicable, limits
+of the labeled parameters, and the limit of
+$\rho_\delta/\delta^3$ in $[0,\infty]$ are fixed. The normalized
+kernel differences $(\Delta\alpha N+\Delta H)/\rho_\delta$
+converge after a further subsequence to a \emph{nonzero} member
+of \eqref{eq:samplingclass}. Convergence means convergence of the
+singular coefficient and uniform convergence of the regular lifts
+locally on the slab, also with fixed spatial derivatives.
+We detail the three possibilities.
+
+\begin{itemize}
+\item If the ratio tends to infinity, all regular terms disappear
+and the normalized scale change tends to $1$ or $-1$.
+\item For a positive finite limit only the homogeneous and dipole
+terms survive. If the homogeneous term vanishes and all dipoles
+cancel, the limiting sets of centers agree, including counts,
+because each individual $|A_j|$ is bounded below and the centers
+within a body stay separated. The limiting scales are equal, so
+the limiting $A_j$ agree after matching. This would give
+$\rho_\delta/\delta^3\to0$ by using this matching, a contradiction.
+\item If the ratio tends to zero, counts agree and matched centers
+and $A_j$ approach each other. The $B_j$ need not approach each
+other. In each pair take limits of
+\[
+ \frac{\delta^3\Delta A_j}{\rho_\delta},\qquad
+ \frac{\delta^3\Delta x_j}{\rho_\delta},\qquad
+ \frac{\delta^5\Delta B_j}{\rho_\delta}.
+\]
+Together with the scale term, these bounded quantities cannot all
+tend to zero by \eqref{eq:weight2}. Writing a common limiting
+center as $y$, Taylor expansion gives a linear combination of
+$D_y,\nabla_yD_y,Q_y$ with these coefficients multiplied respectively
+by $\alpha,\alpha A_j,\alpha$ at the limit. For the translation term
+take the dot product. Translating $Q_y$ costs only $O(\delta^2)$
+after normalization. The effect of changing $\alpha$ in the regular
+terms is $O(\delta^3)$ after normalization. All the multipliers
+above are nonzero. Each such site costs two slots.
+\end{itemize}
+The independence and block argument in Section~\ref{sec:sampfinite}
+justifies the noncancellation assertions for distinct sites. This
+proves the compact limit claim. In particular the generic result
+now follows from Sections~\ref{sec:sampcompact} and \ref{sec:sampfinite}.
+
+\subsection{Why the two designated source pairs work}
+
+Use the sites $a,b,c$ and receivers of Section~\ref{sec:algebraic}.
+For every nonzero $W$ in \eqref{eq:samplingclass} its two
+unperturbed fields cannot both vanish. A nonzero $\gamma$ gives
+a pole at a boundary source. Otherwise merge coincident sites.
+For the source $s=b$ or $c$ with return $a$ write
+\[
+  g=\nabla_y(N(y,s)-N(y,a)),\qquad
+  H_s=\nabla_y^2(N(y,s)-N(y,a)).
+\]
+The vector $g$ is nonzero because the two rays to an interior point
+are linearly independent. If both fields vanish, independence of the
+features in Section~\ref{sec:sampfinite} kills every simple dipole.
+At a mixed site the coefficient paired with the observation Hessian
+forces for each source
+\[
+       \operatorname{tf}\operatorname{sym}(v\otimes g)
+                        +(\nu/6)H_s=0 .
+\]
+Here $\operatorname{sym}$ takes the symmetric part and
+$\operatorname{tf}$ removes its trace part. On the plane $g^\perp$
+the first matrix restricts to a scalar. Put $r_s=|y-s|$, $r_a=|y-a|$,
+and let $L$ be the orthogonal projection onto $g^\perp$. Then
+$w=L(y-s)/r_s^3=L(y-a)/r_a^3\ne0$, and differentiation gives
+\[
+    2\pi L H_s L=3(r_s-r_a)ww^\top-(r_s^{-3}-r_a^{-3})L .
+\]
+At least one source has $r_s\ne r_a$ since the two perpendicular
+bisector planes are parallel and distinct. Thus $\nu=0$.
+In coordinates aligned with $g$ the trace-free symmetric product
+vanishes only for $v=0$. The remaining dipole then forces $\mu=0$.
+This contradiction proves visibility of the pair.
+
+For a sufficiently small \emph{fixed} number $\tau>0$ drive
+\begin{align}
+ I_1&=e_b-e_a+\tau\sum_i(e_{X_i}-e_a),\nonumber\\
+ I_2&=e_c-e_a+\tau\sum_i t_i(e_{X_i}-e_a).
+ \label{eq:twopatterns}
+\end{align}
+One can rescale these columns separately to unit $\ell^1$ norm and
+undo the known factors on the voltage columns. Form
+\[
+     U^{(2)}(X_i)-U^{(2)}(b)
+           -t_i\{U^{(1)}(X_i)-U^{(1)}(c)\}.
+\]
+Both reference currents vanish in their respective columns.
+Each receiver's diagonal term cancels because its two currents
+are in the ratio $1:t_i$. At $\tau=0$ the test of the point kernel
+is precisely \eqref{eq:samplingtest}. On the compact set of normalized
+limits the maximum absolute test has a strictly positive minimum
+by Section~\ref{sec:algebraic}. The point-kernel tests change by
+$O(\tau)$ uniformly there, so they retain a positive minimum.
+All $\tau>0$ in a sufficiently small interval work. The proof
+does not quantify that interval.
+
+Every site is active in at least one column. The corresponding
+voltage with passive reference recovers the isolated diagonal
+contribution after subtracting the point prediction, so the diagonal
+map is injective. This proves the ideal lower bound modulo arbitrary
+diagonal shifts. The compact limit and finite-electrode arguments of
+Section~\ref{sec:sampcompact} give \eqref{eq:smalljoint}. The rule
+of Section~\ref{sec:profile} accounts for the remaining dependence
+of the measured columns on contacts. \hfill$\square$
+
+\subsection{What precision is necessary}
+
+For two explanations agreeing within $\epsilon$ on all the readings,
+a count mismatch is excluded when $\epsilon<c'\delta^3$. Once
+counts agree, a matching has center and $A$ errors at most
+$C\epsilon/\delta^3$ and scaled radius and contrast errors at most
+$C\epsilon/\delta^5$. The physical radius error is at most
+$C\epsilon/\delta^4$. Bounds larger than the prior diameter may
+of course be vacuous.
+
+There are matching obstructions when the prior allows the indicated
+variations. With fixed scale and contacts, adding a ball costs at
+most $C\delta^3$ on the entire finite-electrode map. Moving its
+center by a small amount $t$ or changing the dipole amplitude along
+a regular one-parameter material curve costs at most
+$C\delta^3 |t|$. Most importantly, follow the curve of constant
+nonzero $A$ through an interior material point with $t$ the contrast
+change. The scaled radius then also changes by order $|t|$.
+Equation~\eqref{eq:ballkernel} and the remainder difference bound
+give $\|\Delta H\|_*\le C\delta^5 |t|$.
+The self terms agree, so \eqref{eq:liftdiff} preserves that order
+for every bounded drive and pickup on the layout, even if the
+contacts are known. These pairs establish sharpness of the individual
+powers. Given an absolute error budget, the midpoint of two data
+sets within twice the budget is admissible for both.

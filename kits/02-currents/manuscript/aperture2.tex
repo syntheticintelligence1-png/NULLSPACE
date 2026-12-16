@@ -1,0 +1,308 @@
+\section{A sharp aperture law on a shrinking patch}
+\label{sec:aperture}
+
+Here the patch itself shrinks. For one ball we can give the
+aperture powers in addition to the inclusion size powers. Use
+the nine-site grid and two currents in Section~\ref{sec:fit},
+multiplying all site coordinates by $L$. A third current, when
+used, has entries
+\[
+       (15,-4,-3,-4,-4,0,-1,2,-1).
+\]
+Normalize each drive separately. The disk radius satisfies
+$0<h\le c_0 L$. The ratio $h/L$ may tend to zero or remain at
+a sufficiently small fixed value. Use arbitrary static contacts
+in the half-space. Write the ball center as $(u,t)$ with
+$u\in\mathbb R^2$ and depth $t$ in a fixed compact positive
+interval. Its radius is $\delta r$ with the compact material,
+scale and contrast assumptions of Section~\ref{sec:ballkernel}.
+Let $V$ be the largest discrepancy of the measured voltage
+differences between two explanations.
+
+\paragraph{Aperture theorem.}
+There are constants $c_0,c_1,c_2>0$ such that for all sufficiently
+small $L,\delta>0$ independently, the following statements hold.
+\begin{itemize}
+\item With two currents and $|u|\le c_1 L$, the data satisfy
+\begin{align}
+ \frac{|\Delta\alpha|}{L}+\|\Delta\mathbf d\|
+ +\delta^3 L^3|\Delta u|
+ +\delta^3 L^4\left(|\Delta t|+|\Delta A|+\delta^2|\Delta B|\right)
+     &\le C V . \label{eq:apnear}
+\end{align}
+Here $\mathbf d$ contains the physical isolated self terms and
+$A,B$ are the two material coefficients of \eqref{eq:ballcoeff}.
+\item With three currents, the same bound with $L^4$ replacing
+$L^3$ holds throughout $|u|\le c_2$, independently of $L$.
+\item At an on-axis body with interior parameters and positive
+contacts, the five descending singular values of the two-drive
+body derivative after orthogonal projection off bulk and contact
+derivatives have orders
+\begin{equation}
+   \delta^3 L^2,\quad\delta^3 L^3,\quad\delta^3 L^3,\quad
+   \delta^3 L^4,\quad\delta^5 L^4 .
+   \label{eq:apspectrum}
+\end{equation}
+Use coordinates $(u_1,u_2,t,r,\kappa)$, with $r$ the scaled
+radius. Log physical radius works equally well.
+\end{itemize}
+The depth, axial-region lateral and worst material orders in
+\eqref{eq:apnear} are sharp even allowing other electrode
+layouts and arbitrarily many unit-budget drives on a patch
+of radius $O(L)$, in worst case over the static contacts and
+over priors with interior variation as specified below.
+Section~\ref{sec:offset} refines the three-drive bound for
+off-axis balls. We make no optimality claim for the three-drive count.
+
+\subsection{Why two different fourth-order terms matter}
+
+Set $a=\alpha A$, $b=\delta^2\alpha B$ and
+$\mu=(t,a,b)$. For two arguments on the boundary plane let
+$\mathcal H=2\pi H/\delta^3$ be the normalized regular
+kernel. Omit pure terms in either variable, that is, replace
+each $f(X,Y)$ by
+\[
+    f(X,Y)-f(X,0)-f(0,Y)+f(0,0).
+\]
+These subtractions vanish in the bilinear form on balanced
+fluxes. Put $P=X\cdot Y$, $R=|X|^2$, $S=|Y|^2$ and define
+\[
+ D_4=\tfrac92 RS-3P(R+S),\quad
+ Q_4=\tfrac{33}2 RS-15P(R+S)+3P^2,\quad
+ T_e=P\,e\cdot(X+Y)-(e\cdot X)S-(e\cdot Y)R .
+\]
+The two quartics are independent, as are the cubics for the
+two coordinate vectors $e$ (set $Y$ perpendicular to $X$ and
+vary their lengths). Let $H_j$ denote the mixed homogeneous
+Taylor term of total degree $j$ of $\mathcal H$ at the patch
+origin. At $u=0$,
+\begin{align}
+ H_2&=qP,\qquad q=2a t^{-6}+6b t^{-8}+O(\delta),\notag\\
+ H_3&=0,\quad \partial_{u_e} H_3=6m T_e+O(\delta),\notag\\
+ H_4&=m D_4+n Q_4+O(\delta),\qquad
+             m=a t^{-8},\quad n=b t^{-10}.
+ \label{eq:apjet}
+\end{align}
+The $q$ used below is the exact coefficient at $u=0$. Symmetry
+under simultaneous orthogonal transformations forces the form
+of $H_2$ and the vanishing of $H_3$ there.
+
+For verification, the two normalized point kernels at depth one
+and $u=0$, before removing pure terms, are
+\[
+ \frac{2(1+P)}{(1+R)^{3/2}(1+S)^{3/2}},
+ \qquad
+ \frac{3(1+P)^2}{(1+R)^{5/2}(1+S)^{5/2}}
+       -\frac1{(1+R)^{3/2}(1+S)^{3/2}}.
+\]
+They follow by taking the gradient and Hessian pairings in
+\eqref{eq:ballkernel}. Rescale the arguments by $1/t$ and the
+kernels by $t^{-4}$ and $t^{-6}$ respectively, then translate
+both arguments by $-u$ before the spatial rescaling.
+The mixed part of
+$-(\partial_{X_e}+\partial_{Y_e})D_4$ is $6T_e$.
+The quadrupole contribution to this translation derivative
+is $O(\delta^2)$ because $b=O(\delta^2)$.
+
+All errors in the axial $H_2,H_4$ formulas are Lipschitz with
+constant $C\delta$ in $\mu$. Indeed the normalized scattering
+remainder is $O(\delta^3)$ with derivatives in the original
+parameters, and the inverse material map costs at most
+$C\delta^{-2}$ in the new variables. Here the regular response
+contains a factor $\alpha$. If $\alpha$ varies independently
+then variations of $(r,\kappa)$ at fixed $(a,b)$ cost
+$O(|\Delta\alpha|)$ in addition. Accordingly include
+$|\Delta\alpha|$ in all such Lipschitz estimates. Uniform
+bounds on compact sets follow from the inverse material estimate
+and local extensions, or the absolute remainder for distant pairs.
+Horizontal translation differentiates spatial arguments, so the
+same argument works after any fixed number of horizontal
+derivatives. In particular the exact axial coefficients obey
+\begin{equation}
+    |\Delta\mu|\le C\big(|\Delta q|+|\Delta m|+|\Delta n|
+                                   +\delta|\Delta\alpha|\big).
+ \label{eq:apinv}
+\end{equation}
+For the leading coefficient $q_0=2at^{-6}+6bt^{-8}$ this follows
+from $t^2=q_0/(2m+6n)$, $a=mt^8$ and $b=nt^{10}$.
+The denominator stays away from zero. Absorb the $O(\delta)$
+Lipschitz error to obtain the exact version.
+
+\subsection{Two finite rank tests for the Taylor terms}
+
+For each point kernel, sample on the unit grid, apply the stated
+currents and subtract the voltage at the first pad. Include nine
+independent diagonal columns and the off-diagonal kernel
+$|X-Y|^{-1}$ in both tests. For two drives add
+\[
+    P,\ T_{(1,0)},\ T_{(0,1)},\ 2D_4,\ 2Q_4 .
+\]
+For three drives instead add all three symmetric mixed quadratic
+monomials, all six symmetric mixed cubic monomials, and the same
+two quartics. The cubic monomials are
+$X_iY_jY_k+Y_iX_jX_k$, $i=1,2$, $1\le j\le k\le2$.
+One may set all sampled body diagonals to zero in computing these
+ranks, since the added diagonal columns are present.
+The actual map with the natural diagonal values has the same
+injectivity and hence a positive lower gain.
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Drives & Columns & Prime & Nonzero minor\\
+\midrule
+Two & 15 & 151 & 116\\
+Three & 21 & 151 & 134\\
+\bottomrule
+\end{tabular}
+\end{center}
+The exact check in \texttt{aperture.py} uses the integer currents
+before normalization, with roots $105,55$ for $2,5$ modulo $151$.
+The recorded row orders in \texttt{aperture.txt} specify the minors.
+The specialization argument of Section~\ref{sec:pos} applies.
+
+For the three-drive test put $D=|\Delta u|+|\Delta\mu|$,
+$D'=D+|\Delta\alpha|$. Consider the norm of the coefficients of
+\begin{equation}
+  L^2\Delta H_2+L^3\Delta H_3+
+                    L^4(\Delta m D_4+\Delta n Q_4).
+ \label{eq:ap3poly}
+\end{equation}
+Together with $L^4|\Delta\alpha|$ this norm dominates $cL^4D$.
+Indeed, reflecting the patch and the center through zero makes
+$H_j$ even in $u$ for even $j$ and odd for odd $j$. For
+$|u|,|u'|\le c_2$ the expansions imply
+\begin{align*}
+ \|\Delta H_2-\Delta q P\|+
+ \|\Delta H_4-\Delta m D_4-\Delta n Q_4\|
+    &\le C(c_2+\delta)D',\\
+ \|\Delta H_3-6m T_{\Delta u}\|&\le C(c_2+\delta)D'.
+\end{align*}
+Use $m$ from the first body in the second line. One obtains
+these bounds by first changing $u$ at fixed material and depth,
+then changing the parameters at fixed $u'$. Since $|m|\ge c$,
+\eqref{eq:apinv} gives the assertion by absorption. The omitted
+degree-four difference costs at most $C(c_2+\delta)L^4D'$,
+and all Taylor terms above degree four cost $CL^5D'$ on fixed
+bounded sets of rescaled arguments.
+
+For the two-drive test replace \eqref{eq:ap3poly} by
+\begin{equation}
+ L^2\Delta q P+6m L^3 T_{\Delta u}+
+                      L^4(\Delta m D_4+\Delta n Q_4).
+ \label{eq:ap2poly}
+\end{equation}
+With $L^4|\Delta\alpha|$ added, its coefficient norm dominates
+a constant times
+$L^2|\Delta q|+L^3|\Delta u|+L^4|\Delta\mu|$
+by \eqref{eq:apinv}. On $|u|,|u'|\le c_1 L$, the first omitted
+term is bounded by
+\[
+ L^2\|\Delta H_2-\Delta q P\|
+ \le C L^2\big(c_1 L|\Delta u|+c_1^2 L^2 D'\big)
+\]
+by evenness. The cubic residual costs at most
+$C L^3(\delta|\Delta u|+c_1 L D')$ by oddness and
+\eqref{eq:apjet}. The quartic and higher residuals obey the
+preceding bounds with $c_2$ replaced by $c_1L$.
+
+\subsection{Passing to actual electrodes and proving sharpness}
+
+Use $L$ as the unit of length. The new kernel is
+$L G(LX,LY)$, contact resistivities become $z_i/L$,
+the disk radius becomes $h/L$ and the new voltages and isolated
+self terms are the original ones multiplied by $L$.
+Total currents are unchanged. The physical point response
+difference is the sum of the isolated diagonal difference,
+$\Delta\alpha/(2\pi L)$ times the unit grid singular kernel,
+and $\delta^3/(2\pi)$ times the appropriate polynomial plus the
+residuals just bounded. Here the singular kernel has diagonal
+zero. Adding or subtracting the pure terms in the regular
+kernel does not affect even the full electrode problem, as its
+variational tests and applied fluxes have total mass zero.
+
+Let $B_*$ be $\|\Delta\mathbf d\|+|\Delta\alpha|/L$ plus
+$\delta^3$ times the coefficient norm of the corresponding
+polynomial. By the two rank checks the main response has norm
+comparable to $B_*$. Choosing $c_1,c_2,\delta,L$ sufficiently
+small absorbs the Taylor errors. The regular kernel difference
+with pure terms removed in rescaled units has lifted norm bounded
+by $CLB_*$. To see this, take the Taylor expansion also in the
+two normal coordinates. Each homogeneous term is even and harmonic
+in each argument, hence determined by its boundary polynomial by
+successive normal differentiation using the Laplace equation.
+This linear extension is bounded for the finitely many degrees
+through four. The lifted remainder is estimated directly by
+Taylor's theorem on the smaller slab, as in Section~\ref{sec:ballkernel}.
+The contact estimate \eqref{eq:liftdiff} in the rescaled geometry
+therefore costs at most $C(h/L)^2B_*$ in physical units. Choosing
+$c_0$ small gives $V\asymp B_*$. Since $\alpha$ stays bounded
+above and below this proves the two recovery estimates.
+
+For the derivative statement the two-drive estimate gives
+equivalence to the norm with weights
+$L^{-1}$ on $\Delta\alpha$, unit weight on $\Delta\mathbf d$,
+and weights $\delta^3(L^2,L^3,L^3,L^4,L^4)$ on
+$(\Delta q,\Delta u_1,\Delta u_2,\Delta t,\Delta b)$.
+Indeed $q$ has derivative in $a$ bounded away from zero and
+$\mu$ has bounded coordinates. At fixed bulk,
+$(q,u_1,u_2,t,B)$ are uniformly well-conditioned coordinates
+in place of $(u_1,u_2,t,r,\kappa)$ by the material Jacobian
+and $\partial_a q=2t^{-6}+O(\delta)$. Also
+$\Delta b=\alpha\delta^2\Delta B$ at fixed bulk.
+Passing to tangent vectors is valid at positive contacts, where
+each contact derivative of its self term is positive.
+Minimizing the data norm over all contact and bulk velocities
+eliminates the first two weights. Contact velocities can set
+the self variations to zero. A bulk velocity changes the remaining
+weighted coordinates by at most $C\delta^3L^2$ times its magnitude,
+absorbed by its $L^{-1}$ cost. The min--max principle in the
+remaining five dimensions gives \eqref{eq:apspectrum}.
+
+\paragraph{Obstructions for any design on the patch.}
+Fix the bulk. In a prior containing an open range of $r,\kappa,t$
+on the axis, keep $q$ exactly fixed as $t$ changes a small fixed
+amount at fixed $\kappa$, adjusting $r$. This is possible uniformly
+by $\partial_r q=2\alpha t^{-6}\partial_r A+O(\delta^2)$
+and the exact kernel expansion. The mixed quadratic and cubic
+differences vanish, so the regular difference modulo pure terms
+is $O(\delta^3 L^4)$ throughout the patch.
+Instead fix $t$ and change $\kappa$ a small fixed amount at
+the same $q$, again adjusting $r$. Now $|\Delta A|=O(\delta^2)$
+by \eqref{eq:ballkernel} with the original coordinates. The changes in $r$ and $\kappa$ both stay bounded away from zero because
+$\partial_\kappa A$ and $\partial_r A$ are nonzero,
+and the regular difference costs only $O(\delta^5 L^4)$.
+Finally compare lateral positions $u,-u$ of equal depth and
+materials, $0<|u|\le c_1L$. Even terms agree, giving a difference
+$O(\delta^3 L^3|u|)$. These examples apply to the proposed
+fixed scaled layouts by the same rescaling proof.
+
+For an arbitrary finite disk layout inside the shrinking patch,
+choose common, very large finite static contact resistivities.
+The exact voltage difference then tends to the response of the
+disk-averaged difference kernel. Indeed in Section~\ref{sec:one-drive}
+the diagonal terms cancel between bodies and
+$\|(\operatorname{diag}(z_i I)+T)^{-1}\|\le1/\min_i z_i$.
+For each layout and scale the error can be made smaller than
+the displayed bound for the pair. The averaged difference has
+the indicated bound on every voltage contrast at every balanced
+current with $\ell^1$ norm at most one. Thus the two bodies meet the discrepancy bound simultaneously
+on all identical queries. Even with feedback, adversarial errors
+can return the midpoint at each step, making subsequent queries
+identical. We need no continuity of the feedback rule. These are
+worst-case separation obstructions under the ideal current budget
+and the permitted unbounded static contact range.
+
+\paragraph{Numerical check.}
+In \texttt{aperture\_sweep.py} take $h=0.03L$, depth one, radius
+$0.16$, ratio $0.37$ and background resistivity $1.04$. Contacts
+run geometrically from $0.005$ to $0.5$. Between $L=1/128$ and
+$1/256$ the five numerical halving powers for two currents at
+the axis are $1.999,3.000,3.000,4.000,3.999$ at the higher
+resolution. At the final pitch the weakest singular value is
+about $7.54\cdot10^{-16}$. The computation uses centered differences for the sampled
+spatial basis and analytical derivatives for the remaining terms.
+Such a scale cannot be resolved by ordinary
+subtraction of noisy voltages. The three-current example at
+$u=(0.08,-0.04)$ shows different powers, consistent with
+the distinction between an axial worst case and a particular
+off-axis point.

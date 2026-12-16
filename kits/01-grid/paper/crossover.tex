@@ -1,0 +1,141 @@
+\section{How accurately must the severity be known?}
+\label{sec:crossover}
+\input{scaling}
+\subsection{A transition between two sampling regimes}
+
+The difference between the fifth and sixth powers has a consequence
+even when the uncertainty in the damaged conductance is tiny. Write
+$a$ for the minimum fractional loss, $0<a\le1$, and
+$\beta=1-a$. The severity is allowed to vary independently for the
+two candidate locations. The constants below are uniform in $a$,
+even for a sequence $a=a(n)$.
+
+\begin{theorem}[Severity window]\label{thm:window}
+For $n\ge3$ and all $k$ greater than an absolute constant,
+\[
+ \Delta_k(n;a)\asymp a\min\left\{
+ n^{-3},\;(k/n)^5,\;\frac{(k/n)^6}{\beta^3}\right\}.
+\]
+At $\beta=0$ omit the final term. Also
+$\Delta_{\rm all}(n;a)\asymp a n^{-3}$.
+The number of ordinary pairs needed for a fixed positive fraction
+of the full precision order is, up to absolute factors,
+\[
+             \max\{n^{2/5},\sqrt{n\beta}\}.
+\]
+Consequently the width where the two terms exchange dominance is
+$\beta\asymp n^{-1/5}$.
+\end{theorem}
+
+\begin{proof}
+For $\beta=0$ use Theorem~\ref{thm:main} directly. Assume $\beta>0$.
+The all-pair lower bound follows from \eqref{eq:gridpol} with gains
+bounded below by $a$. The first two upper bounds follow by scaling
+the full-break comparisons. For the third upper bound first suppose $a\ge1/10$ so absolute factors may absorb
+$1/a$. Write $D=d_k$ in the terminal-free gap. It suffices to consider
+$D$ large with $D\ge 100\beta^{-3}$, since otherwise the fifth-power
+bound implies the claimed minimum up to a constant, using the
+central estimate when $D=0$ and $k$ comparable to $n$.
+
+Choose $j=\lceil 8/\beta\rceil$. Compare vertical edges at the
+same middle column in the gap at depths $j,j+1$ from the top, using
+half-cell coordinates. Both fit the margins of \eqref{eq:foster-local}.
+There are losses in $[a,1]$ for which the two gains $g_j,g_{j+1}$
+satisfy
+\[
+                  j^2g_j=(j+1)^2g_{j+1}=2j^2.
+\]
+Indeed the maximum gain is at least two. At depth $l=j$ or $j+1$
+the minimum gain has reciprocal
+$1/a-R_l\ge 1/2+\beta-1/(2(l+1))$,
+which is at least $(l/j)^2/2$ since $\beta\ge8/j$.
+
+For any probe, let $w(l)$ denote its voltage drop at depth $l$ in
+this column. Its interpolant is odd about the reflecting side.
+By Lemma~\ref{lem:kernel}, $|w'|=O(D^{-2})$ and
+$|w'''|=O(D^{-4})$ throughout $[0,j+1]$. Use one common chart
+separated in the horizontal direction from each pole. In particular
+$w(l)/l=O(D^{-2})$ and
+\[
+ \left|\frac{w(j+1)}{j+1}-\frac{w(j)}{j}\right|=O(jD^{-4}).
+\]
+For the last bound write $w(l)/l=\int_0^1 w'(tl)\,dt$ and use
+$w''(0)=0$. The two squared responses therefore differ by
+$O(j^3 D^{-6})=O(\beta^{-3}D^{-6})$ for every probe. This proves
+the upper bound. For $a<1/10$ use scaling down from $1/10$ and
+$9/10<\beta<1$.
+
+For the lower bound, first take $a\ge1/10$. In the proof of
+Theorem~\ref{thm:main} use the same groups but now suppose the
+discrepancy is
+\begin{equation}\label{eq:window-small}
+ \epsilon=o\left(\min\{n^{-3},H^{-5},H^{-6}\beta^{-3}\}\right).
+\end{equation}
+All steps using only the gain range and the $o(H^{-5})$ bound
+are unchanged. For $\beta$ bounded below use the arbitrary-gain
+argument. Thus assume $\beta\to0$, positive. Only two uses of
+the exact full-break amplitudes need attention.
+
+At a flat side, \eqref{eq:normal-last} first gives equal tangential
+coordinates. Suppose the depths satisfy $l<l'$. The two gains
+are within $16\beta$ of their full-break gains because
+$\gamma_e'(d)=(1-dR_e)^{-2}\le16$.
+If $\beta l\to0$ then
+\[
+ g_{l'}l'^2-g_l l^2\ge l'^2-l^2-16\beta l'^2
+               \ge (1-o(1))(l'^2-l^2),
+\]
+since $l'^2/(l'^2-l^2)\le l+1$ for positive integer depths.
+The same Lipschitz estimate on $F^2$ as before gives a contradiction.
+Otherwise pass to a subsequence with $\beta l$ bounded below.
+The ratio estimate gives $l'^2-l^2=O(\epsilon H^6/l^2)$, so
+$\epsilon\gtrsim l^3/H^6\gtrsim H^{-6}\beta^{-3}$, also impossible.
+
+At a corner the only outstanding case of \eqref{eq:corner-close}
+has $y=y'$, $x<x'$ and $x,x'=o(r)$. If $\beta x\to0$, the preceding
+gain comparison with $x,x'$ gives the contradiction using $p^2$.
+If $\beta x$ is bounded below, \eqref{eq:corner-close} instead
+gives $\epsilon\gtrsim x^3/(H^4r^2)\gtrsim H^{-6}\beta^{-3}$,
+since the product errors there are $O(\epsilon)$. This exhausts
+the cases. The same compactness argument yields a uniform positive
+constant. Choose
+\[
+ H=\max\{C_0 n/k,\min(n^{3/5},\sqrt{n/\beta})\}
+\]
+and count pairs as before. At the finitely many smaller grid sizes
+use all boundary pairs. 
+\paragraph{Allowing arbitrarily small positive loss floors.}
+For $a<1/10$ it suffices to prove the sixth-power lower bound with
+an extra factor $a$. Assume
+$\epsilon=o(a\min\{n^{-3},H^{-6}\})$. In the uniformity proof take
+$e$ maximizing $\sqrt{g_e} W_e$ among the two candidates, with
+$g_e,g_f$ their actual gains and $W_i=\min(s_i,\ell_i)/s_i^2$
+in the notation there. Put $s=s_e$. If $R/s\to\infty$, the local
+test near $e$ has two contacts at distance $O(s)$ from each other
+and from $e$. At $f$ its field satisfies
+\[
+ |w_f|=O\left(\frac{s}{R^2}\min\{1,\ell_f/R\}\right)=o(W_f).
+\]
+Indeed, take a difference in the source coordinate as well as the
+observation coordinate in Lemma~\ref{lem:kernel}. If $\ell_f=o(R)$
+one further normal derivative gives the last factor by evenness.
+Since $s_f\le s+R$, the last comparison follows also when
+$\ell_f<s_f$. This contradicts the maximality choice and the
+nonzero limiting pair difference at $e$.
+
+For bounded $R/s$, put $W'_f=\min(s,\ell_f)/s^2$ as before.
+The comparison now gives
+$\sqrt{g_f}W'_f\asymp\sqrt{g_e}W_e$ by testing a nonzero
+profile at each site, since $\epsilon=o(g_eW_e^2)$.
+The normalized profiles agree up to scale and sign in the limit.
+Their parameters have discrepancies $O(\epsilon/(g_e W_e^2))$
+away from corners, which gives the same conclusions as before
+since $g_e\ge a$. At a corner the product $C_e F_e$ still
+separates orientations after multiplication by $g_e\ge a$.
+Dividing by the first $C^2$ response in the ratio argument replaces
+$\delta$ by $O(\epsilon/g_e)=o(H^{-6})$. This uses only that
+$F_f/C_f,G_f/C_f$ are bounded, independently of the gains.
+Equation~\eqref{eq:corner-close} and its bounded-radius counterpart
+again force equality. This proves uniformity in $a$ and completes
+the proof.
+\end{proof}

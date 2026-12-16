@@ -1,0 +1,25 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+'Crowding.moments_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crowding.sharp_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crowding.integer_nodes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crowding.scale_sample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crowding.polynomial_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crowding.residual_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS compiled module with six reimported theorem checks
+Python 3.12.16
+Exact rational computations with fractions.Fraction
+Scaled nodes y = 2/7 + t x, with weights (w,t v)
+K=2 integer nodes
+  w = 2, -2
+  v = 1, 1
+  moments = 0, 0, 0, 1
+K=3 integer nodes
+  w = 3/4, 0, -3/4
+  v = 1/4, 1, 1/4
+  moments = 0, 0, 0, 0, 0, 1
+K=4 integer nodes
+  w = 11/108, 1/4, -1/4, -11/108
+  v = 1/36, 1/4, 1/4, 1/36
+  moments = 0, 0, 0, 0, 0, 0, 0, 1
+PASS for every K from 2 through 32 on both node families
+All moments below 2K-1 vanish and degree 2K-1 gives 1 or t^(2K-1)

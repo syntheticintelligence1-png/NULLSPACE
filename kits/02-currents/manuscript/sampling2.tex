@@ -1,0 +1,477 @@
+\section{Two currents in the presence of arbitrary diagonal errors}
+\label{sec:sampling2}
+
+There is an obstacle to counting individual scalar readings as independent
+experiments. Both current patterns here use the \emph{same} electrodes.
+Reciprocity forces the same kernel in both slots, and each contact adds
+an unknown common diagonal entry to the two experiments. We count the
+exceptional designs while retaining these dependencies.
+
+For related dimension arguments see
+\href{https://arxiv.org/abs/2608.14324}{Alberti, Poletti, Sanna and
+Santacesaria, Theorem~2.2} for independent scalar samples and
+\href{https://arxiv.org/abs/2612.13517}{Alberti, Sanna and Santacesaria,
+Theorems~2.5 and 2.7} for rank conditions on the response to random
+inputs. Here the rank of the sampled matrix itself varies with
+the layout and with an unrestricted diagonal. We estimate the size
+of its low-rank sets jointly with the annihilating currents.
+
+\paragraph{Reference convention.}
+Choose $M=n+1$ distinct centers $a_0,\ldots,a_n$ in a connected open
+patch of a real analytic surface, here the boundary plane $\Pi$ or
+the unit sphere. Let $P$ be the $M$-by-$n$
+matrix with columns $e_i-e_0$ for $1\le i\le n$. Currents are $P u$,
+and $P^\top U$ gives voltages relative to electrode zero. For two
+experiments write $J=[u,v]\in\mathbb R^{n\times2}$. A physical
+diagonal perturbation $\operatorname{diag}(t_0,\ldots,t_n)$ becomes
+\[
+    L(t)=\operatorname{diag}(t_1,\ldots,t_n)
+                  +t_0\mathbf 1\mathbf 1^\top
+\]
+in the reference coordinates. We consider all real $t_i$, independently
+of the body parameters.
+
+\paragraph{Families to be distinguished.}
+A symmetric real kernel $\mathcal K(x,y)$ is analytic in the two spatial
+variables off the diagonal in the patch. A sampled symmetric matrix
+$F_{\mathcal K}$ has off-diagonal entries $\mathcal K(a_i,a_j)$ and specified finite
+diagonal entries. For a kernel regular across the diagonal the natural
+choice there is $\mathcal K(a_i,a_i)$. For the two-current problem any diagonal
+convention gives the same test, since $t$ is free. The kernel families
+can be covered by countably many parameter sets in Euclidean spaces of
+dimension at most $D$. On each such set require local smooth extensions
+in parameters and positions away from collisions. For the known-diagonal
+results below require the same smoothness of the diagonal convention.
+It suffices that all spatial derivatives be jointly $C^1$.
+The parameter sets need not be open. The kernels can, for example, be
+nonzero scalar representatives of normalized differences and limiting
+derivatives. Multiplying a kernel by a nonzero scalar does not change
+the exceptional designs.
+
+For each parameter set assume one of the following.
+\begin{itemize}
+\item The kernel has infinite rank on the patch, meaning that it
+cannot be written off the diagonal as a finite sum of separated
+functions, even after excluding finitely many positions. A nonzero
+multiple of $|x-y|^{-1}$ plus a regular kernel has this property.
+Indeed sections with any finite number of distinct poles are linearly
+independent by their distinct singularities.
+\item The kernel admits a representation
+\begin{equation}
+  \mathcal K(x,y)=\psi(x)^\top B\psi(y)+b(x)+b(y),
+  \label{eq:finitefeature}
+\end{equation}
+where $B$ is symmetric and invertible of size $r$, the features are
+analytic, and $1,\psi_1,\ldots,\psi_r$ are linearly independent. For
+this set the actual parameter dimension $D_r$ satisfies $D_r<2r$.
+The representation is needed pointwise in the parameter. Its
+kernel must extend across the diagonal with the same smoothness in
+parameters and positions. This assumption concerns the kernel even
+if the sampled diagonal uses a different convention. We also allow
+a lower bound on $r$ in the dimension condition.
+\end{itemize}
+
+\paragraph{Sampling lemma.}
+If $M-3>D$, for almost every layout and almost every pair of currents,
+simultaneously for every kernel in these families,
+\begin{equation}
+             \big(P^\top F_{\mathcal K} P+L(t)\big) J\ne0
+             \qquad\text{for all } t\in\mathbb R^M .
+             \label{eq:sampclaim}
+\end{equation}
+In addition $t\mapsto L(t)J$ is injective.
+Here and below almost every means Lebesgue measure in the center
+coordinates of local charts and in the independent current coordinates. In particular
+the conclusion holds with each center restricted to its own prescribed
+open window in the patch. One can rescale each nonzero drive separately
+to a prescribed current budget.
+
+\paragraph{A rule for counting exceptional sets.}
+If a set is covered by countably many local $C^1$ parametrizations
+of dimension smaller than the design space, its projection onto the
+design coordinates has measure zero. This follows by covering parameter
+domains by compact subboxes on which the maps are Lipschitz and using
+ordinary box coverings. We will count dimensions using the implicit
+function theorem. For an equation $f(p,x)=0$ with $x$ a point of
+the patch, suppose that at the given $p$ the analytic function in
+$x$ is not identically zero on its connected domain. At a zero, some
+spatial derivative of minimal positive order is nonzero. Deleting
+one differentiation gives an equation $\partial^\beta_x f=0$
+with a nonzero first derivative in one coordinate of $x$ at that
+point. Stratify by these derivative choices. Each stratum is locally
+contained in the resulting regular hypersurface. Equations in separate
+$x$ variables with common parameters impose one dimension loss each,
+because their selected derivatives form a diagonal nonsingular
+Jacobian in the separate variables. Countability follows from the
+countable derivative choices and second countability of the local
+charts. This argument applies even when analytic dependence is only
+available in the spatial variables.
+
+\subsection{Proof by a principal minor and its residual kernel}
+The reference location can be counted as a free parameter in the
+design. For fixed reference $a_0$ write
+\[
+ T(x,y)=\mathcal K(x,y)-\mathcal K(x,a_0)-\mathcal K(a_0,y)+t_0 .
+\]
+Here the reference diagonal has been absorbed into $t_0$. The other
+diagonals can also be shifted freely. A candidate matrix
+$A=P^\top F_{\mathcal K}P+L(t)$ has off-diagonal entries $T(a_i,a_j)$ with
+this convention. Fix its rank $q$. Some $q$-by-$q$ principal
+minor $C$ is invertible. Indeed the sum of these principal minors
+is the product of the nonzero eigenvalues. Permute the $n$ positions
+to put this block first, writing $X=(a_1,\ldots,a_q)$. Initially
+allow $q+1$ free scalar choices, the diagonal entries of $C$ and
+$t_0$. Write $T(x,X)$ for the row of kernel evaluations at $X$.
+Introduce the residual
+\begin{equation}
+ R(x,y)=T(x,y)-T(x,X)\,C^{-1}\,T(X,y).
+ \label{eq:residualkernel}
+\end{equation}
+The rank is exactly $q$ if and only if the remaining $m=n-q$
+diagonals are prescribed by the Schur complement and
+$R(a_i,a_j)=0$ for all distinct tail indices $i,j>q$.
+Explicitly each tail diagonal is $T(a_i,X)C^{-1}T(X,a_i)$.
+When $q=0$ the product through the empty minor is zero, all
+diagonals must vanish, and $R=T$. The equations $AJ=0$ eliminate
+$2q$ coordinates of $J$ by solving the leading rows for each column.
+
+\paragraph{Case 1. The residual is nonzero as a function.}
+If there is a tail point $a_i$ such that $R(a_i,\cdot)$ is not
+identically zero, use that point as a common parameter. The other
+$m-1$ tail points lie on its analytic zero set. A connected
+surface patch stays connected upon removing the reference, the base
+points and the chosen tail point. Thus the preceding counting rule
+applies. If all tail points give identically zero sections, select
+a point $y_*$ in a fixed countable dense subset of the patch,
+avoiding the finitely many selected locations, such that
+$R(\cdot,y_*)$ is not identically zero. This is possible by continuity
+at a nonzero pair. Every tail point then satisfies $R(a_i,y_*)=0$,
+giving $m$ constraints. If $m=0$, use no tail constraints.
+
+In all cases the dimension loss in design variables before including
+kernel parameters is at least
+\[
+         (m-1)+2q-(q+1)=n-2=M-3 .
+\]
+The count for $m=0$ is conservative. Since the kernel family
+contributes at most $D<M-3$ dimensions, the projection to the design
+space is null. This treats every infinite-rank kernel, since the
+subtracted terms in \eqref{eq:residualkernel} have finite rank.
+
+\paragraph{Case 2. The residual is identically zero.}
+Consider \eqref{eq:finitefeature}. Changing the free constant gives
+\[
+ T(x,y)=(\psi(x)-\psi(a_0))^\top B(\psi(y)-\psi(a_0))+\tau .
+\]
+Use a new free variable $\tau$ and write this representation as
+$\varphi(x)^\top B_s\varphi(y)$ with $s=r$ when $\tau=0$,
+and $s=r+1$ when $\tau\ne0$, adjoining the constant feature and
+the scalar block $\tau$ in the latter case. The $s$ features remain
+independent away from the finitely many excluded points. Indeed
+a linear combination of the centered features that is constant
+there would make the same combination of the original features
+constant on the patch by continuity. Let $U$ be
+the $q$-by-$s$ matrix with rows $\varphi(a_i)^\top$ for $i\le q$.
+Then $C=UB_sU^\top+\operatorname{diag}(\gamma)$ for some shifts
+$\gamma$. The zero residual gives
+\[
+      U^\top C^{-1}U=B_s^{-1},
+      \qquad
+      \operatorname{diag}(\gamma) C^{-1}U=0 .
+\]
+The first equality follows by testing the kernel identity on spanning
+feature vectors, using continuity to allow coincident points.
+For the second, multiply $C-UB_sU^\top$ by $C^{-1}U$.
+It follows that $q\ge s$ and at least $s$ shifts vanish, because
+$C^{-1}U$ has column rank $s$. This case cannot occur for $q=0$.
+
+There are finitely many choices of the $s$ fixed diagonals.
+The remaining number of free shifts including $\tau$ is at most
+$q-s+\mathbf 1_{\{\tau\ne0\}}=q-r$.
+The eliminated diagonals are smooth in the parameters because in the centered
+representation they are the diagonal values of $T$ computed by
+continuation, and at $\tau=0$ the centering uses $\mathcal K(a_0,a_0)$.
+Here the finite-rank kernels use their regular analytic continuation
+on the diagonal, with the stated parameter smoothness.
+The loss $2q-(q-r)=q+r\ge2r>D_r$ suffices without any further
+restrictions on the tail points. This proves the measure-zero
+assertion for both cases.
+
+Finally $L(t)J=0$ gives
+$t_i J_{i,:}+t_0\sum_{j=1}^n J_{j,:}=0$ for each $i$.
+For almost every $J$ no row vanishes and some row and the row sum
+are linearly independent. The excluded conditions are proper
+polynomial equations. Thus $t_0=0$ and all $t_i=0$, as claimed.
+\hfill$\square$
+
+\subsection{Uniform bounds and the number of electrodes}
+\label{sec:sampcompact}
+
+Fix a design satisfying \eqref{eq:sampclaim}. Let $\rho$ be a positive
+distance between distinct bodies. Suppose that the closure of the
+sampled matrices $\Delta F/\rho$ is compact and each member has
+off-diagonal entries from the tested kernel families, up to nonzero
+scalar multiplication. Then
+\begin{equation}
+   \big\|\big(P^\top\Delta F P+L(t)\big)J\big\|
+             \ \ge\ c\,(\rho+\|t\|).
+   \label{eq:sampuniform}
+\end{equation}
+Indeed write $A=\Delta F/\rho$. On the product of the compact
+matrix closure with $\{(s,b):s\ge0,\ s+\|b\|=1\}$ the continuous
+function $\|(sP^\top A P+L(b))J\|$ never vanishes. For $s>0$ use
+\eqref{eq:sampclaim} after division by $s$, and for $s=0$ use
+injectivity on the pure diagonal shifts. The positive minimum gives
+\eqref{eq:sampuniform}, including the case of identical bodies with
+$\rho=0$. More generally the same proof works when every subsequential
+limit along a vanishing scale belongs to the tested class, provided
+the normalized matrices are bounded and the assertion is restricted
+to sufficiently small scales. A sequence of counterexamples with
+ratios tending to zero would contradict the test on a limit.
+
+For the disk model of Section~\ref{sec:disklift}, suppose additionally
+that $|\Delta\alpha|+\|\Delta H\|_*\le C\rho$. Denote the vector of
+self terms in \eqref{eq:liftdef} by $\mathbf d$. Put $t=\Delta\mathbf d$.
+After applying $P^\top$ and $PJ$, the perturbation
+\eqref{eq:liftdiff} costs at most $C' h^2(\rho+h\|t\|)$. Thus for
+all sufficiently small $h$ the exact voltages satisfy
+\begin{equation}
+       \|P^\top\Delta Z PJ\|\ \ge\
+                  \tfrac12 c\,(\rho+\|\Delta\mathbf d\|).
+       \label{eq:sampexact}
+\end{equation}
+The choice of the two currents and the threshold for $h$ are
+independent of the unknown contacts. With the same assumed bound
+on the lifted differences there is also an upper bound by a
+constant times the same expression. The constants depend on the
+design. No uniformity in the diameter of the patch is asserted.
+For spherical caps the identical proof uses
+\eqref{eq:spherediff} with the isolated cap self terms in
+Section~\ref{sec:curvelift}.
+
+\paragraph{Compact smooth body models.}
+Suppose a compact model of dimension at most $d$ has the spatial and
+parameter regularity above and has infinite-rank kernels for every
+nontrivial difference and every nonzero derivative direction. Assume
+also $C^1$ dependence of the regular lift and of $\alpha$. Use Euclidean
+distance in body coordinates, minimized over finite relabelings when
+needed. Finitely many components of different parameter dimensions
+can be treated separately with a fixed positive distance between
+components. In particular this applies to the separated balls in
+Section~\ref{sec:rankballs}. For these balls the separation and
+positive radius bounds allow local labels even after quotienting by
+permutations.
+
+A sequence of normalized differences has a subsequence with both
+endpoints converging. If their limits are distinct the limit matrix
+is again a normalized difference. If they agree, align labels and
+pass to a convergent subsequence of unit secant directions. Integrating
+the first derivative along the joining segments in a local smooth
+extension gives the directional derivative as the limit. This also
+proves the bound on the regular lifts used above. Thus the relevant
+families consist of differences with at most $2d$ parameters and
+directional derivatives with at most $d+(d-1)$ parameters, the
+direction ranging over a unit sphere. Consequently $M=2d+4$ suffices
+for \eqref{eq:sampexact} for almost every design.
+
+If the model is $G_{\alpha,b}=\alpha G_{1,b}$ with $\alpha>0$ and
+at most $d-1$ remaining body coordinates $b$, the difference can be
+represented up to scale by $G_{1,b}-(\alpha'/\alpha)G_{1,b'}$.
+The parameter count drops to $2d-1$. This gives
+\[
+              M=2d+3,\qquad
+              M=10K+5\quad\text{when }d=5K+1 .
+\]
+The homogeneity concerns the continuum kernel. The disk self terms
+need no homogeneity because \eqref{eq:sampuniform} already allows
+all diagonal differences.
+
+\paragraph{Local recovery at a fixed nominal body.}
+For $d\ge1$ fix a labeled nominal point in a smooth $d$-dimensional
+chart with the same derivative rank assumption. Test only its unit
+tangent sphere. Its dimension $d-1$ gives $M=d+3$ for almost every
+design. For each such design there is a neighborhood in which
+\eqref{eq:sampuniform} holds for \emph{every pair} of bodies.
+Otherwise one could take pairs tending to the nominal point and
+shifts violating the inequality with constants tending to zero.
+Normalize as above and take a limit. The unit secant directions
+give one of the tested derivatives, or only the pure shift remains,
+both impossible. The disk estimate gives \eqref{eq:sampexact} on
+this neighborhood uniformly over all allowed contacts. The design
+exceptional set and the neighborhood can depend on the nominal body.
+
+\subsection{Known contacts and a common exterior conductivity}
+\label{sec:sampknown}
+
+Suppose the same $\alpha$ and the same $z_i$ apply to the two
+configurations being compared. The self terms now cancel exactly.
+For a compact model as above suppose the normalized differences
+and their limits have infinite rank, are analytic across the diagonal
+with their natural diagonal values, and admit representatives with
+at most $D$ parameters. If $M\ge D+2$, then for almost every layout,
+for every distinct pair of bodies, and for all sufficiently small
+disks or caps,
+\begin{equation}
+ \sigma_{M-D-1}\big(P^\top\Delta ZP\big)\ge c\rho ,
+ \label{eq:sampledrank}
+\end{equation}
+where singular values are ordered decreasingly. The constants are
+uniform over the shared contact vector. For almost every such layout
+and almost every single current $Pu$ there is also a constant
+$c_u>0$ with $\|P^\top\Delta ZP u\|\ge c_u\rho$ for every pair
+and all sufficiently small disks or caps.
+
+\paragraph{An extra constraint from the diagonal.}
+For a fixed kernel $\mathcal K$ in this class let $D_j$ be the
+determinant of the $j$-by-$j$ matrix of double differences
+\[
+  \big(\mathcal K(a_i,a_k)-\mathcal K(a_i,a_0)
+      -\mathcal K(a_0,a_k)+\mathcal K(a_0,a_0)\big)_{1\le i,k\le j},
+           \qquad D_0=1 .
+\]
+As an analytic function on the product of $j+1$ copies of the
+patch, $D_j$ is nontrivial for every $j$. For $j=1$ an identity
+would write $\mathcal K(x,y)$ as the half-sum of its diagonal values,
+contradicting infinite rank. Assume the first failure is $j\ge2$.
+Choose a reference and $j-2$ base points with $D_{j-2}\ne0$
+admitting one further point with $D_{j-1}\ne0$. This is possible
+because both nonvanishing conditions are open dense. Form the
+residual $R$ of \eqref{eq:residualkernel} with this base, using all
+prescribed diagonal values. It is analytic everywhere, of infinite
+rank and has some $R(b,b)\ne0$. The failure at $j$ gives
+\[
+               R(x,y)^2=R(x,x)R(y,y)
+\]
+by the two-point Schur complement. Thus
+$R(x,y)^2=(R(x,b)R(b,y)/R(b,b))^2$. The signs agree near $(b,b)$
+by continuity, hence the unsquared equality holds everywhere by
+analytic continuation. This contradicts infinite rank.
+
+\paragraph{Rank and one current.}
+Repeat the principal minor argument with all diagonals and the
+reference term specified. Fix rank $q<n$ with its nonsingular
+base, leaving $m=n-q$ tail points. When $R(x,x)$ is nontrivial,
+every tail point must solve $R(a_i,a_i)=0$, at a cost of $m$
+dimensions by the counting rule. Otherwise choose $x_*$ from a
+fixed countable dense set so that $D_{q+1}(a_0,X,x_*)$ is nontrivial
+as a function of the reference and base for the given kernel.
+Existence follows from the determinant assertion and continuity.
+The identity $R(x,x)=0$ forces $D_{q+1}(a_0,X,x_*)=0$, costing one
+dimension in the reference and base. There are at least $m-1$
+more constraints on the tail from the nonzero residual as in
+Case~1. The regular equations for these two steps have a block
+triangular Jacobian, since the first step uses no tail positions.
+Thus the loss is at least $n-q$ for every rank, trivially also
+for $q=n$.
+
+Whenever $q<n-D$ the exceptional layouts are therefore null.
+In the joint space of layouts and single currents the annihilation
+of one column costs another $q$ dimensions, giving a loss of $n>D$
+in every rank. This joint count allows fewer electrodes than would
+be obtained by applying a separate worst-case rank bound before
+choosing the drive. Compactness gives strictly positive lower bounds
+on the indicated singular value and current response for the
+normalized sampled matrices. Finally the normalized perturbation
+is $O(h^2)$ by \eqref{eq:liftdiff} or \eqref{eq:spherediff}, so the
+estimates persist by the singular value perturbation inequality
+and the triangle inequality.
+
+For up to $K$ balls with known exterior conductivity we may take
+$d=5K$, $D=2d$ and $M=10K+2$. At one fixed nominal body in a smooth
+$d$-dimensional model with $d\ge1$, testing only the unit tangent
+sphere gives $D=d-1$. The same local compactness argument as in
+Section~\ref{sec:sampcompact} gives the two estimates in a
+neighborhood with $M=d+1$. This local count is necessary on an
+open parameter chart, as one drive yields only $M-1$ real voltages
+and a continuous injection of an open $d$-dimensional set into fewer
+dimensions would contradict invariance of domain.
+
+\subsection{Rank of the limiting dipole and quadrupole kernels}
+\label{sec:sampfinite}
+
+We now check the finite-rank hypothesis for every nonzero member
+of \eqref{eq:samplingclass}. This gives a generic two-current design
+for the limiting fields independent of the deterministic rule in
+Section~\ref{sec:algebraic}.
+
+Collect terms at coincident centers, discard vanishing terms and
+count pure $D$ terms among the $m$ simple sites. At each remaining
+mixed site at least one of $v,\nu$ is nonzero. These operations
+preserve $m+2p\le 2K$. If $\gamma\ne0$ the diagonal pole gives
+infinite rank and dividing by $\gamma$ leaves at most
+$4m+8p\le8K$ parameters. Suppose henceforth $\gamma=0$.
+
+\paragraph{Independence modulo constants.}
+At every center $x$ use the three coordinates of
+$g_x(X)=\nabla_x N(X,x)$. At a mixed site also use the five
+coordinates of $H_x(X)=\nabla_x^2 N(X,x)$ in an orthonormal
+basis of the symmetric trace-free matrices for the Frobenius
+inner product. The trace vanishes by harmonicity.
+All these features together with the constant one are linearly
+independent on any open patch. Indeed, a combination equal to a
+constant extends to that constant on the whole plane by analyticity.
+Decay at infinity makes the constant zero. The corresponding
+potential in the observation variable $X$ is harmonic off the
+centers and their reflections, even across the plane, and has
+vanishing trace and normal derivative there. The harmonic equation
+recursively forces all normal derivatives to vanish, so analyticity
+and connectedness give zero throughout the punctured space.
+
+At each center $x$, write $X=x+R\omega$, $|\omega|=1$. The
+singular terms of this potential for local coefficients $a$ and
+trace-free $B$ are
+\[
+   \frac{3\,\omega^\top B\omega}{4\pi R^3}
+                  +\frac{a\cdot\omega}{4\pi R^2}.
+\]
+All other centers and reflected poles are regular near $x$.
+Multiplying first by $R^3$ and then, after $B=0$, by $R^2$
+shows that both coefficients vanish. This proves joint
+independence. In particular centering the features at any reference
+point preserves their independence modulo constants.
+
+\paragraph{Block ranks.}
+Each simple site has matrix $4\pi\lambda I_3$ of rank three.
+At a mixed site let $A_v$ act from trace-free symmetric matrices to
+$\mathbb R^3$ by $A_v(H)=Hv$. Differentiation of both gradient
+factors in \eqref{eq:ballkernel} gives the symmetric matrix
+\[
+      \begin{pmatrix}
+           4\pi\mu I_3 &4\pi A_v\\
+           4\pi A_v^\top &(2\pi/3)\nu I_5
+      \end{pmatrix}.
+\]
+If $\nu\ne0$, its five-dimensional principal block is invertible,
+so cancellation with a translation term cannot reduce the rank
+below five. If $\nu=0$ and $v\ne0$, then $A_v$ is onto. Rotate
+$v$ to the third axis, prescribe the last column and adjust the
+other diagonal entries to enforce zero trace. The lower block row
+then forces the first three input coordinates of any null vector
+to vanish, leaving precisely the two-dimensional kernel of $A_v$.
+This gives rank six, independent of $\mu$.
+
+The matrix of the full kernel is block diagonal in the independent
+features. Diagonalizing and retaining its nonzero eigenvalues yields
+\eqref{eq:finitefeature} with $r\ge 3m+5p$ and features still
+independent modulo constants. Dividing by any one nonzero scalar
+coefficient, including a component of a translation vector if
+necessary, gives
+\[
+       D_r\le 4m+8p-1 < 2(3m+5p)\le 2r.
+\]
+The original formulas are smooth in parameters across rank changes,
+so no smooth choice of eigenvectors is required.
+
+The sampling lemma therefore applies with $D=8K$, giving
+$M=8K+4$ for almost every design on the limiting class. Whenever
+normalized small-ball differences have only nonzero limits of the
+form \eqref{eq:samplingclass} with the bounds of
+Section~\ref{sec:sampcompact}, the same design works uniformly for
+all sufficiently small scales by the limit argument there.
+For $M=10K+5$ we can intersect this full-measure set with the one
+for arbitrary separated positive radii. To allow radii approaching
+zero in the latter statement, take the countable intersection over
+positive lower bounds $1/j$ on the radii, $j=1,2,\ldots$. This last
+intersection alone gives no uniform stability as radii vanish.
+The finite-rank test is what retains a lower bound after rescaling
+the differences.

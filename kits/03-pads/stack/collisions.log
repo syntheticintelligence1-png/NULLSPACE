@@ -1,0 +1,4 @@
+hypotheses [54, 70] relative radius ppb 5737270 SNR at least 44.825894228598656 dB
+survivors at 40 dB (54, 70) ('shunt', ((1, 1, 0), (1, 1, 1)))
+hypotheses [0, 38] relative radius ppb 7333074 SNR at least 42.694278648023136 dB
+survivors at 40 dB (0, 38) ('INDETERMINATE', ())

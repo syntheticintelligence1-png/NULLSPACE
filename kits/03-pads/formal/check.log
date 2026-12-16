@@ -1,0 +1,70 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+Compiled Decision.lean
+Compiled Spectral.lean
+Compiled Bridge.lean
+Compiled Strips.lean
+Compiled Perturbation.lean
+Compiled Oracle.lean
+Compiled Collision.lean
+'Triage.band_meet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triage.common_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triage.unanimous_iff' depends on axioms: [propext, Quot.sound]
+'Triage.survivor_iff' depends on axioms: [propext]
+'Triage.classify_iff' depends on axioms: [propext, Quot.sound]
+'Triage.decision_sound' depends on axioms: [propext, Quot.sound]
+'Triage.no_H_to_I' depends on axioms: [propext, Quot.sound]
+'Triage.location_covered' depends on axioms: [propext, Quot.sound]
+'Triage.kernel_safe' depends on axioms: [propext, Quot.sound]
+'Triage.forced_abstention' does not depend on any axioms
+'Triage.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triage.uniform_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triage.passive_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triage.passive_contraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triage.passive_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triage.contact_disk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triage.projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triage.inside_of_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triage.fit_of_witnesses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triage.report_from_transfers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triage.cast_direction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triage.linear_direction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triage.peak_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triage.rms_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triage.corner_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triage.accepted_of_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triage.strip_coverage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triage.two_strips_incompatible' depends on axioms: [propext, Quot.sound]
+'Triage.strip_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triage.converted_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triage.rms_converted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triage.peak_converted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triage.strip_class' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triage.series_cancellation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triage.mixture_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triage.solve_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triage.branch_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triage.transfer_remainder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triage.transfer_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triage.beta_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triage.via_eff_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triage.via_clipped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triage.four_corner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triage.energy_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triage.relative_overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triage.gram_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triage.common_oracle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triage.gram_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triage.quadratic_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triage.validated_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triage.impedance_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triage.collision_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS 52 theorem dependency checks
+PASS two H BOX_H 2
+PASS ambiguity INDETERMINATE 3
+PASS out of bounds INDETERMINATE 0
+PASS other only INDETERMINATE 1
+PASS I BOX_I 1
+PASS corrupt INDETERMINATE invalid-input
+PASS negative radius INDETERMINATE invalid-input
+PASS wrong dimension INDETERMINATE invalid-input
+PASS big int BOX_I 1

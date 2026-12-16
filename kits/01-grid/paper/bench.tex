@@ -1,0 +1,164 @@
+\section{Where to put the probes on a 20 by 20 mesh}
+\label{sec:bench}
+
+The grid has 400 vertices, 760 possible single breaks, 76 perimeter
+vertices and 2,850 possible unordered perimeter pairs. A reading
+uses one unit of current injected at one terminal and withdrawn at the
+other. Label coordinates $(x,y)$ from $(0,0)$ at top left. The
+following are global optima for three and four such readings.
+
+\includegraphics[width=\linewidth]{layouts.pdf}
+
+\small
+A matching number marks both ends of one measurement. The two short
+\textcolor{rust}{\textbf{red}} segments in each panel are a pair of
+breaks attaining its minimum separation. Each is a separate scenario.
+\normalsize
+
+\begin{center}
+\renewcommand{\arraystretch}{1.14}
+\begin{tabular}{cll}
+\toprule
+Pair & Three readings & Four readings\\
+\midrule
+1 & $(0,0)$ to $(19,0)$  & $(0,0)$ to $(19,6)$\\
+2 & $(4,0)$ to $(0,19)$  & $(7,0)$ to $(0,19)$\\
+3 & $(0,7)$ to $(19,19)$ & $(19,0)$ to $(9,19)$\\
+4 & & $(0,9)$ to $(19,19)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\paragraph{How to read the threshold.}
+Let $R_t(e)$ be the resistance on pair $t$ after deleting edge $e$.
+For a fixed set $S$ write
+\[
+ \Delta(S)=\min_{e\ne f}\max_{t\in S}|R_t(e)-R_t(f)|.
+\]
+Errors of size at most $\eta$ in each coordinate allow guaranteed
+recovery precisely when $2\eta<\Delta(S)$. At equality the midpoint
+of a closest pair fits both scenarios. Values here are rounded half-gaps.
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+Fixed measurement design & Half-gap ($\mu\Omega$)\\
+\midrule
+Original $AB,DC,AE$ & 0.462849 \\
+Original three with $(6,0)$ to $(19,19)$ added & 24.857037\\
+Best three with all positions free & 24.402680\\
+Best four with all positions free & 109.410408\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\clearpage
+\subsection{What the exact search certifies}
+
+Moving the three probes improves their threshold by a factor of
+$52.72$. Moving all four improves on the guide's best add-on by a
+factor of $4.40$. The ratio of the two fully optimized thresholds
+is $4.48$. A layout optimal for an ideal full opening need not
+maximize tolerance to a different uncertainty model.
+
+\paragraph{Computing the responses.}
+Ground one node. Let $L$ be the reduced intact Laplacian, and
+$b_e,b_t$ the edge and probe incidence vectors in that gauge.
+Every removal leaves the mesh connected. The rank-one inverse
+identity for $L-\lambda b_e b_e^\top$ gives the change in reading
+for a fractional conductance loss $\lambda$ on a unit edge,
+\begin{equation}\label{eq:base}
+ D_t(e,\lambda)=\frac{\lambda(b_t^\top L^{-1}b_e)^2}{1-\lambda R_e},
+ \qquad R_e=b_e^\top L^{-1}b_e.
+\end{equation}
+Subtracting the intact value does not affect separation. This
+search uses $\lambda=1$. It computes an integer matrix $G$ and
+positive integer $q$, verifies $LG=qI$ and uses the numerator
+$(b_t^\top G b_e)^2$ and denominator $q(q-b_e^\top G b_e)$.
+
+\paragraph{Eliminating layouts without assuming the answer.}
+An unmeasured corner is a leaf after either incident break.
+It draws no current and both remaining networks are identical.
+Every layout with positive separation therefore touches every
+corner. If some pair joins two corners, square symmetry maps one
+such pair to $AB$ or $AC$. Otherwise a pair touching $A$ is first,
+and reflecting in $AC$ lets its other endpoint satisfy $x\ge y$.
+The recursion chooses an incident pair for the first uncovered
+corner until all are covered, then any remaining pair. A branch
+with too few slots left to touch the remaining corners is impossible.
+This covers all candidates up to symmetries and repeats.
+
+\paragraph{A safe integer filter.}
+Each rational change is scaled by $10^{16}$ and floored. Every
+absolute difference changes by strictly less than one scaled unit.
+The same is true after the maximum and minimum. Given an incumbent
+integer score $Z$, only layouts with integer score at least $Z-1$
+need remain. For each prefix retain fault pairs still below this
+threshold on every chosen probe. At the last slot a failure to
+separate even one of them rejects that layout. If the incumbent
+rises, an older list may omit some necessary comparisons, so the
+search fully rescores every survivor. It never rejects on a missing
+comparison. At termination recompute exact rational minima for
+all layouts within one integer of the integer optimum. Within
+each, fault pairs more than one unit above its integer minimum
+cannot win either. This proves the optimum with no floating-point
+decision. The accompanying scripts repeat this search for every
+size from 3 through 20.
+
+\clearpage
+\subsection{What happens if every resistor is slightly wrong?}
+
+For a conservative test let every surviving resistance vary
+independently in $[1-\rho,1+\rho]$ ohms. No prior calibration
+is assumed. If the nominal post-break reading is $R_t(e)$,
+Rayleigh monotonicity and homogeneity put the measured value in
+\[
+ [(1-\rho)R_t(e)-\eta,\;(1+\rho)R_t(e)+\eta].
+\]
+The comparison allows the fabrication errors to differ between
+candidate networks. A sufficient test for recovery is that for
+every $e\ne f$ some pair $t$ satisfies
+\[
+ |R_t(e)-R_t(f)|>\rho\big(R_t(e)+R_t(f)\big)+2\eta.
+\]
+The table gives certified simultaneous tolerances in parts per
+million for the displayed 20 by 20 designs. The enclosures are
+rounded outward at $10^{-14}$ ohm and tested on a one part per
+billion mesh in $\rho$. A dash means failure even at zero
+component tolerance for the stated error level.
+
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+Meter error per reading & $0$ & $1\,\mu\Omega$ & $10\,\mu\Omega$ & $50\,\mu\Omega$\\
+\midrule
+Original three & 0.137 & --- & --- & ---\\
+Original plus fourth & 6.771 & 6.499 & 4.047 & ---\\
+Optimized three & 6.771 & 6.499 & 4.047 & --- \\
+Optimized four & 35.707 & 35.382 & 32.460 & 19.471\\
+\bottomrule
+\end{tabular}
+\end{center}
+These are sufficient margins. Overlapping enclosures by themselves
+do not prove the existence of a physical ambiguity. A calibrated
+grid or correlated drift may support much larger tolerances. The
+calculation excludes variations in contact impedance and in current
+delivery. Section~\ref{sec:drift} handles a specific correlated model.
+
+\subsection{How far does the original conjecture survive?}
+
+Take $A,B,C,D$ clockwise from top left and $E$ one step right of
+$D$. For the triple $AB,DC,AE$, exact modular arithmetic verified
+every size $3\le n\le1024$, totaling $715{,}827{,}196$ break
+scenarios. Distinctness is within each size.
+
+The checker builds a Green function over a prime field on a
+$2n$-periodic square by solving one recurrence per Fourier mode.
+It verifies its five-point Laplacian against the delta source minus
+the uniform background at every displacement, using even symmetry.
+The four reflected images give $LK=I-\mathbf1\mathbf1^\top/n^2$
+on the original grid, as in Lemma~\ref{lem:kernel}. This identity
+proves nonsingularity after grounding over that field. The program
+also checks the probe equations at every vertex and every update
+denominator. An equality over the rationals would survive reduction
+at every such good prime. Hence different residues certify different
+readings. This is a finite proof by computation, with the checker and
+compiler in the trusted base. It does not quantify over all $n$.

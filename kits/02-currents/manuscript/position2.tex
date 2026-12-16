@@ -1,0 +1,273 @@
+\section{Four currents when the electrode positions are also unknown}
+\label{sec:pos}
+
+An error in electrode location changes the off-diagonal voltages
+even in a homogeneous body. The following construction permits
+independent errors in both planar coordinates of every disk except
+two. Those two positions fix a length and a coordinate frame.
+Both contacts at the fixed sites remain unknown.
+
+\paragraph{Theorem.}
+Use the separated small-ball class of Section~\ref{sec:small} on the
+half-space with $K\ge1$. For each open patch there are nominal sites
+and four prescribed currents such that, for all sufficiently small
+fixed placement tolerances, the data jointly recover the true
+positions $a$, the body and all static contacts. The sites stay
+within their own tolerances throughout the four drives. More precisely
+for all sufficiently small $h,\delta>0$, independently, the largest
+absolute discrepancy $V$ of the voltage differences satisfies
+\begin{equation}
+       V\asymp \rho_\delta+\|\Delta a\|+\|\Delta\mathbf d\|.
+       \label{eq:position}
+\end{equation}
+The constants are uniform over the allowed placements and
+$0\le z_i<\infty$. A sufficient count for the entire body prior
+is $M=8K+7$. In a neighborhood of a fixed nominal list of $K$
+distinct interior centers, $M=5K+7$ suffices. In this second
+statement one center is in each small neighborhood. Material
+parameters can still range over the compact prior. No assertion
+is made about the numerical sizes of the tolerances.
+
+\paragraph{Sharp local count.}
+There are $d=5K+1$ body coordinates, $2(M-2)$ placement coordinates,
+and $M$ contacts, totaling $d+3M-4$. With $p$ independent current
+patterns the number of independent real outputs is at most
+$p(M-1)-p(p-1)/2$. Indeed extend the currents to a basis of the
+balanced space and use the symmetry of the transfer matrix in this
+basis. For $p=3$ the dimension is too small for any $M$ with a full
+open parameter set. For $p=4$ one needs $M\ge d+6=5K+7$ by
+invariance of domain. Thus four currents and the local count are
+both sharp for joint recovery under these hypotheses.
+
+\subsection{Six source sites and a finite certificate}
+
+Choose six nominal sites indexed from zero and set the grounded
+drive matrix by
+\[
+\begin{split}
+ (q_0,q_1,q_2)&=((0,0),(1,0),(2,0)),\\
+ (q_3,q_4,q_5)&=((5,4),(3,4),(-3,-3)),
+\end{split}
+\qquad
+ J_A=\begin{pmatrix}
+ 1&0&1&0\\0&1&0&2\\0&0&3&-4\\0&0&-1&-1\\0&0&-4&-4
+ \end{pmatrix}.
+\]
+Translate and scale the sites by a common rational translation
+and positive rational factor to fit inside the patch. Sites zero
+and one are fixed. Write $P_A$ for the six-by-five reference
+matrix with columns $e_i-e_0$ and $I=P_A J_A$. Add $L=M-6$
+other nominal sites $X_l$. To the fourth current add
+$\tau\sum_l(e_{X_l}-e_0)$ for a sufficiently small fixed
+$\tau>0$. The first three currents do not change. As before
+one can normalize each pattern to unit $\ell^1$ norm.
+
+For the six sites form the matrix $R$ with off-diagonal entries
+$|q_i-q_j|^{-1}$ and diagonal zero. The map
+\begin{equation}
+ (w,t)\ \longmapsto\
+ P_A^\top\big(DR[w]+\operatorname{diag}(t)\big)I,
+ \qquad w_0=w_1=0,\quad w_j\in\mathbb R^2,\quad t\in\mathbb R^6
+ \label{eq:rank14}
+\end{equation}
+has rank fourteen. A common scaling merely rescales the position
+columns. Here is a check at the given integer sites. Order the
+columns by $t_0,\ldots,t_5$ followed by the position pairs in
+increasing index. For $i\ne j$ use
+\[
+ DR[w]_{ij}=-\frac{(q_i-q_j)\cdot(w_i-w_j)}{|q_i-q_j|^3}.
+\]
+Index both pads and drives from zero and use the ordered list of
+(pad, drive) pairs
+\[
+ (1,0),(1,1),(2,1),(3,2),(4,2),(5,2),(2,2),
+ (2,3),(3,0),(1,3),(3,3),(4,0),(4,1),(4,3).
+\]
+The determinant is $2155$ modulo the prime $2399$.
+Use the roots $49$, $541$, $427$, $1400$, $2101$, $919$ respectively for
+$2,3,5,17,41,113$. These generate all the distance radicals
+multiplicatively. This is a valid nonvanishing check. The square
+classes of distinct primes are independent by unique factorization,
+so adjoining their roots gives the full multiquadratic basis.
+For example, inductively a square root of the next prime in the
+previous field would be an eigenvector for every sign change,
+hence a rational multiple of a square-free basis monomial, which
+is impossible. Clearing denominators before reduction therefore
+preserves any zero identity, and all distance denominators remain
+nonzero. The supplied \texttt{anchor.py} performs this calculation
+with integers only.
+
+\subsection{A geometric identity from the boundary poles}
+
+Use units in which the point kernel is multiplied by $2\pi$.
+Let $c_i\in\mathbb R^3$ denote the first three entries of row $i$
+of $I$. They are all nonzero and span $\mathbb R^3$. Define
+\[
+       F(X)=\sum_{i=0}^5 \frac{c_i}{|X-q_i|}.
+\]
+For a body kernel $W$ in \eqref{eq:samplingclass} with homogeneous
+coefficient $\gamma$, write $W_0=2\pi(W-\gamma N)$. Suppose the
+changes in the normalized source positions are $w_i$, with
+$w_0=w_1=0$. A constant $b\in\mathbb R^3$ accounts for the
+change at the voltage reference. Put
+\begin{equation}
+ G(X)=b+\gamma F(X)+
+  \sum_{i=0}^5 c_i\left\{ W_0(X,q_i)+
+          \frac{(X-q_i)\cdot w_i}{|X-q_i|^3}\right\}.
+ \label{eq:sourcefield}
+\end{equation}
+The positions are planar and $DF$ has two columns. We claim
+\begin{equation}
+ \det[\partial_1F,\partial_2F,G]\equiv0
+         \quad\Longrightarrow\quad W=0,\quad w=0,\quad b=0 .
+ \label{eq:radial}
+\end{equation}
+
+\paragraph{Independence of the gradients.}
+Any two independent real linear combinations of the three components
+of $F$ have gradients independent on a dense open set. Indeed their
+source coefficient lists are independent. Pick a pole of the first
+function $f$ and subtract a multiple of $f$ from the second function
+$g$ to remove that pole from $g$. If the two gradients were everywhere
+parallel, near that pole $q$ we would have
+\[
+             \det(X-q,\nabla g)=|X-q|^3 A(X)
+\]
+with $A$ analytic there. An analytic germ equal to $|X-q|^3$ times
+another analytic germ forces both to vanish. Restrict to each
+line through $q$ and continue across zero from the two opposite
+rays, which give opposite signed cubic factors. Thus the angular
+derivative of $g$ about $q$ vanishes locally and by analytic
+continuation everywhere off the sites. This is impossible near any
+other pole of $g$, since the angular derivative there contains
+a nonzero singular term. This proves the assertion, also as an
+identity of germs near a removed pole.
+
+\paragraph{Separating movement from a change of body.}
+If the determinant in \eqref{eq:radial} is identically zero, then
+$G+DF\,v=0$ has a unique solution $v(X)$ wherever $DF$ has rank two.
+It is a quotient of analytic functions on a dense open set, by using
+any two independent components. Near each individual $q_i$, instead
+use two independent components after projecting out $c_i$. The
+projected equations have analytic coefficients across $q_i$, since
+they remove its singularity in both $F$ and $G$. Their determinant
+is a nonzero analytic germ by the gradient argument. Thus $v$ is
+locally a quotient with an analytic denominator, which may vanish
+at $q_i$. Substitute it into the remaining equation and multiply
+by that denominator and $|X-q_i|^3$. The same odd-power argument
+shows
+\begin{equation}
+        (X-q_i)\cdot(v(X)-w_i)=\gamma |X-q_i|^2 .
+ \label{eq:radialid}
+\end{equation}
+Indeed the other terms are analytic after multiplication by the
+denominator, leaving the factor $|X-q_i|^3$ on that side.
+All these identities hold on a common dense open set. To see this,
+use one fixed two-component determinant quotient for $v$ on the
+punctured plane. It agrees with each local choice wherever both
+are defined. Clear its denominator and continue the identities
+on the connected punctured plane.
+
+Return to the displayed integer coordinates by rescaling positions
+and velocities together. Writing $X=(x,y)$, the first two fixed
+sites force $v_1=\gamma(2x-1)$ and $X\cdot v=\gamma |X|^2$.
+Using site two in \eqref{eq:radialid} now gives
+$(x-2)w_{2,1}+yw_{2,2}=-2\gamma$. Hence $\gamma=0$,
+$w_2=0$ and $v=0$ on the dense open set. All other $w_i$ vanish
+by the same identity. Thus $G=0$, and decay at infinity gives
+$b=0$. The first two columns of $I$ are precisely the two source
+pairs of Section~\ref{sec:small}, so their visibility proves $W=0$.
+This proves \eqref{eq:radial}.
+
+\subsection{Finite receiver selection and the exact disks}
+
+At the limiting design, for a putative zero observation from a body
+difference $W$, use the fourteen rows of \eqref{eq:rank14} to solve
+uniquely for $w_i$ and the six self shifts $t_i$. The right side is
+the negative of the grounded observation for $2\pi W$ with the
+homogeneous diagonal singularity omitted. This defines linear
+functions of $W$ even if the other rows fail to vanish. The reference
+change $b$ in \eqref{eq:sourcefield} is now fixed too. Explicitly
+it is the negative of the first three entries in row zero of
+\[
+   \big(F_{2\pi W}+DR[w]+\operatorname{diag}(t)\big)I .
+\]
+There are no free source or gauge parameters left in the determinant
+test. If $W\ne0$, \eqref{eq:radial} says that the test is a nonzero
+analytic function on the punctured plane.
+
+After normalization the full class of $W$ has at most $8K$
+parameters. Each receiver at which the determinant vanishes costs
+one dimension by the counting argument of Section~\ref{sec:sampling2}.
+Thus almost any $8K+1$ sites work simultaneously. One can also
+choose their $2L$ coordinates algebraically independent by the rule
+of Section~\ref{sec:algebraic}. All expressions here are algebraic
+over the coefficient and center field with algebraic constants,
+including the projection onto the fourteen selected rows. Each
+vanishing determinant would impose a polynomial relation on a pair
+of coordinates, impossible for $L>8K$. Require also rank two of
+$DF$ at each selected site, which holds generically and by the
+same algebraic argument. For the local version take the span of
+$N,D_y,\partial_{y_i}D_y,Q_y$ at the $K$ fixed nominal centers.
+There are $5K+1$ coefficients including the single common $N$.
+Projectivization gives dimension $5K$. Thus almost any $5K+1$
+receivers work for this span.
+
+\paragraph{Uniformity of the limiting argument.}
+Consider first the point matrix plus the isolated diagonal, and
+multiply all readings by $2\pi$. Write $A$ for the six sources,
+$B$ for the remaining sites. Normalize differences by
+\[
+  r=\rho_\delta+\|\Delta a\|+
+           \|\Delta\mathbf d_A\|+\tau\|\Delta\mathbf d_B\|.
+\]
+Suppose that as $\delta,\tau$ and the allowed placement deviations
+tend to zero there are pairs for which all normalized voltage
+differences tend to zero. In the local version also shrink the
+center neighborhoods to zero. Pass to subsequences on which all
+bounded coefficients converge. The body term at the nominal sites
+converges to $2\pi W$ by Section~\ref{sec:small}, multiplied there
+by the limiting ratio $\rho_\delta/r$ absorbed in $W$. In particular
+$W=0$ only if that ratio tends to zero. Identical bodies give
+zero directly. In the local version the limit belongs to the fixed
+span just described. The normalized motions are
+$w_i=\lim\alpha\Delta a_i/r$ using the first scale in each pair,
+and similarly at the receivers. The scaled self changes are
+$2\pi\Delta\mathbf d_A/r$ and $2\pi\tau\Delta\mathbf d_B/r$.
+
+These are all the terms. In fact on separated site pairs the
+error in expanding the homogeneous kernel at nominal sites is
+$O(\epsilon_0(|\Delta\alpha|+\|\Delta a\|))$ for placement
+tolerance $\epsilon_0$. For the regular kernel the error is
+$O(\epsilon_0\rho_\delta+\delta^3\|\Delta a\|)$ by the spatial
+derivative estimates. The extra fourth currents cost $O(\tau)$
+after normalization except for their explicitly retained diagonal
+terms on $B$. Thus the limiting source equations are exactly
+\eqref{eq:rank14} with the stated right side. At a receiver the first
+three equations read $G+DF\,w_{\rm rec}=0$. The determinant tests
+force $W=0$. Then the six-site certificate kills all source motions
+and source self changes. The rank of $DF$ kills every receiver
+motion. The fourth equation at each receiver now kills its scaled
+self change. This contradicts the definition of $r$.
+
+Consequently there is a uniform positive lower bound in this
+normalization for sufficiently small positive scales and tolerances.
+Fix such a $\tau>0$. To pass to the disks, use common translated
+unit-disk coordinates in Section~\ref{sec:disklift}. The isolated
+self terms do not depend on position. The smooth interaction kernels
+on the fixed site neighborhoods now have differences bounded by
+$C(\rho_\delta+\|\Delta a\|)$ with the same bounds on their spatial
+derivatives on smaller neighborhoods. Translation preserves evenness
+across the plane. Every step of the remainder estimate therefore
+gives
+\[
+   \|\Delta E\|\le Ch^2\big(\rho_\delta+\|\Delta a\|
+                                      +h\|\Delta\mathbf d\|\big).
+\]
+Dividing by $r$ costs at most $Ch^2(1+h/\tau)$, which is absorbed
+for small $h$. The upper estimate follows from the same bounds
+and the point formula. This proves \eqref{eq:position}. The
+inversion of Section~\ref{sec:profile} applies with four columns
+and positions included in the body variable. Injectivity on the
+pure diagonal follows already from the limiting certificate and
+the nonzero fourth currents. \hfill$\square$

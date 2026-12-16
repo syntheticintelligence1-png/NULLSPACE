@@ -1,0 +1,27 @@
+{
+  "main": {
+    "3 high+caliper UNIQUE": 1360,
+    "3 complete UNIQUE": 1360,
+    "4 high+caliper UNIQUE": 4900,
+    "4 complete UNIQUE": 5600,
+    "4 high+caliper AMBIGUOUS": 700,
+    "control aperture": 21,
+    "control forced aperture INVALID": 21,
+    "control twin": 12,
+    "control forced twin UNIQUE": 9,
+    "control forced twin OUTSIDE": 3
+  },
+  "patch": {
+    "40 null AMBIGUOUS": 48,
+    "45 null AMBIGUOUS": 48,
+    "50 null AMBIGUOUS": 48,
+    "55 null AMBIGUOUS": 48,
+    "60 null AMBIGUOUS": 48,
+    "40 twin UNIQUE": 192,
+    "45 twin UNIQUE": 192,
+    "50 twin UNIQUE": 192,
+    "55 twin UNIQUE": 192,
+    "60 twin UNIQUE": 192
+  },
+  "min_twin_pair": 0.15636629270213628
+}

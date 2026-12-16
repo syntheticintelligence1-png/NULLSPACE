@@ -1,0 +1,16 @@
+Fabrication gates. Raw length (mm), target, low, high (microohms), low/high errors (%)
+    cap  2.0000    8.62069    8.36416    8.88142  -2.9757   3.0245
+ spacer  9.9535  375.00000  363.60334  386.01656  -3.0391   2.9378
+  with 8% internal voids: high  388.71090, error  3.6562%
+ normal  7.9690  300.00000  291.03625  308.72848  -2.9879   2.9095
+  with 8% internal voids: high  314.11714, error  4.7057%
+      A  7.9690 1200.00000 1164.14500 1228.91390  -2.9879   2.4095
+  with 8% internal voids: high 1249.94684, error  4.1622%
+      B  7.9690 2100.00000 2017.85133 2128.65076  -3.9118   1.3643
+  with 8% internal voids: high 2164.98031, error  3.0943%
+Finite cap corrections pass for the stated bench dimensions.
+Silicon collar for single W pillar. P in units of rho_W/a (27 milliohm at 2 um).
+A=0 B=0 P=0.041299275  (1.115080 milliohm)
+A=0 B=1 P=0.251421967  (6.788393 milliohm)
+A=1 B=0 P=0.121213037  (3.272752 milliohm)
+A=1 B=1 P=0.386203185  (10.427486 milliohm)

@@ -1,0 +1,446 @@
+\section{The proposed three pairs are optimal after a uniform change of one direction}
+\label{sec:anisotropy}
+
+Only one design parameter is needed to get an all-size theorem with
+the exact three pairs in the question. All horizontal links have
+conductance $1$ and all vertical links have the same conductance
+$\lambda>0$. Coordinates increase to the right and down from zero.
+As before $A,B,C,D$ are the corners clockwise from the top left and
+$E=(1,n-1)$.
+
+\begin{theorem}[Three ordinary measurements with one design parameter]
+\label{thm:anisotropy}
+For every $n\ge3$ the fixed pairs $AB,DC,AE$ distinguish all
+$M=2n(n-1)$ single complete breaks outside a set of at most
+$M\binom{M}{2}$ positive values of $\lambda$. Every exceptional value
+is algebraic of degree at most $M$, and any rational exception in lowest
+terms has denominator at most $4^M$.
+\begin{itemize}
+\item Every positive transcendental ratio works simultaneously at all
+sizes. One can take $1+10^{-6}\pi$, or come arbitrarily close to $1$.
+\item For a fixed size, $1+1/(4^M+1)$ is an explicit rational choice.
+Any prescribed open interval of positive ratios also admits a search
+over at most $1+M\binom M2$ distinct rational candidates.
+\item Two fixed pairs never suffice, at any positive ratio, even with
+interior terminals allowed.
+\end{itemize}
+\end{theorem}
+
+The exceptional-set bound is deliberately conservative. The result
+does not decide whether $1$ is exceptional for any $n$. Nor does a
+small perturbation guarantee a useful precision margin. The restriction
+to complete breaks matters. On an odd grid, every vertical edge in the
+middle column has zero response to both $AB$ and $DC$, making unknown
+severity ambiguous with these three pairs alone.
+
+\subsection{Separating functions instead of individual readings}
+
+For a fixed break the effective resistance is a quotient of polynomials
+in $\lambda$. The denominator is the spanning-tree sum and the numerator
+is the sum over spanning forests with two components separating the
+terminals. For example, ground one terminal and take the appropriate
+diagonal entry of the inverse by cofactors. Cauchy--Binet on the
+weighted incidence factorization gives these two sums because a square
+incidence minor with one row removed per prescribed root has determinant
+$\pm1$ when the chosen edges form a forest with one root per component,
+and zero otherwise. This follows by removing leaves, with a cycle or a
+component without a root giving dependence.
+
+Both polynomials have degree at most $n(n-1)$, the number of vertical
+edges. There are at most $2^M$ subsets of the edge set, so each sum
+of coefficients is at most $2^M$. A difference between two readings,
+after clearing denominators, has integer coefficients of absolute value
+at most $4^M$ and degree at most $M$. Thus it is enough to show that
+distinct edges never have identical triples \emph{as rational
+functions}. Choosing one nonzero polynomial per pair of faults then
+proves all the numerical bounds by root counting and the rational root
+theorem. Every denominator is positive for $\lambda>0$.
+
+We compare the changes from the common intact network and expand at
+$\lambda=0$ from the positive side. The order of a nonzero Laurent
+series is the exponent of its first nonzero term. The argument below
+works for $n\ge8$. The five smaller sizes are treated explicitly at
+the end.
+
+\subsection{Two orders recover the orientation and row}
+
+Let $D$ denote the one-dimensional path difference from left to right
+(or top to bottom), with $n$ vertices indexed from zero. Put
+\[
+ B_0=DD^T,\qquad A_0=B_0^{-1},\qquad L_0=D^TD,\qquad
+ a_j=A_0^j\mathbf 1 .
+\]
+Index the $n-1$ edges of this path by $i=1,\ldots,n-1$, joining vertices
+$i-1,i$. The path Green matrix and its row sums are
+\[
+ (A_0)_{ij}=\min(i,j)-ij/n,\qquad a_1(i)=i(n-i)/2 ,
+\]
+by taking second differences with zero endpoint data at $0,n$.
+
+For the $AB$ drive let $h_y$ be the vector of horizontal potential
+drops on row $y$. Applying $D_x$ to Kirchhoff's equations gives
+\[
+ (B_{0,x}+\lambda L_{0,y})h
+     =(e_1+e_{n-1})\otimes e_{0}.
+\]
+The subscripts indicate the coordinate on which a matrix acts. Since
+$A_0(e_1+e_{n-1})=\mathbf 1$, the inverse series gives
+\begin{equation}\label{eq:smallh}
+ h_y=\lambda^y a_y+O(\lambda^{y+1}).
+\end{equation}
+Indeed $(L_0^k)_{y,0}=0$ for $k<y$ and equals $(-1)^y$ at $k=y$,
+from the unique shortest path. For a unit drive across horizontal
+edge $(i,y)$ the right side instead is $B_0 e_i\otimes e_y$.
+The diagonal response $r_e$ therefore satisfies
+\[
+ 1-r_e=\lambda (L_0)_{yy}(A_0)_{ii}+O(\lambda^2).
+\]
+A break with original conductance $c$ has resistance change
+$c d_e^2/(1-c r_e)$ for intact drop $d_e$. In particular, the
+horizontal $AB$ change has order $2y-1$ with leading coefficient
+\begin{equation}\label{eq:horizontal-coeff}
+ \frac{a_y(i)^2}{(L_0)_{yy}(A_0)_{ii}}.
+\end{equation}
+
+For $AB$, the mean potential on each row is the same, by summing
+Kirchhoff's equations over all rows above a cut. The zero-mean part
+on row $y$ equals $D^T A_0 h_y$. Thus the vertical drops from row $y$
+to row $y+1$ have expansion
+\[
+ \lambda^y b_y+O(\lambda^{y+1}),\qquad b_y=D^T A_0 a_y.
+\]
+Here $D b_y=a_y>0$ entrywise, and $b_y$ is antisymmetric by reflection,
+so its entries strictly decrease from left to right. The only zero is
+at a middle column, when present, where the drop vanishes identically.
+For a vertical unit drive across one edge the equation on vertical
+drops has operator $L_{0,x}+\lambda B_{0,y}$ and source
+$e_x\otimes B_0 e_{y+1}$. The projection to the constant horizontal
+mode contributes $1/(n\lambda)$ to $r_e$, and every other mode is
+bounded. Hence $1-\lambda r_e=1-1/n+O(\lambda)$.
+
+Reflecting for $DC$ now gives the following orders. The vertical
+middle column is excluded from the second line.
+\[
+\begin{array}{c|cc|c}
+ & AB & DC & \text{sum}\\ \hline
+ \text{horizontal, row }y &2y-1&2n-2y-3&2n-4\\
+ \text{vertical, rows }y,y+1&2y+1&2n-2y-3&2n-2
+\end{array}
+\]
+Thus the orientation and row are recovered. Two identically zero
+changes instead identify the vertical middle column.
+
+\subsection{The transverse coordinate up to reflection}
+
+For a vertical edge outside that exceptional column, the leading $AB$
+coefficient is $b_y(x)^2/(1-1/n)$, determining $x$ up to reflection.
+For horizontal edges we show the same conclusion from
+\eqref{eq:horizontal-coeff}. For $y=0$ it decreases strictly from
+the outside toward the middle. For $y\ge1$ it increases strictly.
+
+To see the latter assertion, fold symmetric vectors onto
+$1\le i\le\lfloor n/2\rfloor$. On this set $A_0$ acts by the matrix
+$W_{ij}=\min(i,j)\omega_j$, where $\omega_j=1$ except
+$\omega_{n/2}=1/2$ if $n$ is even. This follows by adding paired
+columns. Thus each $a_j$ is nondecreasing towards the middle. Moreover
+for a nondecreasing vector $f$, $(Wf)_i/(W\mathbf1)_i$ is nondecreasing
+in $i$. For $i<i'$ the ratios $W_{i'j}/W_{ij}$ are nondecreasing
+in $j$, and cross multiplication gives a sum over $j<k$ of
+\[
+ (W_{ij}W_{i'k}-W_{ik}W_{i'j})(f_k-f_j)\ge0 .
+\]
+Apply this to $a_{y-1}$ to obtain monotonicity of $a_y/a_1$.
+Since $(A_0)_{ii}=2a_1(i)/n$ and $a_1$ strictly increases, the
+claimed strictness follows.
+
+\subsection{The shifted pair splits the mirrors}
+
+For a vertical edge, the $AE$ drops solve the vertical equation with
+source $e_0\otimes e_1+e_1\otimes e_{n-1}$, with horizontal vertex
+indices and vertical edge indices in that order. They are strictly
+positive by the maximum principle. Subtract the left-right reflection
+and restrict to the strict left half. At the cut the missing neighbor
+is zero or the negative of the last retained entry. The new matrix
+has nonpositive off-diagonal entries, nonnegative row sums and a
+strict row. The right-hand side on this half is nonnegative and
+nonzero. Therefore the original drops strictly exceed their reflected
+values throughout this half. The leverage denominator is the same on
+mirror edges, so the readings differ.
+
+For horizontal edges, the $AE$ source in the horizontal equation is
+$e_1\otimes e_0+(e_1-e_2)\otimes e_{n-1}$. Write $s=n-1-y$.
+When $y<s$ the leading coefficient of the drop, at order $y$, is
+$A_0^{y+1}e_1$. It is positive and strictly larger on the left than
+on the reflected right. Indeed $A_0 e_1$ has entries $1-i/n$, and
+$A_0$ preserves a strict positive difference from the reflection on
+the left, since $(A_0)_{ij}-(A_0)_{i,n-j}>0$ for $i,j<n/2$.
+When $y=s$ the coefficient at order $y$ is $A_0^y e_1$, using
+$2e_1-e_2=B_0 e_1$, with the same strict comparison.
+
+When $s<y$ the coefficient at order $s$ is
+\[
+ v_s=A_0^{s+1}(e_1-e_2)=A_0^s(e_1-A_0 e_1).
+\]
+Let $v^*$ denote reflection of a vector. Its symmetric part satisfies
+$v_s+v_s^*=A_0^s(e_1+e_{n-1}-\mathbf1)$, strictly negative for $s\ge1$.
+For its antisymmetric part a direct second difference gives
+\[
+ (v_1-v_1^*)(i)=(1-2i/n)\left(1-\frac{i(n-i)}6\right).
+\]
+In fact $A_0(e_1-e_{n-1})$ has entries $1-2i/n$, and applying
+$A_0$ to this vector multiplies each entry by $i(n-i)/6$.
+The displayed expression is strictly negative for $i<n/2$ since
+$n\ge8$. Applying $A_0^{s-1}$ preserves this sign. The squared drops
+therefore differ for $s\ge1$, by factoring the difference of squares.
+
+For $s=0$, $v_0$ has value $1/n$ at $i=1$ and $i/n-1$ elsewhere.
+Only the two end edges have equal mirrored squares. For those edges
+the sum of the two drops has zero constant term and a nonzero linear
+coefficient, namely $-(v_1+v_1^*)(1)$ from the vertical endpoint
+diagonal $(L_0)_{n-1,n-1}=1$. The top source arrives only at order
+$n-1$. The difference of the two drops already has nonzero constant
+term, so their squares differ as rational functions. This completes
+the mirror comparisons.
+
+\subsection{The vertical middle column}
+
+It remains to separate vertical edges on $x=m=(n-1)/2$ when $n$ is
+odd. Here $m\ge4$. Let $N$ be the inverse of $L_0$ on the zero-mean
+subspace, extended by zero on the constants. Set $t=y+1$ for the
+vertical edge index and $d=\min(t-1,n-1-t)$. The two depths inside
+this minimum differ because $n$ is odd. Let $j=0$ for the nearer top
+end and $j=1$ for the nearer bottom end. The vertical equation for
+$AE$ gives the drop
+\begin{equation}\label{eq:middle-v}
+ V_t=\frac{1}{n\lambda}
+ +\lambda^d (N^{d+1})_{m,j}+O(\lambda^{d+1}).
+\end{equation}
+Indeed the constant horizontal mode gives the displayed pole because
+$A_0(e_1+e_{n-1})=\mathbf1$. On its orthogonal complement the inverse
+series is $\sum_{k\ge0}(-\lambda)^k N^{k+1}\otimes B_0^k$,
+and the first path to the nearer end has length $d$.
+
+We need $(N^k)_{m,0}<(N^k)_{m,1}<0$ for $k\ge1$.
+Let $f=N^k e_m$ and $g=L_0 f$. For $k=1$,
+$g=e_m-\mathbf1/n$, and for $k>1$, $g=N^{k-1}e_m$.
+By induction $g$ is symmetric, zero-mean and nondecreasing toward
+the middle, with $g(0)<0$. Put
+$D_i=f(i)-f(i-1)=-\sum_{a=0}^{i-1}g(a)$ for $1\le i\le m$.
+The average of $g$ on $1,\ldots,i-1$ for $i>1$ is at most the
+average on all interior sites, $-2g(0)/(n-2)$, by symmetry and
+ordering. Thus
+\[
+ D_i\ge D_1\frac{n-2i}{n-2}>0,\qquad
+ -f(0)=\frac1n\sum_{i=1}^m(n-2i)D_i
+ \ge \frac{m}{3}D_1>D_1 .
+\]
+The penultimate inequality sums the squares of the first $m$ odd
+numbers. This proves both the induction and the required strict signs.
+
+The denominator cannot cancel the first distinguishing term. The same
+inverse series applied to the unit edge drive gives
+\[
+ 1-\lambda r_t=1-1/n-
+ \sum_{k\ge0}(-1)^k\lambda^{k+1}
+ (N^{k+1})_{mm}(B_0^{k+1})_{tt}.
+\]
+For any two indices of depths at least $d$, these denominators agree
+through order $2d+1$. A closed walk on the edge path must take at
+least $2d+2$ steps to leave the path and return, and the diagonal
+weight is two everywhere. For two different candidate edges take
+$d$ to be the lesser depth. In $\lambda V_t$ the coefficients at
+order $d+1$ differ by \eqref{eq:middle-v}. At unequal depths only the
+shallower one is nonzero. At equal depths the nearer ends differ.
+Both series start at $1/n$, so squaring preserves the difference.
+The denominators agree to that order and start at $1-1/n>0$.
+Thus $\lambda$ times the full-break change,
+$(\lambda V_t)^2/(1-\lambda r_t)$, separates these edges.
+
+\subsection{Small sizes and the lower bound}
+
+For $3\le n\le7$ it suffices to exhibit one ratio per size.
+At $\lambda=1$ reduce the computation modulo $1{,}000{,}003$.
+The number of distinct triples of changes is respectively
+$12,24,40,60,84$, equal to all $2n(n-1)$ possibilities.
+To reproduce the certificate, invert $L+e_Ae_A^T$ for the full
+intact vertex Laplacian $L$ over this field. For each edge $uv$ let
+$z$ be the difference of rows $u,v$ of that inverse. Insert the
+three residues $(z_i-z_j)^2/(1-z_u+z_v)$ for the stated terminal
+pairs into a set as a triple. All divisions succeed. The accompanying
+\texttt{check\_anisotropic.py} performs the calculation. Unequal
+residues imply unequal rational values, which proves the required
+nonidentity for every smaller size.
+
+Finally a corner omitted by the probes becomes an electrically
+irrelevant leaf under either incident break, and the two remaining
+networks on the other vertices are identical. Two pairs must therefore
+cover all four corners. Each parallel matching has a reflection
+preserving each unordered pair, and the diagonal matching has the
+half-turn symmetry even for unequal horizontal and vertical
+conductances. Each symmetry exchanges distinct edges. This proves the
+lower bound and completes Theorem~\ref{thm:anisotropy}.
+
+\subsection{Three pairs even when the fault size is unknown}
+
+A change of the pairs removes the unknown-severity obstruction.
+The next result holds for the same direction-dependent grid. It
+allows partial damage, complete breaks and conductance increases.
+
+\begin{theorem}[Three fixed pairs for an unknown change]
+\label{thm:threeunknown}
+For every $n\ge3$, the three ordinary pairs $AB,AC,DE$ determine
+both the faulty edge and its new finite nonnegative conductance,
+different from the original, outside a set of at most
+$2M\binom{M}{2}$ positive ratios $\lambda$. In particular, every
+positive transcendental ratio works at every size, and three is
+optimal. For fixed $n$ any reduced rational ratio with denominator
+greater than $2^{4M+9}$ also works.
+\end{theorem}
+
+\begin{proof}
+For each edge let $U,V,W$ denote its signed intact drops under
+$AB,AC,DE$, respectively. The $AC$ drive has strictly positive drops
+on both orientations. In fact its horizontal source is
+$e_1\otimes e_0+e_{n-1}\otimes e_{n-1}$ and its vertical source is
+$e_0\otimes e_1+e_{n-1}\otimes e_{n-1}$ in the respective edge
+equations. Apply the maximum principle. We need only distinguish the
+two ratios
+\[
+                 |U|/V,\qquad |W|/V.
+\]
+The squared ratios are rational functions. We first show that no two
+edges have both squared ratios identical as functions of $\lambda$.
+All comparisons of absolute values below can equivalently be squared.
+
+\paragraph{A path ordering fact.}
+For integers $k\ge1$ the matrix $A_0^k$ has positive entries and
+nonnegative minors of size two with increasing row and column indices.
+Moreover, for any two distinct increasing rows, the minor on the
+first and last columns is strictly positive. For $A_0$ itself this
+follows directly from $(A_0)_{ij}=\min(i,j)-ij/n$. Indeed the ratio
+of a later row to an earlier row is constant, then strictly increasing
+between their indices, then constant again. For powers apply
+Cauchy--Binet, retaining the first and last columns at every step
+for strictness. Consequently
+$(A_0^k e_1)_i/(A_0^k f)_i$ is strictly decreasing in $i$ for every
+positive vector $f$, by expanding the corresponding two-row determinant
+against $f$.
+
+\paragraph{Horizontal edges at small $\lambda$.}
+Put $s=n-1-y$. In addition to \eqref{eq:smallh}, the horizontal
+equations give the leading terms for $V$ as
+\[
+ \begin{cases}
+ \lambda^y A_0^{y+1} e_1 & y<s,\\
+ \lambda^y a_y & y=s,\\
+ \lambda^s A_0^{s+1} e_{n-1} & y>s .
+ \end{cases}
+\]
+Here and in the next display the expansions are vectors indexed by
+the horizontal edge position $i$. The $DE$ source is
+$B_0 e_1\otimes e_{n-1}$, so
+\[
+ W=\lambda^s A_0^s e_1+O(\lambda^{s+1}).
+\]
+For $s=0$ the more precise expansion is
+$W=e_1-\lambda A_0e_1+O(\lambda^2)$.
+
+When $y\le s$, the first ratio has order zero and the second has
+order $s-y$, giving the row. For $y<s$ the leading value of $V/U$
+determines $i$ by the ordering fact with $k=y+1$, $f=e_1+e_{n-1}$.
+Here $f$ has zero interior entries, which causes no problem because
+the last-column term alone is strictly positive. When $y=s$, use the
+second ratio with $k=y\ge1$, $f=\mathbf1$.
+When $y>s$ the first ratio has order $y-s>0$, again determining
+the row among horizontal edges. For $s\ge1$ the leading value of
+$|W|/V$ determines $i$ by the ordering fact with $k=s$ and
+$f=A_0e_{n-1}$. For $s=0$ the edge $i=1$ is the only one with a
+nonzero limit of $|W|/V$. On $i>1$ the coefficient of $\lambda$ in
+this ratio is $(n-i)/i$, strictly decreasing. This proves separation
+within the horizontal edges.
+
+\paragraph{Vertical edges at small $\lambda$.}
+For vertical edges write $s=n-2-y$. Here $V=1/(n\lambda)+O(1)$
+by the constant horizontal mode, and $W=O(1)$ since its source
+$(e_1-e_0)\otimes e_{n-1}$ has zero horizontal mean. More precisely,
+\[
+ W=-\lambda^s D^T A_0^{s+1} e_1+O(\lambda^{s+1}).
+\]
+In this formula the rightmost $e_1$ is indexed on edges. Indeed
+the constant horizontal mean of each row potential is the same
+for the $DE$ drive. Subtracting the zero-mean row potentials
+$D^T A_0 h_y$ and $D^T A_0 h_{y+1}$ therefore gives this expansion
+from the preceding horizontal formula.
+
+Except on the middle column, $|U|/V$ has order $y+1$ and leading
+coefficient $n|b_y(x)|$. This determines $y$ and the column up
+to reflection. On the middle column the first ratio is zero
+identically. There the displayed coefficient of $W$ cannot vanish.
+Indeed if $m=(n-1)/2$, the two entries of $A_0^{s+1} e_1$ at $m,m+1$
+are strictly ordered by reflection, as proved above. The order
+$s+1$ of the second ratio recovers the row.
+
+\paragraph{Large $\lambda$ separates vertical mirrors.}
+For any vertical drive source $b$, its vertical drop field has series
+\[
+ (L_{0,x}+\lambda B_{0,y})^{-1} b
+ =\sum_{k\ge0}(-1)^k\lambda^{-k-1}
+     (L_0^k\otimes A_0^{k+1}) b
+\]
+for sufficiently large $\lambda$. For $W$ the source columns are
+$0,1$. The order of vanishing in $1/\lambda$ at column $x$ is
+$1+\operatorname{dist}(x,\{0,1\})$, since there is one nearest
+source column and its first path coefficient has nonzero magnitude
+by positivity of $A_0^{k+1}$. Mirror columns $x$ and $n-1-x$
+have distinct distances to $\{0,1\}$ unless they coincide.
+The corresponding orders of $V$ at the two columns agree because
+the $AC$ sources are positive at opposite ends. Thus $|W|/V$
+separates the vertical mirrors.
+
+\paragraph{Cross-orientation comparisons.}
+At small $\lambda$ the two vertical ratios both tend to zero.
+The only horizontal sites with this behavior have $y=n-1$ and
+$i>1$. There the first ratio has order $n-1$, so the vertical
+candidate must start at $y=n-2$ and cannot be on the middle column.
+
+At large $\lambda$ the horizontal drop vector on each row tends
+to the row average of the horizontal source acted on by $A_0$,
+by projection to the constant vertical mode. For $U,V$ this limit
+is $\mathbf1/n$, and for $W$ it is $e_1/n$. The pair of ratios on
+the horizontal candidate therefore tends to $(1,0)$.
+On a vertical candidate left of the middle, the nearest column for
+$V$ is zero. The nearest source column for $W$ is at most as far,
+so the second ratio cannot tend to zero. On a vertical candidate
+right of the middle let $k=n-1-x$. The nearest column for both
+$U,V$ is the right end, with respective vertical sources $-e_1$
+and $e_{n-1}$. By the series above the first ratio tends to
+\[
+ \frac{(A_0^{k+1})_{n-1,1}}{(A_0^{k+1})_{n-1,n-1}}<1
+\]
+by strict reflection ordering. This excludes all remaining
+comparisons.
+
+\paragraph{Counting exceptions.}
+Multiply each intact drop by twice the common spanning-tree polynomial.
+The result is a signed sum of four two-forest polynomials by
+polarization of the effective resistances between the two drive
+terminals and the two edge endpoints. Thus each scaled drop has
+degree at most $M/2$ and sum of absolute coefficients at most
+$4\cdot 2^M$. For each pair of edges at least one cross-multiplied
+difference of squared ratios is a nonzero integer polynomial of degree
+at most $2M$ and coefficient magnitudes at most
+$2(4\cdot2^M)^4$. The root bounds follow as before. The sign and
+magnitude of the $AC$ change recover the new conductance by the
+rank-one formula. The two-probe lower bound already holds for
+complete breaks.
+\end{proof}
+
+\paragraph{A genuine exception.}
+For this second triple, $\lambda=1$ is exceptional on every square.
+Compare the two incident breaks at $C$. The pairs $AB$ and $DE$
+omit $C$ and hence give identical readings, while reflection in
+$AC$ exchanges the breaks and preserves that last pair. As a finite
+check of both theorems, the supplied modular calculation verifies
+$\lambda=101/100$ on all sizes from $3$ through $11$. It checks the
+first triple for complete openings and the second for distinct rays.
+

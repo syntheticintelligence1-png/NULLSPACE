@@ -1,0 +1,208 @@
+\section{A matching ambiguity with two passive electrodes}
+\label{sec:dualfloor}
+
+Keep the fixed disk layout and open family of one-ball parameters
+$\theta=(x,R)$ from Section~\ref{sec:driftdown}. The exterior scale
+$\alpha$ and relative conductivity $\kappa\ne1$ are fixed.
+Consider any deterministic protocol with the following stages.
+\begin{itemize}
+\item There are at most $P$ prescribed pilot drives, possibly none,
+with arbitrary balanced currents. They may depend on $h,s$.
+\item Each subsequent drive can depend on the entire preceding
+transcript. After normalizing any nonzero drive to Euclidean norm
+one, at most two of its entries vanish and each other entry has
+absolute value at least a fixed $\nu>0$. The number of such drives
+can be any finite number. The protocol may choose when to stop.
+\end{itemize}
+All voltages may be recorded at each step. Take unrestricted drift
+between drives, $\omega=1$. There are constants $c,h_0>0$ depending
+only on the layout, body family, $P$ and $\nu$, such that for
+$0<h<h_0$ and $s\ge0$ two balls of equal radius and center
+separation at least
+\begin{equation}
+                    c\left(\frac{h^3}{h+s}\right)^2
+             \label{eq:dualfloor}
+\end{equation}
+can produce identical noiseless transcripts. Put $s_*=\max(s,h)$.
+All contacts in both histories lie in $[s_*,2s_*]$. This
+lower bound applies to the indicated adaptive architecture. The next two
+sections address additional passive electrodes. We return to
+arbitrarily small nonzero normalized entries in Section~\ref{sec:anydrive}.
+
+\subsection{A contact interaction at order six}
+
+First take $s\ge h$ and write
+\[
+       t_i=z_i/s\in[1,2],\qquad
+       \lambda=\alpha h/s,\qquad b=h^3/s .
+\]
+All estimates below are uniform for these $s$ and normalized drives
+$d$. At a ball $\theta_0$ we require
+\begin{equation}
+    H_{jk}(\theta_0):=
+       \Delta_{\parallel,X}\Delta_{\parallel,Y}
+                    G_{\theta_0}(c_j,c_k)\ne0\qquad(j\ne k).
+    \label{eq:dualnonzero}
+\end{equation}
+Such balls form an open dense subset of any open parameter family.
+Indeed each function is analytic by Section~\ref{sec:rankballs}.
+As $R\downarrow0$ at a fixed center, the small-ball expansion and
+interior estimates give the nonzero limit
+$9\alpha/(2\pi|c_j-c_k|^5)$, obtained by applying the planar
+Laplacian twice to the free kernel. Use connectedness of the
+full domain $0<R<x_3$ and finiteness of the list.
+
+Suppose $p,q$ are the two passive electrodes and $k$ is an active
+index with $|d_k|\ge M^{-1/2}$. Write $w=e_p-e_q$ and
+$g(t)=w^\top Z_{\theta_0}(st)d$. Let $\mathfrak D_{pk}$ denote
+the rectangular difference, taking the value at $t_+$ minus the
+value at $t_-$ in each of the variables $t_p,t_k$ and keeping all
+others fixed. Use the same two levels in both variables, in
+$[5/4,7/4]$. In the notation of Section~\ref{sec:one-drive}, put
+\[
+  A_t=(tI+\lambda S)^{-1},\qquad
+  a_\lambda(t)=\int_D \xi_1^2(A_tu)(\xi)\,d\xi .
+\]
+We claim
+\begin{equation}
+ \mathfrak D_{pk}g
+   =\frac{\alpha^2 b^2}{4}\,d_k H_{pk}(\theta_0)
+          \big(a_\lambda(t_+)-a_\lambda(t_-)\big)^2+O(hb^2).
+ \label{eq:dualmixed}
+\end{equation}
+The levels can be chosen to make the squared difference uniformly
+positive. For each $\lambda\in[0,\alpha]$ the function of $t>0$
+is analytic and $t a_\lambda(t)\to m\ne0$ as $t\to\infty$, where
+$m$ is the radial moment of Section~\ref{sec:one-drive}. It cannot
+be constant on the level interval. Its oscillation there is a
+positive continuous function of $\lambda$ by resolvent continuity,
+so its minimum is positive.
+
+\paragraph{Proof of \eqref{eq:dualmixed}.}
+Use $T,B,L$ from Section~\ref{sec:one-drive}. Set
+$J=T-\alpha h\operatorname{diag}(S)$ and
+$\mathcal A=\operatorname{diag}(A_{t_i})$. Since $\|J\|=O(h^4)$
+and $\|\mathcal A\|\le1$, the inverse has the expansion
+\[
+       L=s^{-1}\mathcal A-s^{-2}\mathcal A J\mathcal A
+                                      +O(h^8/s^3).
+\]
+Here $h^8/s^3\le hb^2$. The only term of $g$ involving the inverse
+is $-\langle Bw,LBd\rangle$, and $\|B\|=O(1)$. The other terms
+and the first term of the inverse give zero rectangular difference.
+In the second term only the blocks $(p,k)$ and $(k,p)$ survive.
+The latter contributes $O(h^8/s^2)$ because
+$(Bw)_k,(Bd)_p=O(h^2)$. For the former use
+\[
+  A_{t_p}(Bw)_p=\alpha A_{t_p}u+O(h^2),\qquad
+  A_{t_k}(Bd)_k=\alpha d_k A_{t_k}u+O(h^2).
+\]
+Both leading vectors are radial with zero mean. The block $J_{pk}$
+pairs zero-mean vectors through the kernel
+$h^2G_{\theta_0}(c_p+h\xi,c_k+h\zeta)$. A term with just one
+$O(h^2)$ error in the vectors costs $O(h^7)$ before the $s^{-2}$
+factor. Indeed the kernel must have degree at least two in the
+radial variable and at least one in the other variable. Two vector
+errors cost $O(h^8)$. With the leading vectors, the first surviving
+degrees are two in each variable. The second moment tensor of
+$A_tu$ is $a_\lambda(t)I_2$ by rotations. Taylor expansion therefore
+gives the coefficient $h^6/(2!2!)$ times the two radial moments
+and the mixed Laplacian, with error $O(h^7)$. This proves
+\eqref{eq:dualmixed}, including its positive prefactor from the
+two inverse signs. \hfill$\square$
+
+\subsection{Holding every active reading fixed}
+
+We next show that at any $\theta_0$ satisfying \eqref{eq:dualnonzero},
+every allowed adaptive drive has a common attainable voltage vector
+at $\theta_0$ and at any sufficiently close translated ball
+$\theta_1$ with $|\theta_1-\theta_0|\le c_0 b^2$.
+The positive constants $c_0$ and the smallness threshold on $h$
+can depend on $\theta_0$ but are uniform over the drives and $s$.
+
+With two passive sites let $t_q=3/2$ and put the active contacts at
+initial levels $t_i^0=3/2$ except for $k$. By \eqref{eq:dualmixed}
+and \eqref{eq:dualnonzero}, for one choice $t_k^0\in\{t_-,t_+\}$
+the passive contrast at $\theta_0$ varies by at least $c_1 b^2$
+between $t_p=t_-$ and $t_p=t_+$. Here $c_1>0$ is uniform by
+finiteness of the pairs and the lower bound on $|d_k|$.
+Take as targets the voltages $U_i-U_q$ for all active $i$ at
+$\theta_0$ with these initial active levels and $t_p=3/2$.
+
+For either body and every intermediate $t_p$ we can attain those
+targets by changing only the active levels from $t_i^0$ by at most
+$C(h^2/s)b$. To verify this, use the isolated self terms
+$\mathbf d_i$ of \eqref{eq:liftdef} as variables on the active set.
+Write each target equation as
+\[
+       d_i\mathbf d_i+
+       (e_i-e_q)^\top(F_\theta+E_{\theta,z})d
+                                 =\text{target}_i .
+\]
+Here $d_i$ denotes the current component. The second term varies
+from its initial value by $O(|\theta_1-\theta_0|+b)$ at the initial
+active levels. For the body change use the regular lift and
+\eqref{eq:liftdiff} with fixed $\alpha,z$. For the contact change
+use the fixed-body bound of Section~\ref{sec:driftup}, which gives
+\begin{equation}
+  \|E_{\theta,st}-E_{\theta,st'}\|\le Cb\|t-t'\|_\infty
+                       \qquad (t,t'\in[1,2]^M).
+   \label{eq:dualcontact}
+\end{equation}
+Indeed that proof bounds the whole remainder by the changes in
+$1/e(\lambda_i)$, and the relative contact changes are at most
+$\|t-t'\|_\infty$. At fixed passive levels the second term in the
+target equation is Lipschitz in the active self terms with constant
+$Ch^3$ by \eqref{eq:liftdiff}. Dividing by the nonzero $d_i$ gives
+a contraction for those terms on a closed box of radius $C'b$ about
+their initial values, for sufficiently large fixed $C'$ and small
+$h$. The box is admissible because the self term increases by at
+least $s/(\pi h^2)$ per unit increase of $t_i$ and the initial
+levels have margin $1/4$. This proves the claimed change of active
+levels and gives continuous dependence on $t_p$ by uniform contraction.
+
+The active adjustments affect the passive contrast only through
+$E$, hence by at most $C b^2 h^2/s\le Ch b^2$ by
+\eqref{eq:dualcontact}. Moving from $\theta_0$ to $\theta_1$ with
+levels fixed changes it by at most $C|\theta_1-\theta_0|$.
+For sufficiently small $c_0$ and $h$, both adjusted contrast
+functions at the two endpoints thus differ from the respective
+unadjusted $\theta_0$ values by less than $c_1 b^2/4$.
+Both continuous ranges contain the midpoint of those initial
+endpoint values. Choosing this common contrast completes the
+matching of all voltages relative to $q$.
+
+If there is only one passive electrode take it as $q$. If there is
+none, fix any $q$ and hold its contact at $3s/2$. Match the other
+$M-1$ readings by the same contraction, with the additional known
+term $-d_q\mathbf d_q$ when $q$ is active. This term is unchanged
+since $\alpha$ is fixed. A zero drive needs no adjustment.
+
+\subsection{The same pair of bodies throughout the protocol}
+
+We justify uniformity even when the pilots depend on the disk scale.
+If the assertion for $s\ge h$ with separation $c b^2$ were false,
+there would be a sequence of protocols and $h\downarrow0$ with
+$s\ge h$ for which separation $b^2/j$ cannot be achieved at index
+$j$. Apply the pilot subsequence argument of
+Section~\ref{sec:driftdown}, padding the pilot list by zero drives
+if necessary. When choosing the interior ball $\theta_0$ there,
+impose also \eqref{eq:dualnonzero}. This is possible since only
+finitely many more open dense conditions have been added.
+The pilot contraction in that section matches the pilot readings
+for the same ball and any translation of size $o(b)$, since the
+normalized change in the body data is then $o(1)$ and the available
+radius is bounded below at $\omega=1$.
+
+Choose a translation of size $b^2/j$ in a fixed direction. For
+large $j$ this lies in the open family and meets both the pilot
+condition and the bound $c_0 b^2$ just proved. After each common
+transcript the two experiments select the same next drive. Choose
+the common voltage vector supplied above, with contacts in the box
+for each ball. There is no constraint linking the contacts across
+steps beyond that box. This induction matches the entire transcript,
+including the stopping decision. It contradicts the assumed
+sequence. Finally for a lower contact bound $s<h$ use the same
+construction with contact box $[h,2h]$. Since
+$h^3/\max(s,h)\ge h^3/(h+s)$, this proves \eqref{eq:dualfloor}.
+\hfill$\square$

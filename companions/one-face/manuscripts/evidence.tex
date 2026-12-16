@@ -1,0 +1,86 @@
+\section{What the computations establish}
+\label{sec:checks}
+\paragraph{Numerical checks.} The archive gives direct circuit solves,
+including the external electrode nodes. At $n=8$ the separated formulas
+for all 1,344 edge traces agree with sparse solves within $10^{-14}$.
+The three two-cut corner maps agree to within $10^{-14}$. This small-grid
+test also checks the subtraction algebra using auxiliary first-frequency
+masks, since the full instrument requires $n\ge15$.
+
+\paragraph{Twenty-one-drive simulation.} At $n=16$, both the angular and clipped Euclidean decoders correctly
+identified six damaged circuits among 11,520 candidate locations, including
+the two matched faults and a 10 percent loss directly beside the hidden
+corner. Every scenario used new series resistances sampled log-uniformly
+between $0.08$ and $12$. The 252 listed coordinates yield 237 distinct
+ordered triples, including the anchor. The largest discrepancy between
+the measured and correct unit directions was $5.40\cdot10^{-7}$, and
+the smallest distance to the second choice was $5.10\cdot10^{-3}$.
+The inputs had no added meter noise. This is a floating-point consistency
+check. It gives no physical resolution guarantee.
+
+As an additional check, the smallest Euclidean distance between distinct
+unit directions was approximately $0.001181$ at $n=15$ and $0.001458$
+at $n=16$ over all 110,995,965 unordered pairs across both sizes.
+This angular statistic removes amplitude and is distinct from the
+voltage gap.
+
+\newpage
+\input{finite}
+\newpage
+\subsection{Formal results}
+ In the attached Lean 4.19 project the hidden
+corner is the origin and the accessible face is opposite, a reflection
+of the paper's convention. The side length in the code is the natural
+parameter plus two. The following results use only the standard axioms
+reported in the build log.
+
+\begin{itemize}
+\item \texttt{Leaf.lean}, \texttt{Cube.lean} and \texttt{CubeResponse.lean}
+give the weak Kirchhoff reduction, two distinct cut sets, retained
+edge correspondence, connectivity, and an identical unique grounded
+response for every balanced face drive. The two-spoke partial-loss
+identity is also checked.
+\item \texttt{Commute.lean} verifies pointwise series cancellation,
+cross multiplication to eliminate the intact term and error bounds
+under the stated transfer law.
+\item \texttt{CornerJets.lean} checks the quadratic match, fourth-degree
+polynomial difference, allowed loss selection and product bound
+given the two drop estimates. The spectral representation, analytic
+remainder, mode inequalities, Gram estimate and full one-fault theorem
+are written mathematics. They have not been proved end to end in Lean.
+\end{itemize}
+
+\section{Interpretation and prior work}
+The closest connection to the supplied \emph{The price of sparse contacts
+in resistor-grid fault localization} is its Section 7 cost model and
+single-link response formula. Removing access to five faces changes the
+available fields. Here a difference of two products cancels the contact
+term at each node. The heat-kernel estimate explains why these differences
+retain enough information even in the first layer.
+
+Finding a changed resistor on a cube already has a history. Coury [1]
+uses boundary data on the cube. Deng and Jin [2] address conductivity
+uniqueness for multidimensional lattices with their full boundary data.
+Zhao and Yuan [3] study partial-data stability for a discrete potential.
+Fiedorowicz and Basu [4] study the number of effective-resistance
+measurements. The result to compare against these works is the
+\emph{sharp one-face location gap with an unknown loss and fixed
+series contacts}. This is a targeted comparison. Priority and independent
+peer review are outstanding.
+
+The count of 21 is a count of current patterns. The accessible face still
+needs $n^2$ separately controlled nodes. The proof assumes exact current
+programming, a linear static network, a known uniform background up to
+scale, and fixed series resistances. The unknown-severity example gives
+no matching upper bound for a class restricted to full breaks. For
+multiple faults the example leaves open strictly positive losses, faults
+separated from the unused boundary, and reconstruction up to electrical
+equivalence. No passage to a continuum sparsity threshold follows.
+
+\small
+\begin{enumerate}\raggedright
+\item R. Coury. \href{https://sites.math.washington.edu/~reu/papers/1989/coury/coury.pdf}{Finding an altered resistor in a cubic network}. University of Washington REU archive, 1989.
+\item M. Deng and B. Jin. \href{https://arxiv.org/abs/2509.18203}{On the uniqueness of the discrete Calder\'on problem on multi-dimensional lattices}. arXiv:2509.18203.
+\item X. Zhao and G. Yuan. \href{https://arxiv.org/abs/2405.06920}{Stability estimate for the discrete Calder\'on problem from partial data}. arXiv:2405.06920.
+\item B. Fiedorowicz and A. Basu. \href{https://arxiv.org/abs/2512.23527}{Identifying faulty edges in resistive electrical networks}. arXiv:2512.23527.
+\end{enumerate}

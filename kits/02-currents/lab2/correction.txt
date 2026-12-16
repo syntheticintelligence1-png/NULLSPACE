@@ -1,0 +1,19 @@
+Two pilot and six adaptive drives in one static sphere. All 20 contacts resampled each drive.
+Same MID truth and inverse. No noise. Body error = Euclidean norm in raw 6 coordinates.
+Pilot fit omits contact effects. Joint Newton fit has 6 body + 108 active contact unknowns.
+Passive contacts held at nominal regime scale in the fit. True and fitted values differ.
+regime        h          pilot       corrected      slopes (pilot,fit)   worst zrel    prof_cond steps
+fixed     0.07000000  2.63288e-01  8.10775e-03                        2.7642e-04   642.2    6
+fixed     0.03500000  8.40174e-03  2.28332e-05     4.9698    8.4720   3.9396e-07   540.7    4
+fixed     0.01750000  4.93691e-04  2.43893e-06     4.0890    3.2268   1.9540e-09   468.6    4
+fixed     0.00875000  1.57890e-04  4.29631e-08     1.6447    5.8270   1.2622e-11   466.5    3
+fixed     0.00437500  2.63764e-05  7.16738e-10     2.5816    5.9055   9.3481e-14   466    3
+fixed     0.00218750  3.73142e-06  1.16376e-11     2.8215    5.9446   1.1102e-15   465.9    3
+fixed     0.00109375  4.94256e-07  8.19550e-14     2.9164    7.1497   2.9976e-15   465.8    2
+scaled    0.07000000  2.62713e-01  6.81528e-03                        1.7511e-04   645.8    6
+scaled    0.03500000  1.13771e-02  1.00006e-04     4.5293    6.0906   2.8558e-06   419.6    4
+scaled    0.01750000  1.31684e-03  5.18991e-06     3.1110    4.2682   1.1429e-08   468.4    4
+scaled    0.00875000  7.80263e-04  1.91112e-07     0.7550    4.7632   2.9524e-10   466.5    3
+scaled    0.00437500  2.53453e-04  7.93255e-09     1.6222    4.5905   1.3789e-11   466    3
+scaled    0.00218750  7.07411e-05  3.71904e-10     1.8411    4.4148   6.3860e-13   465.9    3
+scaled    0.00109375  1.86106e-05  1.97503e-11     1.9264    4.2350   9.2082e-13   465.8    3

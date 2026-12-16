@@ -1,0 +1,122 @@
+{
+  "rms": {
+    "verified_pairs": 4656,
+    "ppb": 3504030,
+    "db": 49.108643684904,
+    "limiting_example": [
+      54,
+      70
+    ],
+    "max_support": 324,
+    "guarantees": [
+      {
+        "db": 60,
+        "unseparated_pairs": 0,
+        "sites_guaranteed": 97,
+        "classes_guaranteed": 97
+      },
+      {
+        "db": 55,
+        "unseparated_pairs": 0,
+        "sites_guaranteed": 97,
+        "classes_guaranteed": 97
+      },
+      {
+        "db": 50,
+        "unseparated_pairs": 0,
+        "sites_guaranteed": 97,
+        "classes_guaranteed": 97
+      },
+      {
+        "db": 48,
+        "unseparated_pairs": 4,
+        "sites_guaranteed": 89,
+        "classes_guaranteed": 97
+      },
+      {
+        "db": 46,
+        "unseparated_pairs": 20,
+        "sites_guaranteed": 60,
+        "classes_guaranteed": 92
+      },
+      {
+        "db": 44,
+        "unseparated_pairs": 20,
+        "sites_guaranteed": 60,
+        "classes_guaranteed": 92
+      },
+      {
+        "db": 42,
+        "unseparated_pairs": 36,
+        "sites_guaranteed": 48,
+        "classes_guaranteed": 92
+      },
+      {
+        "db": 40,
+        "unseparated_pairs": 66,
+        "sites_guaranteed": 36,
+        "classes_guaranteed": 88
+      }
+    ]
+  },
+  "peak": {
+    "verified_pairs": 4656,
+    "ppb": 1355400,
+    "db": 57.35865037391987,
+    "limiting_example": [
+      54,
+      70
+    ],
+    "max_support": 3,
+    "guarantees": [
+      {
+        "db": 60,
+        "unseparated_pairs": 0,
+        "sites_guaranteed": 97,
+        "classes_guaranteed": 97
+      },
+      {
+        "db": 55,
+        "unseparated_pairs": 8,
+        "sites_guaranteed": 84,
+        "classes_guaranteed": 92
+      },
+      {
+        "db": 50,
+        "unseparated_pairs": 34,
+        "sites_guaranteed": 56,
+        "classes_guaranteed": 88
+      },
+      {
+        "db": 48,
+        "unseparated_pairs": 66,
+        "sites_guaranteed": 44,
+        "classes_guaranteed": 88
+      },
+      {
+        "db": 46,
+        "unseparated_pairs": 128,
+        "sites_guaranteed": 36,
+        "classes_guaranteed": 80
+      },
+      {
+        "db": 44,
+        "unseparated_pairs": 264,
+        "sites_guaranteed": 4,
+        "classes_guaranteed": 72
+      },
+      {
+        "db": 42,
+        "unseparated_pairs": 604,
+        "sites_guaranteed": 0,
+        "classes_guaranteed": 44
+      },
+      {
+        "db": 40,
+        "unseparated_pairs": 1012,
+        "sites_guaranteed": 0,
+        "classes_guaranteed": 32
+      }
+    ]
+  }
+}

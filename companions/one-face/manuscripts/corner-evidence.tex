@@ -1,0 +1,38 @@
+
+\paragraph{The first nonzero correction.}
+For clarity, set $u=\pi p/n$, $v=\pi q/n$, $S=u^2+v^2$. In the
+factor $\operatorname{sinc}(iu)\cos(jv)\cosh(k\mu)$ with
+$\operatorname{sinc}(x)=\sin(x)/x$ and the continuous value at zero,
+insert $\mu^2=S-(u^4+v^4+S^2)/12+O(S^3)$ from $2\cosh\mu=2+t^2$.
+Taking the first edge minus the second, the fourth-degree part is
+\[
+                 \tfrac32(3u^4+4u^2v^2+4v^4).
+\]
+Thus the low-order cancellation does end at degree four. The upper
+estimate needs only the agreement through degree two. The matching
+lower estimate for arbitrary edges will use the modal angle bound.
+\paragraph{A numerical check.}
+For the difficult pair in Section~\ref{sec:corner-upper}, the numerical
+test uses unit-grid gains $4/5$ and $1/5$, a common rescaling of the
+analytical example. The table reports the largest transfer difference
+for \emph{ordinary} injection and pickup pairs, each of $\ell^1$ norm
+two. Divide these gaps by four for the unit budget here. The test uses
+the two edge traces directly to avoid subtracting intact voltages.
+\[
+\begin{array}{rrr}
+\toprule
+ n &\text{gap for this pair}& n^{10}\times\text{gap}\\
+\midrule
+ 16 &1.8110\cdot10^{-8}&19911.9\\
+ 32 &1.8497\cdot10^{-11}&20825.3\\
+ 64 &1.8156\cdot10^{-14}&20932.1\\
+128 &1.7746\cdot10^{-17}&20950.4\\
+\bottomrule
+\end{array}
+\]
+The maximum is over all pairs of drive and pickup locations. Each
+argument enters linearly, so the joint maximum can be taken at extreme
+points of the convex hull of the two trace values at the face vertices.
+The displayed sequence tests one obstruction. It does not compute the
+minimum over all faults.
+

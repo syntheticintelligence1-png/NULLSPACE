@@ -1,0 +1,15 @@
+24 new one-sphere geometries at each radius on 20 disks. Same 24 cases at each h.
+Independent contacts per drive, scale .08. FINE truth, MID correction. Pad noise SD = 2e-6.
+h          method       passes   median 6D    RMS 6D      max 6D     steps=12
+  0.070000 pilot         1/24     0.35877      0.5743      1.4104      -
+  0.070000 original     19/24    0.060686     0.62146      2.8997      4
+  0.070000 optimized    22/24    0.037451     0.11558     0.50731      3
+Optimized has smaller 6D error than original for 19/24 cases and pilot for 23/24.
+  0.035000 pilot        14/24     0.15291     0.24224     0.66256      -
+  0.035000 original     15/24     0.11985     0.58764      1.8536      2
+  0.035000 optimized    22/24    0.020138    0.047833     0.15361      0
+Optimized has smaller 6D error than original for 23/24 cases and pilot for 22/24.
+  0.004375 pilot        23/24    0.031431    0.086955      0.2757      -
+  0.004375 original     13/24     0.08781     0.38566      1.4639      3
+  0.004375 optimized    22/24    0.019436    0.051054     0.12573      0
+Optimized has smaller 6D error than original for 20/24 cases and pilot for 17/24.

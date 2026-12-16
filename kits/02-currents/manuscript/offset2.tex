@@ -1,0 +1,145 @@
+\subsection{The transition away from the patch axis}
+\label{sec:offset}
+
+Why does the off-axis test lose fewer powers? For the three
+currents, the descending singular values throughout $|u|\le c_2$
+have the following sharp orders, after decreasing $c_2$ if necessary.
+Write $w=L+|u|$. The five scales are
+\begin{equation}
+     \delta^3 L^2\big(1,\ w,\ w,\ Lw,\ \delta^2 Lw\big).
+     \label{eq:offsetlaw}
+\end{equation}
+This uses the same coordinate convention, projection and interior
+assumptions as \eqref{eq:apspectrum}. At any sufficiently small
+fixed nonzero lateral offset the aperture powers are $2,2,2,3,3$.
+At an offset comparable to one pitch they are $2,3,3,4,4$.
+For finite differences in the same fixed region there is also
+the stronger estimate
+\begin{equation}
+ \delta^3 L^3\big(|\Delta u|+(L+|u|+|u'|)|\Delta\mu|\big)\le C V.
+ \label{eq:offsetsec}
+\end{equation}
+The proof uses translation and rotation symmetry of a single ball.
+A general moving interface need not satisfy it.
+
+\paragraph{Two coefficients from translating a quartic.}
+Write $\mathcal T_1(v)=(v\cdot X)S+(v\cdot Y)R$,
+$\mathcal T_2(v)=P\,v\cdot(X+Y)$ and
+$\mathcal B(v)=vv^\top-|v|^2 I_2/2$. The two vector arguments
+can be read independently from
+$\mathcal T_1(v_1)+\mathcal T_2(v_2)$.
+For $X,Y$ along different coordinate axes the second
+term vanishes, and varying the lengths gives both components
+of $v_1$. Then take $X=Y$ to recover $v_2$.
+Identify $H_2$ with its symmetric matrix in the pairing
+$X^\top H_2 Y$. Rotations and reflections give
+\begin{align}
+ H_2 &= Q I_2+G \mathcal B(u),\qquad
+     Q=q+O(|u|^2),\qquad G=g+O(|u|^2),\notag\\
+ H_3 &= \mathcal T_1(C_1u)+\mathcal T_2(C_2u)+O(|u|^3),\notag\\
+ \mathbf C=(C_1,C_2)&=(-6m-18n,\ 6m+24n)+O(\delta),\qquad
+                 g=-2C_1-C_2 .\label{eq:offsetform}
+\end{align}
+Here $\mathbf C$ is the exact pair at the axis and depends only
+on the axial parameters and bulk. To justify the decompositions,
+align $u$ with the first coordinate. Reflection in that line
+diagonalizes $H_2$. Its diagonal difference is even in the signed
+displacement and vanishes at zero, so division by its square gives
+a smooth even $G$. For $H_3$, the exact axial mixed quartic is
+a linear combination of $RS,P(R+S),P^2$ by orthogonal invariance
+and symmetry in $X,Y$. This follows also by aligning $X$ with the
+first axis and retaining only even powers of the second component
+of $Y$. Translation differentiates this quartic by
+$-(v\cdot\nabla_X+v\cdot\nabla_Y)$, discarding pure terms.
+Applying that operation to $D_4,Q_4$ gives the two columns in
+\eqref{eq:offsetform}. Applying it once more to the exact
+linear cubic and dividing by two yields the traceless coefficient
+$g=-2C_1-C_2$. Pure terms remain pure upon translation.
+
+All $O(|u|^j)$ remainders have axial-parameter Lipschitz bound
+$C|u|^j$ and horizontal derivative $O(|u|^{j-1})$, by Taylor
+expansion with the derivative bounds already proved. The
+$O(\delta)$ errors use the scaled parameters of \eqref{eq:apinv}.
+Since $g=6m+12n+O(\delta)$, both $g$ and $G$ stay away from zero.
+The two columns for $\mathbf C$ have determinant $-36$.
+Consequently \eqref{eq:apinv} remains valid replacing
+$(\Delta m,\Delta n)$ by $\Delta\mathbf C$, by absorption.
+
+\paragraph{A useful change of coordinates.}
+Put $v=\sqrt{|G|}\,u$, $F=\mathbf C/\sqrt{|G|}$ and
+$p=|u|+|u'|$. Then $|v|\asymp|u|$. With
+$D=|\Delta u|+|\Delta\mu|$, we have
+\begin{align}
+ D&\lesssim |\Delta Q|+|\Delta v|+|\Delta F|+|\Delta\alpha|,
+ \notag\\
+ |\Delta u|&\lesssim |\Delta v|+p(|\Delta\mu|+|\Delta\alpha|).
+ \label{eq:offsetcoords}
+\end{align}
+For the first estimate, $|-2F_1-F_2|F$ equals $\mathbf C$
+up to a term of size $O(|u|^2)$ with difference
+$O(p|\Delta u|+p^2(|\Delta\mu|+|\Delta\alpha|))$, by
+$G=g+O(|u|^2)$. The formula for $Q-q$ has the same difference
+bound. Use \eqref{eq:apinv} with $\mathbf C$ and absorb.
+The second estimate follows directly by taking differences in
+$u=v/\sqrt{|G|}$ and absorbing the small horizontal contribution.
+These arguments are uniform for both signs of contrast.
+
+\paragraph{Finite differences.}
+If the signs of $G$ differ, the signs of $m$ differ and
+$|\Delta Q|$ stays bounded below, so \eqref{eq:offsetsec}
+follows at once. Otherwise put $\sigma=\operatorname{sign} G$.
+The traceless part of $H_2$ is exactly $\sigma\mathcal B(v)$ and
+\[
+ \|\Delta(F\otimes v)\|\lesssim
+  \|\Delta H_3\|+p^2|\Delta u|+p^3(|\Delta\mu|+|\Delta\alpha|).
+\]
+If $v\cdot v'\ge0$ and $p>0$, we have
+$p|\Delta v|\lesssim\|\Delta H_2\|$. Indeed in complex coordinates
+the two independent components of $\mathcal B(v)$ are one half the
+real and imaginary parts of $v^2$, and $|v+v'|\gtrsim p$.
+Also $p|\Delta F|\lesssim\|\Delta(F\otimes v)\|+|\Delta v|$
+by using the larger of $|v|,|v'|$. Thus \eqref{eq:offsetcoords}
+gives, after absorbing terms with a factor $p^2$,
+\[
+  |\Delta u|+p|\Delta\mu|\lesssim
+    p^{-1}\|\Delta H_2\|+\|\Delta H_3\|+p|\Delta\alpha|.
+\]
+If $v\cdot v'<0$, applying $(-2,-1)$ in the first slot of
+$F\otimes v$ gives two vectors with nonpositive dot product
+and combined lengths comparable to $p$. Hence $\|\Delta H_3\|
+\gtrsim p$ by the cubic remainder, which suffices too.
+For $p\ge L$, multiply by $L^3$ and use \eqref{eq:ap3poly}.
+For $p<L$, the second line of \eqref{eq:offsetform} gives
+$|\Delta u|\lesssim\|\Delta H_3\|+p(|\Delta\mu|+|\Delta\alpha|)$
+directly. The existing fourth-order estimate supplies the
+remaining terms. This proves \eqref{eq:offsetsec}.
+
+\paragraph{All five local scales.}
+For tangent vectors at fixed bulk, use a dot for the variation.
+From $V\asymp B_*$ and \eqref{eq:offsetsec}, after eliminating
+the self terms and dividing by $\delta^3$, the derivative norm
+is comparable to
+\[
+   L^2|\dot Q|+L^2w|\dot v|+L^3 w|\dot\mu|.
+\]
+For the lower estimate $\|\dot H_2\|\asymp
+|\dot Q|+|u||\dot v|$ by the complex square formula. The
+finite-difference bound supplies $L^3|\dot u|$ and
+$L^3w|\dot\mu|$, which also control $L^3|\dot v|$.
+For the reverse estimate use
+$\|\dot H_3\|\lesssim|\dot v|+|u||\dot\mu|$ and bounded
+quartic derivatives. These comparisons extend to varying bulk
+by adding its separate cost $|\dot\alpha|/L$ in physical units.
+As before, minimizing over bulk velocities gives equivalence
+to the fixed-bulk norm.
+
+At fixed bulk the coordinates $(Q,v,t,B)$ are uniformly
+well-conditioned relative to the original five. In variables
+$(a,u,t,b)$ the leading block for $(Q,v)$ against $(a,u)$ is
+invertible on the axis, with diagonal entries $\partial_a q$
+and the two copies of $\sqrt{|g|}$. Its inverse stays bounded for
+small $|u|$. Returning to $(r,\kappa)$ uses the material map,
+with $b=\delta^2\alpha B$. Thus in the last norm one may replace
+$|\dot\mu|$ by $|\dot t|+\delta^2|\dot B|$ once the $Q,v$
+terms are retained. The min--max principle proves
+\eqref{eq:offsetlaw}. \hfill$\square$

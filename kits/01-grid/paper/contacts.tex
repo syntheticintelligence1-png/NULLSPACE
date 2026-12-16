@@ -1,0 +1,327 @@
+\section{Removing independent series resistances}
+\label{sec:contacts}
+
+The equal-contact assumption can be dropped. The price is more drive
+patterns. This section gives a two-pattern method and then a six-pattern
+method that recovers the full precision order. Both use ordinary linear
+current sources and weighted perimeter voltage sums in the ideal network
+model. Each pattern is prescribed in advance.
+
+\paragraph{Model and accounting.}
+Let $L$ be the unit Laplacian, $m=n-1$, and let $X=x$, $Y=y$.
+All undamaged links have unknown common conductance $c>0$. One
+loses a fraction $\lambda\in(0,1]$. For a balanced current $b$, the
+measured voltage at each boundary node $i$ is the true voltage plus
+$r_i b_i$ and an arbitrary common reference voltage. The $r_i$ can vary
+independently across nodes and across candidate scenarios. They must
+stay fixed across patterns within a scenario. An additional fixed
+voltage offset at each node cancels by taking half the difference
+between opposite polarities. This doubles the applications of current.
+
+Write $A\times B$ for driving with $LA$ and reading with $LB$.
+In expressions of the form $A\times[h]$, the second vector is the
+actual balanced current $h$ used as a voltage weight. Define
+\[
+ g=\frac{\lambda}{c(1-\lambda R_e)},\qquad
+ T(b,p)=\sum_i p_i\,z_i(b).
+\]
+With $b=LA$, $p=LB$, the measured transfer is
+\begin{equation}\label{eq:rawproduct}
+ T(b,p)=c^{-1}\mathcal E(A,B)+g\,\nabla_e A\,\nabla_e B
+                     +\sum_i r_i b_i p_i .
+\end{equation}
+Thus canceling the intact term and every pointwise product leaves a
+pure signal. We charge a combined output $\sum_j a_j T(b_j,p_j)$
+the budget $\sum_j |a_j|\|b_j\|_1\|p_j\|_1$. A budget at most one
+allows each current and pickup to be normalized to unit $\ell^1$
+norm and the resulting outputs combined with total absolute weight
+at most one. This also bounds the effect of a uniform absolute error
+in the individual normalized transfers. It does not bound errors
+in programming the currents or pickup coefficients.
+
+\begin{theorem}[Independent contacts]\label{thm:independent}
+Suppose $\lambda/c\ge t>0$. Two drive patterns and six scalar
+transfers combined into three numbers separate all distinct locations
+by at least $t/(24576n^5)$ for $n\ge3$. For $n\ge4$ six drive
+patterns suffice for seven combined outputs with separation at least
+$t/(8192n^3)$. Every combined output has budget at most one.
+Even unlimited fixed linear combinations with this budget cannot
+improve the exponent three.
+\end{theorem}
+
+The remainder of this section proves the theorem. The formal checks
+cover parts of the construction. The full synthesis is a manuscript
+argument.
+\clearpage
+\subsection{A contact-free orientation test and a two-pattern decoder}
+\label{sec:coarse}
+For $k=1,2$ write $\theta_k=k\pi/(2n)$,
+$\mu_k=2\operatorname{arsinh}(\sin\theta_k)$,
+$a_k=n\mu_k/2$ and
+$\psi_k(x)=\cos(2\theta_k(x+1/2))/\cos\theta_k$.
+For a sign $\sigma$ take the pickup with weights $\psi_k(x)$
+on the bottom and $\sigma\psi_k(x)$ on the top. It has zero
+total weight by the finite cosine sum. Denote the potentials of
+the $(k,\sigma)=(1,+),(1,-),(2,+)$ pickups by $F,G,H$.
+Transposition is indicated by a prime.
+
+Use the following three combinations at the indicated scales,
+\[
+ D_0=\frac{X\times F-Y\times F'}{8n^2},\quad
+ D_1=\frac{X\times G+Y\times H'}{256n^2},\quad
+ D_2=\frac{X\times H+Y\times G'}{256n^2}.
+\]
+The only contact products are at corners. Write $s_x,s_y$ for
+the signs of $LX,LY$ there. The six products in displayed order
+before combining are $-1,-1,-s_y,s_y,s_x,-s_x$.
+The intact terms cancel by transposition for $D_0$, by opposing
+signs on the two sides for $G$, and by even reflection and zero
+sum for $H$. Each drive has norm $2n$. All the pickup norms are at most
+$4n$ since $\cos\theta_k\ge1/2$. For $k=1$ the largest sampled
+absolute cosine is $\cos\theta_1$, so $\|LF\|_1\le2n$.
+All three budgets are at most one. The numerical implementation records
+$32D_1,32D_2$ before this last attenuation.
+
+The two potentials at index $k$, up to constants, are
+\[
+ \psi_k(x)\frac{\cosh(\mu_k z)}
+                   {2\sinh(a_k)\sinh(\mu_k/2)},\qquad
+ \psi_k(x)\frac{\sinh(\mu_k z)}
+                   {2\cosh(a_k)\sinh(\mu_k/2)},\qquad z=y-m/2 .
+\]
+Indeed the horizontal path eigenvalue is $4\sin^2\theta_k$.
+It equals $2(\cosh\mu_k-1)$, so the interior equations hold.
+The missing outward differences on the two horizontal sides
+give precisely the prescribed weights. For a horizontal edge
+starting at $(r-1,y)$ the $F$ increment is
+\[
+ -\frac{\sin(\pi r/n)\cosh(\mu_1 z)}
+        {\cos\theta_1\sinh(a_1)}.
+\]
+Only the $X$ drive responds. For vertical edges the transposed
+calculation applies with the $Y$ drive alone. Thus $D_0$ is
+negative for horizontal and positive for vertical. In both cases
+$s=|D_0|\ge t/(12n^3)$, since $\sin(\pi r/n)\ge2/n$,
+$a_1\le\pi/2$ and $\sinh(\pi/2)<3$.
+
+\clearpage
+\subsection{Recovering both coordinates and the conductance}
+For a horizontal fault form $u=-32D_1/s$ and $v=-32D_2/s$.
+For a vertical fault exchange $D_1,D_2$ and transpose coordinates.
+The ratios are
+\begin{align*}
+ u&=\tanh(a_1)\tanh(\mu_1 z),\\
+ v&=R(z)\cos(\pi r/n),\\
+ R(z)&=2\frac{\cos\theta_1}{\cos\theta_2}
+      \frac{\sinh(a_1)}{\sinh(a_2)}
+      \frac{\cosh(\mu_2 z)}{\cosh(\mu_1 z)} .
+\end{align*}
+The first is strictly increasing in $y$. At fixed $y$, the second
+is strictly decreasing in $r$.
+
+Here are explicit separation constants. Concavity of sine and
+$\operatorname{arsinh}(x)\ge x/\sqrt2$ for $0\le x\le1$ give
+$1/\sqrt2\le a_1\le\pi/2$ and $\sqrt2\le a_2\le\pi$.
+Hence $\tanh(a_1)>1/2$, $\cosh(\mu_1 z)<3$ and
+$\mu_1\ge1/n$. The first ratio has derivative at least $1/(18n)$.
+Also $1/32\le R(z)\le24$, using
+$\cosh(\mu_2 z)\ge\cosh(\mu_1 z)$ for the lower bound,
+$\sinh(\pi)<12$, $\cos\theta_2\ge1/2$ and $\coth(a_2)<2$.
+Distinct integer $r$ values have cosines at distance at least
+$2/n^2$ by the difference of cosines. Thus one of the two raw
+ratios differs by at least $1/(32n^2)$. After division by 32
+both have magnitude at most one. If two output triples of the
+same orientation are within $\delta$, then
+$s|w-w'|\le2\delta$ for each scaled ratio $w$. This gives the
+first separation in Theorem~\ref{thm:independent}. Opposite
+orientations already separate in $D_0$.
+
+\paragraph{An extra voltage difference.}
+For $n\ge4$, the unaffected drive points along the other axis.
+For a horizontal fault, use $LY/(2n)$ and take the voltage at
+$(0,2)$ minus that at $(0,1)$. Both nodes carry zero current.
+This gives $1/(2nc)$ exactly. Transpose for a vertical fault.
+Both differences can be recorded in advance. Once $g$ is obtained
+from $D_0$, the loss is $\lambda=gc/(1+gcR_e)$.
+This parameter recovery is an exact statement, separate from the
+location margin.
+
+\paragraph{Circuit check.}
+With independent contact resistances ranging from $0.01$ to
+$100$ ohms, the simulation in \code{new_contact.py} located all 3,004 faults
+at sizes $3,4,7,12,20,31$, one trial per edge. In the 2,992 trials
+with $n\ge4$ the largest absolute loss error was below
+$4.1\cdot10^{-11}$. At $n=3$ only the optional loss calculation
+used a supplied $c$. These are synthetic, noiseless solves.
+\clearpage
+\subsection{Restoring the full precision order with six drives}
+\label{sec:carrier}
+The two-pattern method loses sensitivity where the cosine flattens
+near the side of the square. To restore it, use an alternating current
+whose potential decays from that side. Its square cancels the
+electrode's contribution, yet it changes the desired edge signal
+by only a few percent even on the first inward edge.
+
+Keep $D_0$ and the drives $LX,LY$. For horizontal faults add the
+drives of two potentials, and for vertical faults also their
+transposes. Put
+\[
+ q=3-\sqrt8,\quad z=q^{2n},\quad
+ f=\frac{q^{x+1}(-1)^y}{1-q},\qquad
+ h=\frac{q^{n-x}(-1)^y}{1-q},\qquad
+ K=\frac{x^2+x-y^2}{2n},\quad W_*=\frac{xy}{n}.
+\]
+Here $q+q^{-1}=6$ and the two vertical neighbours contribute a
+factor $-2$, so $f,h$ are harmonic in the interior. The same holds
+for $yf,yh$ because the two extra linear terms cancel. The three
+initial combinations for the horizontal case are
+\begin{align*}
+ A_*&=X\times X-\frac{f\times f+h\times h}{1+z},\\
+ B_*&=X\times K-\frac{h\times h-z(f\times f)}{1-z^2},\\
+ C_*&=X\times W_*-
+      \frac{f\times(yf/n)+h\times(yh/n)}{1+z}.
+\end{align*}
+At a noncorner point of a vertical side, the unit Laplacian is the
+value at the missing neighbour minus the value at the point, using
+the same harmonic formulas outside the grid. Consequently the respective
+left and right currents are
+\[
+\begin{array}{c|ccccc}
+        &LX&LK&LW_*&Lf&Lh\\ \hline
+ x=0    &-1&0&-y/n&(-1)^y&-q^n(-1)^y\\
+ x=m    & 1&1& y/n&-q^n(-1)^y&(-1)^y .
+\end{array}
+\]
+The currents of $yf/n,yh/n$ on these sides are those of $f,h$
+multiplied by $y/n$. The table shows that every contact coefficient
+of all three combinations vanishes on these sides, point by point.
+
+\paragraph{Canceling the remaining contacts.}
+For any one combination let $P_i$ be its remaining pointwise contact
+products and let $b$ be its intact value at $c=1$ without contacts.
+Choose a pickup current $w_i=-P_i/(LY)_i$ on the top and bottom,
+including all corners. Add two weights at $(0,1)$ and $(0,m-1)$
+to make $\sum_i w_i=0$ and $\sum_i y_iw_i=-b$. This system has
+determinant $m-2>0$. Adding $Y\times[w]$ removes both the residual
+contacts and the intact voltage. As $\nabla_eY=0$ on every
+horizontal edge, this operation preserves its entire fault signal.
+
+\clearpage
+\subsection{The address left after cancellation}
+Divide each corrected combination by $512n^2$ to obtain
+$\mathcal A,\mathcal B,\mathcal C$. For a horizontal fault from
+$(r-1,y)$ to $(r,y)$, let
+\[
+ a=q^{2r},\quad b'=q^{2(n-r)},\quad
+ S=\frac{a-zb'}{1-z^2},\qquad T=\frac{b'-za}{1-z^2},
+ \qquad M=1-S-T.
+\]
+The forward differences of $f,h$ are $-q^r(-1)^y$ and
+$q^{n-r}(-1)^y$. The forward differences of $X,K,W_*$ are
+$1,r/n,y/n$. Substitution in \eqref{eq:rawproduct} gives the
+entire corrected output,
+\begin{equation}\label{eq:address2}
+ (\mathcal A,\mathcal B,\mathcal C)=
+ \frac{g}{512n^2}\left(M,\frac rn-T,\frac yn M\right).
+\end{equation}
+
+Since $z=ab'$ and $q<1/5$, we have $0\le S\le a$,
+$0\le T\le b'$ and $M\ge1-2/25>1/2$. For each positive integer
+$j$, $j q^{2j}\le1/25$ by induction. Thus
+\[
+ \left|n\frac{\mathcal B}{\mathcal A}-r\right|
+ =\frac{|rS-(n-r)T|}{M}\le\frac{2}{25}<\frac14,\qquad
+ n\frac{\mathcal C}{\mathcal A}=y .
+\]
+\boxnote{Use the sign of $D_0$ to choose the horizontal or transposed
+triple. Round both scaled ratios to the nearest integers. The
+first gives the end coordinate along the link, the second its
+cross coordinate. Neither $c$ nor any $r_i$ enters these operations.}
+
+For two distinct locations of the same orientation, a ratio differs
+by at least $1/(2n)$. Both ratios have magnitude at most one.
+Since $\mathcal A\ge t/(1024n^2)$, the previous ratio inequality
+even gives separation $t/(4096n^3)$. The claimed weaker bound
+follows. More directly, as $M\ge23/25$, an error at most $\eta=t/(8192n^3)$ per
+combined output changes either scaled ratio by at most
+\[
+ \frac{2n\eta}{\mathcal A-\eta}\le\frac{2n}{14n-1}<\frac14 .
+\]
+Thus the rounding decoder itself tolerates that error, including
+the orientation test. Parameter recovery can use the previous
+voltage difference and $D_0$.
+
+\paragraph{Why more outputs cannot improve the exponent.}
+Restrict to $r_i=0$, $c=1/(10t)$ and losses in $[1/10,1]$.
+The common hard pair for every unit transfer in
+Theorem~\ref{thm:trichotomy} has discrepancies bounded by
+$O(t/n^3)$ after this scaling. The triangle inequality extends the
+bound to every allowed combination simultaneously.
+
+\paragraph{How small is that error?}
+At $n=20$ and $t=0.1$ ohm, the bound is $1.526$ nano-ohms
+rounded, or about $1.5$ nanovolts with a one-ampere normalization.
+It is a sufficient bound, and the factor 512 deliberately leaves
+budget unused. The advantage proved here is the rate as $n$ grows
+and the exact rejection of independent series resistances. A
+comparison of laboratory performance would also have to account
+for current accuracy, voltage noise, the number of electrodes and
+the time for each pattern.
+
+\clearpage
+\subsection{Budget, circuit tests and limitations}
+The following estimates close the normalization argument.
+The edge increments of $X,Y,K,W_*$ have magnitude at most one.
+Their boundary currents have magnitude at most two and total
+absolute value at most $4n$, by summing the $4n$ missing-neighbour
+contributions. The potentials $f,h,yf/n,yh/n$ have magnitude at
+most $1/4$ on the grid. Their edge increments are bounded by
+$1/2$, hence each boundary current is at most $3/2$ in magnitude.
+The vertical noncorner sides contribute at most $2n$ in total by
+the table, and the other two sides at most $3n$.
+
+In each initial combination the absolute coefficients of the two
+alternating terms sum to at most two. The budget is therefore at most
+$(2n)(4n)+2(5n)^2=58n^2$. For the intact value, the energy sum
+over fewer than $2n^2$ edges gives $|b|\le3n^2$. On the top and
+bottom, $|P_i|\le2+2(3/2)^2$, so the initial pickup on those sides
+has norm $p\le13n$. If its sum and first moment are $B,J$, the two
+extra weights have values $-B-\beta,\beta$, where
+$\beta=(B-b-J)/(m-2)$. Since $|B-J|\le mp$ and
+$n/(n-3)\le4$ for $n\ge4$, the final norm satisfies
+\[
+ \|w\|_1\le 2p+2(|b|+mp)/(n-3)\le154n .
+\]
+The total cost before division is at most $(58+308)n^2$.
+This proves the remaining budget statement of
+Theorem~\ref{thm:independent}.
+
+\paragraph{Direct electrode simulation.}
+The program \code{optimal_contact.py} adds a separate electrode
+node and an independent series resistor to every perimeter node.
+For each edge it solves the full damaged circuit under six normalized
+drives at both polarities. The contact values are log-uniform in
+$[0.01,100]$ ohms. Voltage offsets are held fixed across a polarity
+pair. Both triples are programmed before the location is known.
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+$n$ & Trials & Openings & Correct locations & Max. error in $r$ before rounding\\
+\midrule
+4&24&6&24&0.03025\\
+7&84&20&84&0.03033\\
+12&264&72&264&0.03033\\
+20&760&198&760&0.03033\\
+31&1,860&486&1,860&0.03033\\
+\bottomrule
+\end{tabular}
+\end{center}
+All 2,992 trials also recovered the loss to within $2.5\cdot10^{-11}$
+in absolute terms using the extra difference. With $t$ set to the actual $\lambda/c$ in each trial, the program
+also tested all 16 endpoint sign choices for the four used outputs
+at error $t/(8192n^3)$. All 47,872 noisy locations were correct.
+These tests perturb the combined outputs after the circuit solve. The alternating patterns require many
+electrodes and can have very small coefficients. The theorem does
+not cover finite current-source compliance, changing contact values
+between drives, uncontrolled current errors or resistor-to-resistor
+variation in the grid. No physical prototype was tested.

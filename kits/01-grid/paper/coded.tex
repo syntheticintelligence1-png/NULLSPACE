@@ -1,0 +1,72 @@
+\section{One driven current pattern can encode the edge}
+\label{sec:coded}
+An ordinary resistance pair uses exactly two contacts. This section
+allows distributed injection and weighted sums of perimeter voltages.
+A small number of output scalars still uses many electrodes.
+All drives and pickups are balanced and have $\ell^1$ norm at most
+one. On the unit mesh let $U=x+y$, $V=x^2-y^2$, $W=xy$.
+The three are harmonic at every interior vertex. With $m=n-1$ and
+$L$ now the full Laplacian, drive with $LU/(4n)$ and use pickup weights
+\[
+ \frac{LU}{4n},\qquad \frac{LV}{4n^2},\qquad \frac{LW}{4n^2}.
+\]
+In particular the drive takes the same signed contribution from each
+node on a given side, adding both contributions at the corners.
+All pickup sums have explicit boundary formulas in \code{Grid.lean}.
+
+\begin{theorem}[Three signed outputs]\label{thm:decoder}
+Let the loss of conductance be $d\in(0,1]$ on exactly one edge.
+Let $Y_0,Y_1,Y_2$ be the changes from intact pickup values.
+The two ratios
+\[
+                 A=nY_1/Y_0,\qquad B=nY_2/Y_0
+\]
+give the address in integer vertex coordinates. If $A>0$, the
+broken edge goes right from $((A-1)/2,B)$. If $A<0$, it goes down
+from $(B,(-A-1)/2)$. For losses at least $t>0$, distinct addresses
+have separation at least $t/(64n^3)$.
+\end{theorem}
+\begin{proof}
+Orient edges right and down with forward increments. Equation
+\eqref{eq:base} with the second drive replaced by a pickup gives the
+bilinear response $g\,\nabla_e u\,\nabla_e v$ for intact drive
+and pickup potentials $u,v$, where $g=d/(1-dR_e)$. On every
+edge $\nabla_e U=1$. The other differences are
+$(2i+1,j)$ horizontally and $(-(2j+1),i)$ vertically, for initial
+vertex $(i,j)$. Thus
+\[
+ (Y_0,Y_1,Y_2)=\frac{g}{16n^2}(1,A/n,B/n).
+\]
+The loss itself is $g/(1+gR_e)$. If two signals differ by less than
+$t/(64n^3)$ in each coordinate then $|g-g'|<t/(4n)$ and, for either
+digit $Z$, $|gZ-g'Z'|<t/4$. As $|Z|\le2n$ and $g'\ge t$ we
+obtain $|Z-Z'|<3/4$. Both digits are integers.
+\end{proof}
+
+\paragraph{Example.}
+On a 20 by 20 mesh the address $(-15,11)$ identifies the link
+from $(11,7)$ to $(11,8)$. These two small integers are independent
+of how far the conductance has fallen. With bounded error the
+separation theorem justifies comparing to the nearest admissible
+response, rather than assuming a ratio with a noisy denominator
+is exact.
+
+\subsection{What can be done with only two outputs?}
+Keep the drive and first pickup. For the second pickup use
+$L(V+4mW)/(16n^3)$. The single integer $K=A+4mB$ determines
+both digits, since $|A|<2m$. The second reading is now
+$gK/(64 n^4)$, so $K=4n^2Y_1/Y_0$. A larger scale factor
+costs a power of $n$ in the noise margin.
+
+For clarity, two possible addresses satisfying $A+4mB=A'+4mB'$
+obey $|4m(B'-B)|<4m$, hence $B=B'$ and $A=A'$. Given lower
+loss $t$, the certified separation is $t/(256 n^4)$. To see it,
+the same argument as above gives $|g-g'|<t/(16n^2)$ and
+$|gK-g'K'|<t/4$ if both outputs are closer than that threshold.
+Use $|K|\le4n^2$ and integrality. At a known location the inverse
+gain function has derivative at most one, so the error in loss
+is at most $16n^2$ times the first-output error. The Lean result
+\code{Grid.twoStable} proves these conclusions for every solution
+of the damaged circuit equations.
+
+\input{trichotomy}

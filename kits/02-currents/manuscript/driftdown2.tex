@@ -1,0 +1,191 @@
+\section{A quantitative ambiguity when contacts drift between drives}
+\label{sec:driftdown}
+
+Keep the half-space, fixed disk centers $c_1,\ldots,c_M$ and one
+movable ball of Section~\ref{sec:one-drive}. The exterior scale
+$\alpha$ and relative conductivity $\kappa\ne1$ are fixed. The center
+and radius vary in any nonempty open family with $0<R<x_3$.
+
+\paragraph{Lower bound.}
+Fix any finite number $P$ of prescribed balanced drives, with the full
+grounded voltage vector recorded for each. There exist constants
+$c,h_0>0$ depending only on the body family, layout and $P$, such that
+for every $0<h<h_0$, $s\ge h$ and $0<\omega\le1$ there are two
+admissible balls of the same radius with centers separated by
+\begin{equation}
+       c\omega\,\frac{h^3}{s}
+          \ \ge\ c\omega\,\frac{h^3}{h+s}
+       \label{eq:driftfloor}
+\end{equation}
+giving exactly the same voltages under all the drives. Every contact
+lies in $[s,2s]$. In the first experiment the contacts are all equal
+to a common $z_*$ for every drive. With the second ball, each contact
+can vary separately between drives, always within $\omega s/2$ of
+$z_*$. Its total variation between any two drives is thus at most
+$\omega s$. The drives may depend on $h,s,\omega$. If contacts may
+range over all nonnegative values, taking $s=h$ and $\omega=1$
+already gives a lower bound of order $h^2$ using strictly positive
+contacts. These indistinguishable states force worst-case center
+error at least half their separation, even for nonlinear estimation
+from noiseless data.
+
+\subsection{Scaling of the contact columns}
+
+Normalize every nonzero drive $d$ to Euclidean norm one. Zero drives
+can be replaced by any test drive for this proof. Write
+\[
+ t_j=z_j/s,\quad \lambda=\alpha h/s,\quad
+ \beta=h^3/s,\quad \eta=h^5/s^2,\qquad
+ F_j(\theta,d)=\sum_{k\ne j}d_k\Delta_{\parallel,X}G_\theta(c_j,c_k).
+\]
+In particular $0<\lambda\le\alpha$, $\beta\le h^2$ and $\eta\le h^3$.
+Use the disk operators $S,T,B,L$ and radial function $u$ from
+Section~\ref{sec:one-drive}. For $1\le t\le2$ put
+\[
+ A_t=(tI+\lambda S)^{-1},\quad
+ C_\lambda(t)=\frac1\pi+\lambda^2\|A_tu\|_2^2,\quad
+ m_\lambda(t)=\int_D \xi_1^2(A_t^2u)(\xi)\,d\xi.
+\]
+The dependence of $A_t$ on $\lambda$ is understood.
+Nonnegativity of the single-layer form, also after zero-mean
+projection, implies $\|A_t\|\le1$. For every fixed
+$0\le\lambda\le\alpha$ the two scalar functions of $t$ are real
+analytic on $(0,\infty)$. As $t\to\infty$ they satisfy
+\[
+ C_\lambda(t)\longrightarrow1/\pi,\qquad
+ t^2m_\lambda(t)\longrightarrow
+            \int_D \xi_1^2 u(\xi)\,d\xi=m\ne0.
+\]
+
+Let $Y_\theta(t,d)=Z_\theta(st)d$. Its derivative column satisfies
+\begin{equation}
+ \partial_{t_j}Y_\theta(t,d)
+ =\beta\,\Pi e_j
+ \left[\frac{d_j}{\eta} C_\lambda(t_j)
+       +\frac{\alpha}{2}m_\lambda(t_j)F_j(\theta,d)\right]
+       +O\big(\beta(h+|d_j|)\big).
+ \label{eq:driftcolumn}
+\end{equation}
+All errors here are uniform on the contact box, including their
+first derivatives in $t$ and the ball parameters $\theta=(x,R)$
+on any compact interior subfamily. We also have
+\begin{equation}
+                     \|\partial_\theta Y_\theta(t,d)\|\le C .
+ \label{eq:driftbody}
+\end{equation}
+
+\paragraph{Proof of these estimates.}
+In the unitary conventions of Section~\ref{sec:one-drive}, write
+$T=\alpha h\operatorname{diag}(S)+J$. Taylor expansion after
+subtracting both disk means gives $J=h^4 J_4+O(h^5)$ in operator
+norm. Each block of $J_4$ has kernel of the form
+$\xi^\top C_{jk}\zeta$ from the mixed derivative of the regular
+kernel, with $\xi,\zeta$ the two disk variables. Consequently
+$J_4$ annihilates every tuple of radial functions. Set
+$\mathcal A=\operatorname{diag}(A_{t_j})$. Since
+$(B e_k)_j=\delta_{jk}\alpha u+h^2\ell_{jk}+h^3q_{jk}+O(h^4)$
+with the linear and quadratic terms defined in that section,
+the leading part of $\mathcal A B$ is radial in every disk.
+It follows that
+\[
+      J\mathcal A B=O(h^5),\qquad
+      sLB=\mathcal A B-(sL)(J/s)\mathcal A B
+                            =\mathcal A B+O(h^4).
+\]
+Indeed $h^5/s\le h^4$ and $sL$ is uniformly bounded by the
+resolvent identity since $\|J/s\|=O(h^3)$. These estimates also
+hold after the indicated derivatives. Derivatives of $A_t u$ in
+$t$ remain radial, and derivatives in the ball parameters affect
+only the smooth kernel.
+
+In the regular part of the derivative the pairing of columns of
+$sLB$ now carries the prefactor $1/s$. The pairing of two leading
+radial terms contributes $\alpha^2 d_j\|A_{t_j}u\|^2/s$ in the
+$j$th component, in addition to the direct term $s d_j/(\pi h^2)$.
+Their sum gives the first coefficient in \eqref{eq:driftcolumn}.
+The linear terms vanish against radial functions by oddness.
+The radial and quadratic pairing contributes the displayed second
+coefficient because $A_{t_j}^2u$ is radial with zero mean.
+The reversed pairing and the same-disk quadratic term cost
+$O(\beta|d_j|)$, and all remaining terms cost $O(h^4/s)$.
+This proves \eqref{eq:driftcolumn}. In the original response formula,
+$\partial_\theta B=O(h^2)$, $\partial_\theta T=O(h^4)$ and
+$\partial_\theta(Q^*\mathcal G Q)=O(1)$ because the exterior
+scale is fixed. Hence the body derivative is bounded by
+$C(1+h^2/s+h^4/s^2)$, proving \eqref{eq:driftbody}.
+
+\subsection{A common state and an open set of attainable readings}
+
+If the claimed uniform lower bound were false, we could choose a
+sequence $h\downarrow0$ with $s,\omega$ and prescribed drives along
+the sequence for which even \eqref{eq:driftfloor} with $c$ replaced
+by the reciprocal sequence index cannot be achieved. For each of
+the finitely many drives pass to a common subsequence such that
+$d\to d^*$ and $d_j/\eta\to b_j$ in the extended real line for
+every coordinate. The limits $d^*,b_j$ are specific to the drive.
+If $b_j$ is finite then $d_j^*=0$. Also take $\lambda\to\lambda_*$.
+
+Choose a single interior ball $\theta_0$ for which, for every
+drive and every index with finite $b_j$,
+$F_j(\theta_0,d^*)\ne0$. The nonidentity argument of
+Section~\ref{sec:one-drive} applies to each such pair, and there
+are only finitely many. Next choose a common $t_*\in(1,2)$ so that
+every such pair satisfies
+\[
+ b_j C_{\lambda_*}(t_*)+
+       \frac{\alpha}{2}m_{\lambda_*}(t_*) F_j(\theta_0,d^*)\ne0.
+\]
+Each expression is analytic in $t_*$ and cannot vanish identically.
+If $b_j\ne0$ its limit at infinity is nonzero. Otherwise multiply
+by $t_*^2$ and use $m\ne0$. The same $t_*$ works for the entire
+finite list.
+
+For each drive set $w_j=1+|d_j|/\eta$. Divide column $j$ in
+\eqref{eq:driftcolumn} by $\beta w_j$ at $\theta_0$ and
+$t=t_*\mathbf1$. The error tends to zero since
+$(h+|d_j|)/w_j\le h+\eta$. When $b_j$ is finite the limit is
+$\Pi e_j$ times the preceding nonzero number divided by $1+|b_j|$.
+When $b_j$ is infinite the limit is $\Pi e_j$ times
+$\operatorname{sgn}(b_j) C_{\lambda_*}(t_*)$, also nonzero.
+Thus the first $M-1$ normalized columns have uniformly bounded
+inverse onto $\mathbf1^\perp$ along this subsequence, simultaneously
+for the $P$ drives.
+
+For each drive let $D_d v=(v_1/w_1,\ldots,v_{M-1}/w_{M-1},0)$
+and set $t^0=t_*\mathbf1$. Consider
+\[
+ \mathcal F_{\theta,d}(v)=
+   \beta^{-1}\big(Y_\theta(t^0+D_d v,d)-Y_\theta(t^0,d)\big).
+\]
+The derivative in $v$ is uniformly Lipschitz in $(\theta,v)$ near
+$(\theta_0,0)$ by the differentiated estimate
+\eqref{eq:driftcolumn}, since the factor $d_j/\eta$ is divided by
+$w_j$. Write $J_d=\partial_v\mathcal F_{\theta_0,d}(0)$ and take
+$\|J_d^{-1}\|\le C_0$ simultaneously. Choose $0<r\le1/2$ small
+enough that $\|v\|\le r$ keeps the contacts in the box and that
+\[
+ \|I-J_d^{-1}\partial_v\mathcal F_{\theta,d}(v)\|\le1/2
+ \quad\text{for }\|v\|\le r,\quad |\theta-\theta_0|\le r .
+\]
+All constants here are independent of the subsequence index once
+large enough. For $\|y\|\le r\omega/(2C_0)$ the map
+$v\mapsto v+J_d^{-1}(y-\mathcal F_{\theta,d}(v))$ is a contraction
+of the closed ball $\|v\|\le r\omega$ into itself, since its value
+at zero has norm at most $r\omega/2$. This proves that the full
+ball of such $y$ is attainable.
+
+Translate the center of $\theta_0$ in any fixed unit direction by
+exactly $\beta\omega$ divided by the sequence index, keeping its
+radius fixed. Call the new body $\theta$. For large indices it is
+admissible and, by \eqref{eq:driftbody},
+\[
+ \left\|\beta^{-1}
+       \big(Y_{\theta_0}(t^0,d)-Y_\theta(t^0,d)\big)\right\|
+                     \le r\omega/(2C_0)
+\]
+for all drives. Apply the contraction separately for each drive to
+the vector inside this norm. The resulting contacts differ from
+$z_*=s t_*$ by at most $s r\omega$ in every component, and give
+the first body's exact voltage vector in every experiment. This
+contradicts the choice of sequence and proves the bound.
+\hfill$\square$

@@ -1,0 +1,272 @@
+\section{The finite-electrode estimate on a sphere}
+\label{sec:curvelift}
+
+Here the domain is the unit ball $\mathbb B\subset\mathbb R^3$.
+All electrode centers $a_i$ lie on the unit sphere and may occupy
+an arbitrarily small fixed open patch. They are fixed and distinct.
+Use geodesic caps $E_i$ of radius $h$, with actual area
+$A_i=2\pi(1-\cos h)$. In particular $A_i\asymp h^2$.
+The background exterior conductivity is $1/\alpha$ in a fixed collar,
+with the same compact scale range as before. On balanced fluxes take
+the response kernel to be
+\[
+                         \alpha N_0(x,y)+H(x,y),
+\]
+where $N_0$ is the boundary Neumann kernel of the homogeneous unit
+ball in the zero boundary mean gauge. Assume $H$ admits a bounded
+lift to fixed interior neighborhoods of every pair of centers,
+harmonic separately with homogeneous Neumann data on both spherical
+patches. Write $\|H\|_*$ for the supremum there and assume a uniform
+bound. The assumption concerns only the regular part. The contribution
+of known interior layers can be included in $H$.
+
+Set $F_{ij}=\alpha N_0(a_i,a_j)+H(a_i,a_j)$ for $i\ne j$ and
+$F_{ii}=H(a_i,a_i)$. We construct an isolated cap coordinate $d_i$
+depending on $h,\alpha,z_i$ and known geometry alone. For the complete
+electrode data with arbitrary $0\le z_i<\infty$, including shunts,
+we obtain the following bounds on balanced currents
+\begin{align}
+ Z &= \operatorname{diag}(d)+F+E,\qquad \|E\|\le C h^2,\label{eq:sphereabs}\\
+ \|\Delta E\| &\le C h^2
+ \left(|\Delta\alpha|+\|\Delta H\|_*+h\|\Delta d\|\right),
+ \label{eq:spherediff}\\
+ |\Delta z_i| &\le A_i |\Delta d_i|+C(A_i/h)|\Delta\alpha|.
+ \label{eq:sphereraw}
+\end{align}
+The constants are uniform over the contacts. The proof follows the disk
+argument, with a local return for the isolated problem and a correction
+to restore the original gauge.
+
+\subsection{The background singularity and two local facts}
+
+For $x,y$ on the sphere let $t=x\cdot y$ and $\ell=|x-y|$.
+For $x\ne y$ one has
+\begin{equation}
+ N_0(x,y)=\frac1{4\pi}
+ \left(\frac{2}{\ell}-2+
+        \log\frac{2}{1-t+\ell}\right).
+ \label{eq:sphkernel}
+\end{equation}
+Indeed each spherical harmonic of degree $j>0$ has Neumann-to-Dirichlet
+eigenvalue $1/j$ by its solid harmonic extension. The degree-zero
+eigenvalue is set to zero. Inserting an Abel factor $r^j$ in the
+addition formula gives
+$(4\pi)^{-1}\sum_{j\ge1}(2+1/j)r^j P_j(t)$ with $P_j$ the Legendre
+polynomial. The generating function
+$(1-2rt+r^2)^{-1/2}$ gives the first sum. For the second,
+subtract the constant coefficient, divide by $r$ and integrate from zero
+to $r$, obtaining $\log(2/(1-rt+\sqrt{1-2rt+r^2}))$.
+Taking $r\uparrow1$ gives \eqref{eq:sphkernel}. The kernels for
+$r\ge1/2$ are bounded by $C/\ell$, integrable uniformly in each
+variable, so the formula represents the operator on smooth densities
+and then on $L^2$ by boundedness. In particular the diagonal singularity
+has the requisite weak bound including its logarithmic part.
+
+\paragraph{Local homogeneous Neumann estimates.}
+If $v$ is harmonic near a spherical patch on its inner side and
+has zero normal derivative on the patch, it extends harmonically
+through a smaller patch. To see this, outside the sphere put
+\[
+ W(r,\omega)=r^{-1}v(r^{-1},\omega),\qquad
+ V(r,\omega)=W(r,\omega)+\int_1^r W(s,\omega)\,\frac{ds}{s}.
+\]
+Here $(r,\omega)$ are spherical coordinates. The Kelvin transform
+$W$ is harmonic. With $D_r=r\partial_r$ the operator
+$r^2\Delta=D_r^2+D_r+\Delta_{\mathbb S^2}$ applied to the integral
+gives $(D_r W+W)|_{r=1}=0$. Thus $V$ is harmonic and matches the
+value and normal derivative of $v$ at the sphere. For weak harmonic
+functions the same proof follows by local smoothness up to a
+homogeneous Neumann patch. In this geometry one can take rotation
+difference quotients preserving the sphere, apply the local energy
+estimate on successively smaller patches to bound all tangential
+derivatives in $H^1$, and then recover higher radial derivatives
+from the harmonic equation. In detail, each quotient has bounded
+$L^2$ norm from the preceding $H^1$ bound and satisfies the same
+weak Neumann equation on a smaller patch. Testing by itself times
+a squared cutoff gives its interior and boundary gradient bound.
+Passing to weak limits and iterating gives the stated regularity.
+
+On a spherical neighborhood of size $s\ll1$, the extension on a
+smaller ball has $L^6$ norm bounded by a constant times the original
+$L^6$ norm, by inversion and H\"older's inequality in the radial
+integral. The analogous supremum bound follows directly. The
+mean-value inequality and interior derivative estimates therefore
+give local sup bounds $Cs^{-1/2}\|v\|_6$ and order-$j$ derivative
+bounds $C_j s^{-j}\|v\|_\infty$ on smaller neighborhoods.
+This reflection also proves local real analyticity. If the trace is
+constant on a nonempty open patch, the trace and normal derivative
+after subtracting that constant are zero. The harmonic equation
+recursively sets all normal derivatives to zero, hence the field is
+constant in the connected homogeneous region by analytic continuation.
+
+\paragraph{Lifting analytic traces used as tests.}
+A real analytic function on the sphere locally admits a harmonic
+extension with prescribed zero normal derivative, by the
+Cauchy--Kovalevskaya theorem in analytic normal coordinates. The
+coefficient of the second normal derivative is nonzero. For a kernel
+analytic in both surface variables, first extend one and then the
+other with the remaining coordinates as parameters. Uniqueness
+preserves harmonicity and the first zero normal derivative, since
+their operators commute with those in the second variable. Only
+fixed analytic background kernels will be extended this way. No
+continuity estimate for the analytic Cauchy problem on variable
+data is being assumed.
+
+\subsection{The isolated cap, including zero resistivity}
+
+Choose a smooth, nonnegative return density $\psi_i$ of integral
+one, invariant under rotations fixing $a_i$ and supported near its
+antipode. Define
+\[
+ f_i=N_0\psi_i,\quad c_i=\int_{\mathbb S^2}f_i\psi_i\,dS,\quad
+ G_i(x,y)=N_0(x,y)-f_i(x)-f_i(y)+c_i .
+\]
+Here $G_i$ maps an input charge to the potential obtained by
+subtracting its total mass times $\psi_i$ from the flux, then
+grounding by zero $\psi_i$-average. In particular the energy of this
+solution is the quadratic form of $G_i$. Formula \eqref{eq:sphkernel}
+makes $f_i$ analytic near $a_i$, as its source support stays a fixed
+distance away.
+
+Use probability area measure $d\mu_i=dS/A_i$ on $E_i$.
+A charge $q\,d\mu_i$ corresponds to the physical density $q/A_i$.
+Set $S_i q(x)=h\int_{E_i} G_i(x,y)q(y)\,d\mu_i(y)$ and let
+$\|q\|_{\mathcal E_i}^2=\langle q,S_iq\rangle_{\mu_i}$.
+This is a norm, since zero energy forces the flux including the
+disjoint return to vanish. The operator is uniformly bounded on
+$L^2(\mu_i)$ by the row integral of $Ch/|x-y|+Ch$.
+In particular the constant trial charge one has bounded energy.
+
+For the following estimates let $X_i$ consist of bounded harmonic
+tests on $\mathbb B\cap B_{Rh}(a_i)$ with zero normal derivative on
+the spherical part, in supremum norm, for a fixed large $R$.
+We impose this condition weakly with finite $H^1$ norm on every
+smaller such neighborhood. The space is closed in the sup norm
+by the local cutoff energy estimate and weak limits. There is a uniform bound
+\begin{equation}
+       |\langle q,v\rangle_{\mu_i}|
+              \le C\|q\|_{\mathcal E_i}\|v\|_{X_i}.
+ \label{eq:sphdual}
+\end{equation}
+In fact, if $u$ is the harmonic field for $q\,d\mu_i$ with the
+specified return, then $\|\nabla u\|_2=h^{-1/2}\|q\|_{\mathcal E_i}$.
+Extend the test to the body by multiplying it by a cutoff which is
+one on the cap, zero beyond distance $3h$ from the center and has
+gradient $O(1/h)$. The local derivative bound just proved gives
+gradient norm at most $C h^{1/2}\|v\|_{X_i}$ for this product.
+Testing the flux equation gives \eqref{eq:sphdual} with $C$
+independent of large $R$. All identities pass to the energy
+completion by continuity. In particular total mass is controlled.
+The completion represents fluxes supported on the cap in the
+Neumann energy norm. Equivalently they are limits of $L^2$ fluxes
+on the cap. For a smooth cap one can approximate any supported
+$H^{-1/2}$ flux by contracting its support slightly inside a local
+coordinate disk and then mollifying. Contraction converges strongly
+by density of smooth functions and uniform boundedness of the
+dilations near the identity in $H^{-1/2}$. The ordinary trace and
+extension inequalities identify this norm with the Neumann energy
+norm for balanced fluxes, and the smooth separated return accounts
+for the total mass.
+
+Define
+\begin{align}
+ e_i(\lambda)&=\min_{\int q\,d\mu_i=1}
+   \{\|q\|_{\mathcal E_i}^2+\lambda\|q\|_{L^2(\mu_i)}^2\},
+ &\lambda_i&=\frac{h z_i}{\alpha A_i},\nonumber\\
+ d_i&=\frac{\alpha}{h}e_i(\lambda_i)
+             +\alpha\bigl(2f_i(a_i)-c_i\bigr).
+ \label{eq:sphself}
+\end{align}
+At zero contact use the energy completion. By \eqref{eq:sphdual},
+the mass constraint and the constant trial, $c+\lambda\le
+e_i(\lambda)\le C+\lambda$ for uniform positive constants.
+The minimizer has uniformly bounded energy. As for the plane,
+varying $z_i$ at fixed $\alpha$ gives a slope at least $1/A_i$,
+and varying $\alpha$ at fixed $z_i$ costs at most $C/h$ per unit
+change, including the smooth shift in \eqref{eq:sphself}. This proves
+\eqref{eq:sphereraw}.
+
+\paragraph{Uniform comparison.}
+Use $Q_\lambda=(S_i+\lambda\operatorname{Id})^{-1}$ on tests in
+the variational sense of Section~\ref{sec:disklift}, with the measure
+$\mu_i$. For $q=Q_\lambda v$ we have
+$\|q\|_{\mathcal E_i}\le C\|v\|_{X_i}$ by \eqref{eq:sphdual}.
+For the corresponding returned field $u$, Sobolev--Poincar\'e
+with the fixed $\psi_i$ ground gives
+\[
+              \|hu\|_{L^6(\mathbb B)}
+                  \le C h^{1/2}\|v\|_{X_i}.
+\]
+On the artificial boundary at distance $Rh/2$ from $a_i$,
+the local sup estimate yields $|hu|\le C R^{-1/2}\|v\|_{X_i}$.
+Indeed balls of radius a small fixed multiple of $Rh$ there miss
+the cap and the return, so either the interior or reflected
+estimate applies. Choose $R$ large before reducing $h$.
+For $v=1$ the difference $1-hu$ is now at least $1/2$ on that
+artificial boundary. The difference $v-hu$ for general $v$
+has zero normal derivative on the nearby sphere off the cap.
+On the cap it has trace $\lambda q$ and normal derivative
+$-h q/A_i$. The comparison argument from the plane applies with
+Robin coefficient $\lambda A_i/h$. It gives
+$|Q_\lambda v|\le C\|v\|_{X_i}Q_\lambda1$ for $\lambda>0$.
+
+Consequently the resolvent, weak-limit and normalization proof of
+\eqref{eq:liftprofiles} holds verbatim with $S_i,\mu_i,X_i,e_i$.
+In particular the unit-mass profiles $\rho_i$ and zero-mass operators
+$K_i$ are uniformly bounded on these tests and their differences are
+bounded by $C(|\Delta\alpha|+h|\Delta d_i|)$, using
+\eqref{eq:sphself} and $e_i\ge c$. The profiles are rotationally
+invariant by the choice of return. This argument requires no uniform
+$L^2$ bound on the shunt current.
+
+\subsection{Restoring the original gauge}
+
+After removing the isolated kernels $\alpha G_i$ the interaction
+kernels on the surface are
+\[
+ \mathcal H_{ij}(x,y)=
+ \begin{cases}
+ \alpha N_0(x,y)+H(x,y),&i\ne j,\\
+ \alpha(f_i(x)+f_i(y)-c_i)+H(x,y),&i=j.
+ \end{cases}
+\]
+The fixed terms have the local analytic lifts established above,
+and $H$ has the stated homogeneous lift. Apply the same elimination
+as in \eqref{eq:liftq} with unit-mass averages on the actual caps
+and isolated diagonal $\alpha e_i(\lambda_i)/h$ before the shift.
+It applies on balanced fluxes because the self and interaction
+pieces sum to the original grounded boundary kernel. We solve for
+the full charge vector in this fixed kernel gauge, projecting the
+resulting voltage only after imposing the prescribed totals. The operator
+$\mathcal H K$ is $O(h)$ by subtraction of the center value, with
+difference $O(hD_1)$ where
+\[
+                    D_1=|\Delta\alpha|+\|\Delta H\|_*+
+                                      h\|\Delta d\|.
+\]
+The same inverse expansion thus costs $O(h^2)$ with difference
+$O(h^2D_1)$. In the two profile averages, constants are preserved
+and linear tangential terms cancel by rotations. More explicitly,
+the lifted fields have zero normal derivative at the centers, so
+the first-order ambient Taylor terms on the local balls are purely
+tangential. These linear polynomials need not themselves satisfy a
+zero Neumann condition along a curved cap. Instead average each
+test over rotations fixing its center. This preserves membership
+in $X_i$ and its pairing with the profile. The averaged field has
+zero gradient at the center, and differs from its constant term
+in $X_i$ norm by $O(h^2)$ by the local second derivative bound on
+the fixed larger neighborhoods. The same conclusion holds in both
+variables and for kernel differences. Thus the remaining diagonal
+center shift is exactly $\alpha(2f_i(a_i)-c_i)$, as included in
+\eqref{eq:sphself}. This proves
+\eqref{eq:sphereabs}--\eqref{eq:spherediff}.
+
+The spherical singularity estimate here was derived directly.
+For a general local description of boundary Neumann kernels, see
+G.~Alessandrini, R.~Gaburro and E.~Sincich,
+\href{https://doi.org/10.1016/j.jde.2023.11.001}{\emph{Determining
+an anisotropic conductivity by boundary measurements: Stability at
+the boundary}}, Theorem 4.1, and the kernel normalization preceding
+it. The present cap proof uses the unit sphere's rotations and
+reflection formula. It makes no assertion of uniform stability as
+the accessible patch itself shrinks.

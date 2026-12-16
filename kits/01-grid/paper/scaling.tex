@@ -1,0 +1,49 @@
+\subsection{An exact change of severity}
+
+Let $a\in(0,1]$ be the least fractional conductance loss to be detected.
+For a fixed set $S$ of ordinary pairs, let $\Delta(S;a)$ be the minimum
+distance in the maximum norm between the reading vectors of two distinct
+edges, allowing each edge its own loss in $[a,1]$. Write
+$\Delta_k(n;a)$ for the maximum over sets of at most $k$ boundary pairs
+and $\Delta_{\rm all}(n;a)$ for the value using all boundary pairs.
+In particular, $a=1$ gives the complete-opening model.
+
+\begin{proposition}[Scaling law]\label{prop:scaling}
+For every fixed layout and $0<s\le1$,
+\[
+       \Delta(S;sa)\le s\,\Delta(S;a).
+\]
+Thus $\Delta_k(n;a)/a$ and $\Delta_{\rm all}(n;a)/a$ are
+nondecreasing functions of $a$.
+\end{proposition}
+\begin{proof}
+At edge $e$ replace a loss $d$ by
+\[
+ d_s=\frac{sd}{1-(1-s)dR_e}.
+\]
+The denominator lies in $[s,1]$, so $sa\le sd\le d_s\le d\le1$.
+Direct substitution gives
+\[
+ \frac{d_s}{1-d_sR_e}=s\,\frac{d}{1-dR_e}.
+\]
+All changes from baseline at this edge therefore scale by exactly $s$.
+The same factor applies to the competing edge even though its loss
+adjustment can differ. Applying the replacement to a minimizing pair
+of scenarios proves the inequality. Taking the maximum over layouts
+preserves it.
+\end{proof}
+
+In particular, for $d_k\ge1$ the sparse bounds give
+\[
+ \Delta_k(n;a)\le \frac{800a}{d_k^5},\qquad
+ \Delta_k(n;a)\le \frac{6100a}{d_k^6}\quad(0<a\le1/10).
+\]
+For the complete boundary data the corresponding bounds are
+\[
+ \frac{a}{2n^3}\le \Delta_{\rm all}(n;a)\le \frac{100a}{n^3}.
+\]
+The lower bound follows by replacing the lower gain bound $2$ by $a$
+in the harmonic-polynomial argument of Section~\ref{sec:gridbounds}.
+Lean verifies the scaling law in its equivalent formulation using
+strict distance thresholds, both displayed sparse bounds, and the
+complete-data order with more conservative constants.
